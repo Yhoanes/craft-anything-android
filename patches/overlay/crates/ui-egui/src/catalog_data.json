@@ -1,0 +1,1379 @@
+{
+  "schema": 1,
+  "featured": [],
+  "search": {
+    "customizations": [
+      {
+        "marketplace": "antigravity-plugins-official",
+        "id": "antigravity-plugins-official/plugin/agy-video-studio",
+        "displayName": "AGY Video Studio 3D (Rust)",
+        "description": "18 herramientas MCP nativas en Rust ARM64 + Motor Blender 5.0.0 Headless (Cycles + OpenImageDenoise vía ld-musl) + Skill universal 'blender-3d-director' para modelar, articular, iluminar, autocorregir visualmente y renderizar cualquier escena 3D desde cero (arquitectura, productos, vehículos, criaturas, naturaleza), síntesis musical y SFX a 48kHz en Rust, GPU h264_mediacodec, CapCut y Shizuku.",
+        "source": {
+          "archive": {
+            "url": "https://raw.githubusercontent.com/Yhoanes/antigravity-android-plugins/main/plugins/agy-video-studio/agy-video-studio.zip?v=3.0.2",
+            "sha256": "3e059904711f3036531b2d1128c2e8c4a46f4c3a96bd55e831d7af5ee7352605"
+          }
+        },
+        "plugin": {},
+        "logo": "https://raw.githubusercontent.com/Yhoanes/antigravity-android-plugins/main/plugins/agy-video-studio/logo.svg?v=3.0.2",
+        "version": "3.0.2",
+        "_androidNative": true
+      },
+      {
+        "marketplace": "antigravity-plugins-official",
+        "id": "antigravity-plugins-official/plugin/peakcut",
+        "displayName": "PeakCut Pro: Live & AI Clipper",
+        "description": "12 herramientas MCP nativas en Rust ARM64 + Motor PeakCut Pro mejorado para Android: Clipping en Caliente de streams en vivo (YouTube, Twitch y Kick mientras transmiten) y videos largos a Shorts 9:16 con seguimiento facial activo (auto_face), Split-Screen, subtítulos karaoke en Español/Inglés, GPU h264_mediacodec, sherpa-onnx Bionic offline + Groq Whisper y Dashboard Web local (127.0.0.1:8765).",
+        "source": {
+          "archive": {
+            "url": "https://raw.githubusercontent.com/Yhoanes/antigravity-android-plugins/main/plugins/peakcut/peakcut.zip?v=1.0.0",
+            "sha256": "011d9e25ea27bfb39cc11dffad3581808d1c8002abf5e668ddd71fa59cb7a055"
+          }
+        },
+        "plugin": {},
+        "logo": "https://raw.githubusercontent.com/Yhoanes/antigravity-android-plugins/main/plugins/peakcut/logo.svg?v=1.0.0",
+        "version": "1.0.0",
+        "_androidNative": true
+      },
+      {
+        "marketplace": "antigravity-plugins-official",
+        "id": "antigravity-plugins-official/plugin/agy-device-hub",
+        "displayName": "AGY Device Hub (Rescue Bridge)",
+        "description": "14 herramientas MCP nativas en Rust ARM64 + CLI `agy-hub`: centro portátil de diagnóstico y rescate para PCs (Windows PowerShell, macOS y Ubuntu/Linux por LAN, Tailscale o cable USB Tethering sin Wi-Fi), otros teléfonos Android (por cable USB-C OTG vía puente `UsbManager` de Antigravity o Depuración Inalámbrica Wi-Fi/Hotspot) y consolas USB-Serial UART.",
+        "source": {
+          "archive": {
+            "url": "https://raw.githubusercontent.com/Yhoanes/antigravity-android-plugins/main/plugins/agy-device-hub/agy-device-hub.zip?v=1.0.0",
+            "sha256": "ecd410b0710e9675f2daf79c27e06e4ffab78291e264bf3accecde8b5a89b95b"
+          }
+        },
+        "plugin": {},
+        "logo": "https://raw.githubusercontent.com/Yhoanes/antigravity-android-plugins/main/plugins/agy-device-hub/logo.svg?v=1.0.0",
+        "version": "1.0.0",
+        "_androidNative": true
+      },
+      {
+        "marketplace": "antigravity-plugins-official",
+        "id": "antigravity-plugins-official/plugin/agy-remotion",
+        "displayName": "Remotion Studio Android",
+        "description": "10 herramientas MCP nativas en Rust ARM64 + Motor oficial Remotion 4.0.544 porteado a Android (compositor Rust musl + Chromium Headless + GPU h264_mediacodec) y Skills oficiales de Remotion para programar, previsualizar en vivo y renderizar videos React/TypeScript a 60 FPS.",
+        "source": {
+          "archive": {
+            "url": "https://raw.githubusercontent.com/Yhoanes/antigravity-android-plugins/main/plugins/agy-remotion/agy-remotion.zip?v=1.0.1",
+            "sha256": "2689fa14517ee441981131f660b725fdaf1d02f30d87ab948dd523bcbb1cbca5"
+          }
+        },
+        "plugin": {},
+        "logo": "https://raw.githubusercontent.com/Yhoanes/antigravity-android-plugins/main/plugins/agy-remotion/logo.svg",
+        "version": "1.0.1",
+        "_androidNative": true
+      },
+      {
+        "marketplace": "antigravity-plugins-official",
+        "id": "antigravity-plugins-official/plugin/craft-anything",
+        "displayName": "Craft Anything + Ghidra",
+        "description": "335 native ARM64 Rust MCP tools for static software inspection, binary & firmware analysis (ELF, PE, Mach-O, APK/DEX, .NET & NativeAOT, WASM, CUDA/PTX, ESP32/UF2/DTB, Godot .pck, Unity IL2CPP, Wii/GC .dol & retro->ELF), clean-room rebuilding, stateful RL HAR mock environments, and Android ARM64 Ghidra 12.1.4.",
+        "source": {
+          "archive": {
+            "url": "https://raw.githubusercontent.com/Yhoanes/antigravity-android-plugins/main/plugins/craft-anything/craft-anything.zip?v=0.5.0",
+            "sha256": "492e168b15fa971a0a9f76d4e527ec600a1501e0dfe34e3e9f5c19f45030896a"
+          }
+        },
+        "plugin": {},
+        "logo": "https://raw.githubusercontent.com/Yhoanes/antigravity-android-plugins/main/plugins/craft-anything/logo.svg",
+        "version": "0.5.0",
+        "_androidNative": true
+      },
+      {
+        "marketplace": "antigravity-plugins-official",
+        "id": "antigravity-plugins-official/plugin/cli-anything",
+        "displayName": "CLI-Anything Studio & Hub",
+        "description": "10 herramientas MCP nativas en Rust ARM64 + Motor oficial HKUDS/CLI-Anything y cli-hub v0.4.1 porteados a Android: explora e instala +103 CLIs agent-native en <3s (con semáforo de compatibilidad ARM64, agy-fix-paths y auto-sync de SKILL.md), ejecuta Matrices de Capacidades y genera/valida nuevos harnesses PEP 420 (52/52 checks HARNESS.md) desde cualquier repositorio.",
+        "source": {
+          "archive": {
+            "url": "https://raw.githubusercontent.com/Yhoanes/antigravity-android-plugins/main/plugins/cli-anything/cli-anything.zip?v=1.0.0",
+            "sha256": "fea75450003ebe892c8e2a7c697ad8e92c9138a3fa4e15f7160099ae6ce6fabb"
+          }
+        },
+        "plugin": {},
+        "logo": "https://raw.githubusercontent.com/Yhoanes/antigravity-android-plugins/main/plugins/cli-anything/logo.svg?v=1.0.0",
+        "version": "1.0.0",
+        "_androidNative": true
+      },
+      {
+        "marketplace": "antigravity-plugins-official",
+        "id": "antigravity-plugins-official/plugin/artex-audit",
+        "displayName": "ARTEX Audit Core & Dual-Graph",
+        "description": "12 herramientas MCP nativas en Rust ARM64 + SQLite WAL porteando el motor de auditoría autorizada de ARTEX Global: Grafo Dual (Asset Graph + Exploration Graph), todolist multi-ronda, trazas compartidas entre subagentes, Hook PreToolUse (artex-guard) y Mini-Dashboard Web local (127.0.0.1:8787) con exportación Markdown/CSV.",
+        "source": {
+          "archive": {
+            "url": "https://raw.githubusercontent.com/Yhoanes/antigravity-android-plugins/main/plugins/artex-audit/artex-audit.zip?v=1.0.0",
+            "sha256": "cf60fe71259d25864f79d54c6cb9ad9bb53e671eb1ebecf860bcf1360518ee53"
+          }
+        },
+        "plugin": {},
+        "logo": "https://raw.githubusercontent.com/Yhoanes/antigravity-android-plugins/main/plugins/artex-audit/logo.svg?v=1.0.0",
+        "version": "1.0.0",
+        "_androidNative": true
+      },
+      {
+        "marketplace": "antigravity-plugins-official",
+        "id": "antigravity-plugins-official/plugin/artex-recon",
+        "displayName": "ARTEX API & Surface Recon",
+        "description": "6 herramientas MCP nativas en Rust ARM64 + Skills no destructivos porteados de ARTEX Global (api-recon & scopesentry): cosecha recursiva de bundles JS/webpack/Vite, reconstrucción de mapas de rutas SPA y permisos RBAC, escaneo de rutas en código fuente, detección de Shadow APIs (OpenAPI diff) y enriquecimiento DNS/HTTP hacia el Asset Graph.",
+        "source": {
+          "archive": {
+            "url": "https://raw.githubusercontent.com/Yhoanes/antigravity-android-plugins/main/plugins/artex-recon/artex-recon.zip?v=1.0.0",
+            "sha256": "55c61697e164603bc9ca9e6d7f7d4e6aef062c4c7d447457c8241c69653c2472"
+          }
+        },
+        "plugin": {},
+        "logo": "https://raw.githubusercontent.com/Yhoanes/antigravity-android-plugins/main/plugins/artex-recon/logo.svg?v=1.0.0",
+        "version": "1.0.0",
+        "_androidNative": true
+      },
+      {
+        "marketplace": "antigravity-plugins-official",
+        "id": "antigravity-plugins-official/plugin/artex-defense",
+        "displayName": "ARTEX Blue-Team Defense & Triage",
+        "description": "6 herramientas MCP nativas en Rust ARM64 porteando la suite defensiva Blue-Team de ARTEX Global: motor de evaluación de reglas Sigma (atómicas + correlación de velocidad y fan-out), firmas Suricata IDS, catálogo MISP/CSV de IoCs, matriz MITRE ATT&CK v16 Navigator y triage forense de host (compatible con Shizuku rish).",
+        "source": {
+          "archive": {
+            "url": "https://raw.githubusercontent.com/Yhoanes/antigravity-android-plugins/main/plugins/artex-defense/artex-defense.zip?v=1.0.0",
+            "sha256": "a36b34af4ed444e541b7b8ae98561ae0f3c46eb43eada2c59f8ce53da6776e23"
+          }
+        },
+        "plugin": {},
+        "logo": "https://raw.githubusercontent.com/Yhoanes/antigravity-android-plugins/main/plugins/artex-defense/logo.svg?v=1.0.0",
+        "version": "1.0.0",
+        "_androidNative": true
+      },
+      {
+        "marketplace": "antigravity-plugins-official",
+        "id": "antigravity-plugins-official/plugin/unity-android",
+        "displayName": "Unity Studio Android",
+        "description": "13 herramientas MCP nativas en Rust ARM64 + Unity CLI v1.0.0 oficial porteado para desarrollar, auditar, compilar ($0 Cloud CI en Unity 6.3 LTS Personal) y depurar en vivo juegos Unity 2D/3D a 120-144 FPS en Android: escenas YAML y GUIDs .meta sin roturas, shaders anti-stripping, .unitypackage offline, auto-instalacion APK y Live Debugger con rish.",
+        "source": {
+          "archive": {
+            "url": "https://raw.githubusercontent.com/Yhoanes/antigravity-android-plugins/main/plugins/unity-android/unity-android.zip?v=1.0.0",
+            "sha256": "e495ed60400fc2787cb413154ff3b0491b44419e25305795f078be9410f2d87d"
+          }
+        },
+        "plugin": {},
+        "logo": "https://raw.githubusercontent.com/Yhoanes/antigravity-android-plugins/main/plugins/unity-android/logo.svg",
+        "version": "1.0.0",
+        "_androidNative": true
+      },
+      {
+        "marketplace": "antigravity-plugins-official",
+        "id": "antigravity-plugins-official/plugin/game-studio",
+        "displayName": "Game Studio 2D/3D",
+        "description": "16 native ARM64 Rust MCP tools + GDExtension (C/C++ & Rust) + Zero-Cloud Local APK Compiler for Godot 4.7 Vulkan (120-144 FPS): .gdshader & MultiMesh GPU Instancing (5,000+ units), Rayon Sprite Atlas (PNG/WebP/TGA/DDS), 3D GLB LODs, 0-ms WAV DSP & 144 Hz rish debugger.",
+        "source": {
+          "archive": {
+            "url": "https://raw.githubusercontent.com/Yhoanes/antigravity-android-plugins/main/plugins/game-studio/game-studio.zip?v=2.0.0",
+            "sha256": "8cf5607b6a5091cd25418737f7907bd57aab9b709cdc8f99ccc2f94f4b283a6d"
+          }
+        },
+        "plugin": {},
+        "logo": "https://raw.githubusercontent.com/Yhoanes/antigravity-android-plugins/main/plugins/game-studio/logo.svg",
+        "version": "2.0.0",
+        "_androidNative": true
+      },
+      {
+        "marketplace": "antigravity-plugins-official",
+        "id": "antigravity-plugins-official/plugin/github",
+        "displayName": "GitHub",
+        "description": "91 native ARM64 GitHub MCP tools (repos, PRs, code review, issues, Actions CI/CD, code search & security) + 1-command Bionic Git/GH OAuth bridge — 100% local on Android without Docker.",
+        "source": {
+          "archive": {
+            "url": "https://raw.githubusercontent.com/Yhoanes/antigravity-android-plugins/main/plugins/github/github.zip?v=2.1.1",
+            "sha256": "5637cc5f6f353c9cabbd5b4f51e06c64c5f7cdd8d8a2db7c0c7e3be2107cb183"
+          }
+        },
+        "plugin": {},
+        "logo": "https://raw.githubusercontent.com/Yhoanes/antigravity-android-plugins/main/plugins/github/logo.svg",
+        "version": "2.1.1-android",
+        "_androidNative": true
+      },
+      {
+        "marketplace": "antigravity-plugins-official",
+        "id": "antigravity-plugins-official/plugin/chrome-devtools-plugin",
+        "displayName": "Chrome DevTools",
+        "description": "Android ARM64 Chromium automation, DOM/network/LCP debugging, and a built-in interactive Live Browser MCP App panel (shared 127.0.0.1:9222 CDP session with real-time view, LAN/localhost access & touch/keyboard takeover).",
+        "source": {
+          "archive": {
+            "url": "https://raw.githubusercontent.com/Yhoanes/antigravity-android-plugins/main/plugins/chrome-devtools-plugin/chrome-devtools-plugin.zip?v=2.0.0",
+            "sha256": "055c7a64d5234d9dc5ed66d2c3ad3da819429ba66d543284d7ed318e04aaa36c"
+          }
+        },
+        "plugin": {},
+        "logo": "https://www.gstatic.com/images/branding/productlogos/chrome/v7/192px.svg",
+        "version": "2.0.0-android",
+        "_androidNative": true
+      },
+      {
+        "marketplace": "antigravity-plugins-official",
+        "id": "antigravity-plugins-official/plugin/android-cli-plugin",
+        "displayName": "Android CLI",
+        "description": "On-device Android CLI (`android` bridge + Shizuku `rish`), official skills & Android Knowledge Base adapted for ARM64.",
+        "source": {
+          "archive": {
+            "url": "https://raw.githubusercontent.com/Yhoanes/antigravity-android-plugins/main/plugins/android-cli-plugin/android-cli-plugin.zip?v=1.0.16625373",
+            "sha256": "527eb08becc331084b3d314d807910167edde3d9167b8323def853a3ef626e7e"
+          }
+        },
+        "plugin": {},
+        "logo": "https://www.gstatic.com/antigravity/plugins/android-cli-plugin/assets/logo.png?v=9d8234ff50a7",
+        "version": "1.0.16625373-android",
+        "_androidNative": true
+      },
+      {
+        "marketplace": "antigravity-plugins-official",
+        "id": "antigravity-plugins-official/plugin/science",
+        "displayName": "Science",
+        "description": "Curated collection of agent skills for science tasks.",
+        "source": {
+          "archive": {
+            "url": "https://raw.githubusercontent.com/Yhoanes/antigravity-android-plugins/main/plugins/science/science.zip?v=1.3.2",
+            "sha256": "72377c4da2b6d7951bd063ac6491440f5111320d8aaf85feb9c1f685589fcac8"
+          }
+        },
+        "plugin": {},
+        "logo": "https://www.gstatic.com/antigravity/buildWithGoogle/science/logo.svg",
+        "version": "1.3.2-android",
+        "_androidNative": true
+      },
+      {
+        "marketplace": "antigravity-plugins-official",
+        "id": "antigravity-plugins-official/plugin/agy-adb-bridge",
+        "displayName": "AGY ADB Bridge",
+        "description": "Puente nativo en Rust ARM64 de permisos uid=2000(shell) sin Shizuku externo: emparejamiento ADB inalambrico con llave RSA persistente, modo local 127.0.0.1:5555 inmune a apagar el Wi-Fi, auto-descubrimiento mDNS 0% bateria y wrapper inteligente rish con fallback anti-bloqueo de 2s para MIUI/HyperOS.",
+        "source": {
+          "archive": {
+            "url": "https://raw.githubusercontent.com/Yhoanes/antigravity-android-plugins/main/plugins/agy-adb-bridge/agy-adb-bridge.zip?v=1.0.1",
+            "sha256": "70672586a7f8a107055b67f5590913e62418e3535e9af0955d89607bb893e1a7"
+          }
+        },
+        "plugin": {},
+        "logo": "https://raw.githubusercontent.com/Yhoanes/antigravity-android-plugins/main/plugins/agy-adb-bridge/logo.svg",
+        "version": "1.0.1",
+        "_androidNative": true
+      },
+      {
+        "marketplace": "antigravity-plugins-official",
+        "id": "antigravity-plugins-official/plugin/agy-office-studio",
+        "displayName": "AGY Office Studio (Rust ARM64)",
+        "description": "12 herramientas MCP nativas en Rust ARM64 Bionic (cero Python, cero LibreOffice) para crear, leer, editar, normalizar y auditar toda la suite Office en Android: Word (.docx), Excel (.xlsx con fórmulas reales), PowerPoint (.pptx respetando plantillas universitarias/corporativas) y PDF 1.4 nativo. Incluye 6 perfiles listos (APA 7 Carta/A4, IEEE, Vancouver, Docente y Corporativo) para estudiantes, profesores y profesionales.",
+        "source": {
+          "archive": {
+            "url": "https://raw.githubusercontent.com/Yhoanes/antigravity-android-plugins/main/plugins/agy-office-studio/agy-office-studio.zip?v=1.0.0",
+            "sha256": "3e10823d609daebfa9f9be29cc4eb2ac3e5a53b9c5b8105c708cc4c257c9fa41"
+          }
+        },
+        "plugin": {},
+        "logo": "https://raw.githubusercontent.com/Yhoanes/antigravity-android-plugins/main/plugins/agy-office-studio/logo.svg?v=1.0.0",
+        "version": "1.0.0",
+        "_androidNative": true
+      }
+    ],
+    "groups": [
+      {
+        "id": "built-for-android",
+        "displayName": "Built for Android",
+        "description": "Native ARM64 plugins engineered for Android: Blender 5.0 3D + GPU video studio (Rust), PeakCut Pro Live & AI Clipper (Rust), Remotion 4.0 React video studio (Rust), Ghidra binary analysis, CLI-Anything Studio & Hub (103+ agent CLIs, Rust), ARTEX Dual-Graph AppSec & Blue-Team Defense Suite (Rust + SQLite), Unity 6 Studio + Official CLI, 2D/3D Rust game studio, local GitHub MCP, headless Chromium, cross-device PC/Android/USB-OTG Device Hub (Rust), persistent ADB bridge, and Shizuku, and AGY Office Studio (Word/Excel/PowerPoint/PDF + APA 7 templates & auditor, Rust).",
+        "memberIds": [
+          "antigravity-plugins-official/plugin/agy-video-studio",
+          "antigravity-plugins-official/plugin/peakcut",
+          "antigravity-plugins-official/plugin/agy-device-hub",
+          "antigravity-plugins-official/plugin/agy-remotion",
+          "antigravity-plugins-official/plugin/craft-anything",
+          "antigravity-plugins-official/plugin/cli-anything",
+          "antigravity-plugins-official/plugin/artex-audit",
+          "antigravity-plugins-official/plugin/artex-recon",
+          "antigravity-plugins-official/plugin/artex-defense",
+          "antigravity-plugins-official/plugin/unity-android",
+          "antigravity-plugins-official/plugin/game-studio",
+          "antigravity-plugins-official/plugin/agy-adb-bridge",
+          "antigravity-plugins-official/plugin/chrome-devtools-plugin",
+          "antigravity-plugins-official/plugin/android-cli-plugin",
+          "antigravity-plugins-official/plugin/github",
+          "antigravity-plugins-official/plugin/agy-office-studio"
+        ]
+      }
+    ]
+  },
+  "details": {
+    "antigravity-plugins-official/plugin/agy-video-studio": {
+      "customization": {
+        "marketplace": "antigravity-plugins-official",
+        "id": "antigravity-plugins-official/plugin/agy-video-studio",
+        "displayName": "AGY Video Studio 3D (Rust)",
+        "description": "18 herramientas MCP nativas en Rust ARM64 + Motor Blender 5.0.0 Headless (Cycles + OpenImageDenoise vía ld-musl) + Skill universal 'blender-3d-director' para modelar, articular, iluminar, autocorregir visualmente y renderizar cualquier escena 3D desde cero (arquitectura, productos, vehículos, criaturas, naturaleza), síntesis musical y SFX a 48kHz en Rust, GPU h264_mediacodec, CapCut y Shizuku.",
+        "source": {
+          "archive": {
+            "url": "https://raw.githubusercontent.com/Yhoanes/antigravity-android-plugins/main/plugins/agy-video-studio/agy-video-studio.zip?v=3.0.2",
+            "sha256": "3e059904711f3036531b2d1128c2e8c4a46f4c3a96bd55e831d7af5ee7352605"
+          }
+        },
+        "plugin": {},
+        "logo": "https://raw.githubusercontent.com/Yhoanes/antigravity-android-plugins/main/plugins/agy-video-studio/logo.svg?v=3.0.2",
+        "version": "3.0.2",
+        "_androidNative": true
+      },
+      "plugin": {
+        "name": "agy-video-studio",
+        "displayName": "AGY Video Studio 3D (Rust)",
+        "version": "3.0.2",
+        "logo": "https://raw.githubusercontent.com/Yhoanes/antigravity-android-plugins/main/plugins/agy-video-studio/logo.svg?v=3.0.2",
+        "description": "18 herramientas MCP nativas en Rust ARM64 + Motor Blender 5.0.0 Headless (Cycles + OpenImageDenoise vía ld-musl) + Skill universal 'blender-3d-director' para modelar, articular, iluminar, autocorregir visualmente y renderizar cualquier escena 3D desde cero (arquitectura, productos, vehículos, criaturas, naturaleza), síntesis musical y SFX a 48kHz en Rust, GPU h264_mediacodec, CapCut y Shizuku.",
+        "readme": "# AGY Video Studio 3D v3.0.0 (Native Rust ARM64 + Blender 5.0 Headless)\n\n**`agy-video-studio` (`v3.0.0`)** es un servidor MCP y CLI **compilado en Rust nativo ARM64 (`-O3`, `LTO`, `LSE`)** para **Antigravity for Android**. Combina edición universal de video 2D acelerada por GPU (`h264_mediacodec`), síntesis de música y efectos en **Rust nativo a 48 kHz estéreo**, y animación 3D real con **Blender 5.0.0 Headless (`Cycles` + `OpenImageDenoise`)** vía `ld-musl-aarch64.so.1` sin necesitar root, servidor X11 ni `proot`.\n\n---\n\n## Novedades Clave en v3.0.0 (Edición Rust + Blender 3D)\n\n1. **Binario MCP y CLI 100% en Rust Nativo ARM64 (`mcp/bin/agy-video-mcp` / `agy-video`):**\n   - Arranque instantáneo (`<1 ms`, `<4 MB` RAM), sin dependencias externas de crates y compilado con atómicos hardware `+lse`.\n2. **Motor 3D Real con Blender 5.0.0 Headless (`blender_status`, `blender_setup`, `blender_render_scene`):**\n   - Ejecuta `import bpy, bmesh` real con *raytracing* **Cycles** + denoiser de IA **Intel OpenImageDenoise (`2.3.3`)** directo sobre los núcleos ARM64.\n   - **Presets 3D integrados estilo Claude Fable:**\n     - `\"voxel_coder_laptop\"`: Laptop 3D biselada con teclas individuales, pantalla emisiva sincronizada a video de código/chat y mascota **Vóxel 3D** articulada con ojos brillantes y disolución *glitch*.\n     - `\"voxel_backrooms_loop\"`: Laberinto 3D amarillo estilo *Backrooms* con tapiz `retry()`, luces fluorescentes, texto 3D extruido (`ATTEMPT 44`), barra `CONTEXT`, clones grises y portal luminoso `break;`.\n     - `\"studio_pedestal_3d\"` y `\"custom_bpy\"` (scripts Python `bpy` libres + exportación `.glb` / `.blend`).\n3. **Pantallas Animadas de Código, Terminal y Chat (`video_render_code_screen`):**\n   - Renderiza ventanas de editor con coloreado de sintaxis (`checkout.js`), bucles `$ run tests -> ✗ Attempt 31 -> Thinking...` y chats animados, listos para TikTok o proyectados dentro de la laptop 3D en Blender.\n4. **Estudio de Audio y SFX en Rust Nativo (`audio_studio_generate`):**\n   - Síntesis en Rust de 6 estilos musicales (incluyendo `\"dark_synth_slowed\"`) y 6 efectos estéreo procedurales (`\"mech_typing\"`, `\"error_buzz\"`, `\"white_glitch\"`, `\"portal_flash\"`, `\"success_chime\"`, `\"footsteps\"`), más voces de personaje (`\"cute_voxel_bot\"`, `\"backrooms_echo\"`, `\"deep_ai\"`).\n\n---\n\n## Las 18 Herramientas MCP Incluidas\n\n1. `video_environment_status`: Diagnóstico en Rust de ARM64, GPU `h264_mediacodec`, Blender 5.0, fuentes, Shizuku y apps.\n2. `blender_status`: Estado de Blender 5.0 Headless, OpenImageDenoise, RAM libre y presets 3D.\n3. `blender_setup`: Instalador bajo demanda de Blender 5.0 ARM64 en `$PREFIX/opt/blender-rootfs`.\n4. `blender_render_scene`: Constructor y renderizador 3D (`preview_stills` para autoverificación visual, `animation` MP4 por GPU y `model_only` `.glb`/`.blend`).\n5. `video_render_code_screen`: Pantallas animadas de código, intentos de terminal y burbujas de chat IA.\n6. `audio_studio_generate`: Síntesis musical y SFX en Rust + diálogos cronometrados con DSP de personaje y subtítulos.\n7. `video_probe_and_scenes`: Detección rápida de escenas (`scdet`), silencios y pausas congeladas.\n8. `video_smart_autocut`: Recorte automático de silencios o esperas muertas.\n9. `video_universal_edit`: Editor multipropósito (`16:9`, `9:16`, `1:1`, `4:5`, `source`) con transiciones `xfade`, color grading, *Split-Screen*, *Facecam PiP* y subtítulos.\n10. `video_utility_ops`: Limpieza de micrófono a `-16 LUFS`, compresión para WhatsApp, miniaturas, extracción de audio y GIFs.\n11. `video_keynote_trailer`: Presentaciones Keynote a 60fps con marcos de titanio y degradados ópticos.\n12. `video_render_viral_tiktok`: Renderizador rápido de formato corto con *zoom punches* y subtítulos `.ass`.\n13. `capcut_android_list_drafts`: Lista borradores de CapCut Android vía Shizuku (`rish`).\n14. `capcut_export_draft`: Inyección multipista sin root en CapCut Mobile.\n15. `android_screen_record`: Grabación por hardware vía Shizuku (`start`, `stop`, `timed`).\n16. `android_ui_inspect`: Inspección de botones y coordenadas en pantalla (`uiautomator`).\n17. `android_ui_action`: Control táctil autónomo (`tap`, `tap_text`, `swipe`, `launch_app`).\n18. `android_media_and_intent`: Refresco en Galería (`MediaStore`) y envío directo a TikTok, YouTube, Instagram o CapCut.\n",
+        "skills": [
+          {
+            "name": "agy-video-studio",
+            "description": "Estudio universal nativo Android ARM64 en Rust de edición 2D, Keynote 60fps, síntesis musical/SFX a 48kHz, puente CapCut sin root y Shizuku."
+          },
+          {
+            "name": "blender-3d-director",
+            "description": "Universal agentic 3D filmmaking, procedural modeling, joint rigging, cinematography, and visual self-correction workflow for Blender 5.0 Headless (custom_bpy + Cycles + OpenImageDenoise) to create ANY 3D video from scratch."
+          }
+        ],
+        "mcpServers": [
+          {
+            "serverName": "agy-video-studio",
+            "originalServerName": "agy-video-studio",
+            "pluginName": "agy-video-studio",
+            "pluginVersion": "3.0.2"
+          }
+        ],
+        "suggestedPrompts": [
+          "Crea un corto animado 3D desde cero en Blender con múltiples cámaras, luces y música cinematográfica",
+          "Diseña un comercial de producto o recorrido arquitectónico 3D en Blender 5.0 para Reels/YouTube",
+          "Edita mis clips en formato 9:16 con recorte de silencios, subtítulos y música con ducking"
+        ]
+      }
+    },
+    "antigravity-plugins-official/plugin/craft-anything": {
+      "customization": {
+        "marketplace": "antigravity-plugins-official",
+        "id": "antigravity-plugins-official/plugin/craft-anything",
+        "displayName": "Craft Anything + Ghidra",
+        "description": "335 native ARM64 Rust MCP tools for static software inspection, binary & firmware analysis (ELF, PE, Mach-O, APK/DEX, .NET & NativeAOT, WASM, CUDA/PTX, ESP32/UF2/DTB, Godot .pck, Unity IL2CPP, Wii/GC .dol & retro->ELF), clean-room rebuilding, stateful RL HAR mock environments, and Android ARM64 Ghidra 12.1.4.",
+        "source": {
+          "archive": {
+            "url": "https://raw.githubusercontent.com/Yhoanes/antigravity-android-plugins/main/plugins/craft-anything/craft-anything.zip?v=0.5.0",
+            "sha256": "492e168b15fa971a0a9f76d4e527ec600a1501e0dfe34e3e9f5c19f45030896a"
+          }
+        },
+        "plugin": {},
+        "logo": "https://raw.githubusercontent.com/Yhoanes/antigravity-android-plugins/main/plugins/craft-anything/logo.svg",
+        "version": "0.5.0",
+        "_androidNative": true
+      },
+      "plugin": {
+        "name": "craft-anything",
+        "displayName": "Craft Anything + Ghidra",
+        "version": "0.5.0",
+        "logo": "https://raw.githubusercontent.com/Yhoanes/antigravity-android-plugins/main/plugins/craft-anything/logo.svg",
+        "description": "335 native ARM64 Rust MCP tools for static software inspection, binary & firmware analysis (ELF, PE, Mach-O, APK/DEX, .NET & NativeAOT, WASM, CUDA/PTX, ESP32/UF2/DTB, Godot .pck, Unity IL2CPP, Wii/GC .dol & retro->ELF), clean-room rebuilding, stateful RL HAR mock environments, and Android ARM64 Ghidra 12.1.4.",
+        "readme": "# Craft Anything + Ghidra 12.1.4 (Android ARM64 — v0.5.0 Plus)\n\nPlugin nativo oficial para **Antigravity for Android (`aarch64-linux-android`)** que combina el motor completo de **Craft Anything** con el motor especializado **`craft-plus-mcp` en Rust puro (`ARMv8.1-A + LSE`)** — sumando **335 herramientas MCP 100% en Rust** — junto con los binarios nativos **ARM64 de Ghidra 12.1.4** (`decompile` y `sleigh`).\n\n> [!TIP]\n> **¿Cómo funciona por niveles sin gastar RAM ni almacenamiento innecesario?**\n> 1. **Nivel 1 — Motor Rápido 100% Rust (Activo al instante, 0 descargas extra, `<50 MB` RAM):** Las **335 herramientas MCP** funcionan desde el primer segundo sin Java, Python ni Node.js: desensamblador y pseudo-C en Rust, DEX/APK, Electron/JS, `.NET` + **NativeAOT**, **WASM**, **CUDA/PTX**, **ESP32/UF2/DeviceTree**, **Godot `.pck`**, **Unity `IL2CPP`**, convertidor **`.dol`/retro/firmware -> ELF** y servidor mock **RL desde `.har`**.\n> 2. **Nivel 2 — Superpotencia Ghidra 12.1.4 Nativo ARM64 (Bajo demanda):** Cuando necesites recuperación profunda de structs/`vtables` C++, SLEIGH o ejecución por lotes con `ghidra_headless_run`, escribe en el chat **«Instala Ghidra»** (o ejecuta `craft-ghidra-setup`).\n\n---\n\n## Qué incluye la versión `v0.5.0`\n\n| Componente | Descripción |\n| :--- | :--- |\n| **`craft-anything-cli` + `craft-plus-mcp`** | Multiplexor `stdio` y motor binario **100% Rust ARM64** (`PIE`, `16 KB` page-aligned, enlazado solo a Bionic `libc.so`/`libdl.so`) exponiendo **335 herramientas MCP** unificadas (`100% <= 64` caracteres prefijados; traduce automáticamente `native_fn_references_list`, `native_fn_instructions_list` y `native_rizin_session_cmd_run` para que ninguna herramienta quede deshabilitada). |\n| **Sintetizador `retro_to_elf_convert` (0 Java)** | Convierte contenedores **GameCube/Wii (`.dol`)**, **DOS 16-bit (`.com`)**, **ESP32 (`0xE9`)**, **UF2** y **ROMs raw** en un ejecutable **ELF estándar** con direcciones virtuales y símbolos reales para decompilarlos al instante en Rust o Ghidra. |\n| **Parsers Especializados IoT, GPU & Juegos** | `firmware_esp_uf2_show`, `firmware_dtb_fit_show` (`.dtb` y U-Boot `FIT`), `gpu_cuda_ptx_show` (descompresor LZ4 `nvcc` + kernels `PTX`), `game_godot_pck_extract`, `game_il2cpp_meta_show` (`v24–v39`), `nativeaot_metadata_show`, `formats_beam_show` y `js_release_audit`. |\n| **Entornos RL sin Docker (`rl_har_env_*`)** | `rl_har_env_build` convierte capturas `.har` en paquetes OpenAPI + `reward_checks.json`, y `rl_har_env_serve` levanta en memoria un servidor HTTP mock determinista en Rust (`127.0.0.1`, `<2 MB` RAM) con endpoints `/__rl/reset`, `/__rl/trace` y `/__rl/evaluate`. |\n| **Ghidra 12.1.4 ARM64 + `ghidra_headless_run`** | Binarios C++ ARM64 `decompile` y `sleigh`, instalador `craft-ghidra-setup` y runner seguro `ghidra_headless_run` con límite de RAM móvil (`1536M`) y rutas sin puntos en `$PREFIX/tmp`. |\n",
+        "skills": [
+          {
+            "name": "craft-anything",
+            "description": "Investigate how shipped software, firmware, consoles, GPUs, games, and web APIs work (ELF/PE/Mach-O, APK/DEX, Electron .asar, .NET & NativeAOT, WASM, CUDA/PTX, ESP32/UF2/DTB, Godot .pck, Unity IL2CPP, GameCube/Wii .dol, Erlang BEAM, and RL HAR mocks) using Craft Anything + Plus's 335 native Rust MCP tools."
+          },
+          {
+            "name": "craft-rebuild",
+            "description": "Study, port, and rebuild applications, games, consoles/firmware, Electron bundles, websites, or native tools into a clean modern codebase (including Android ARM64, Web, React/Vite, Rust, Godot 4, or Kotlin/Compose) using Craft Anything v0.5.0's Study -> Brief -> Build -> Check workflow in Deep or Clean-Room mode."
+          },
+          {
+            "name": "ghidra-arm64",
+            "description": "Install on demand, configure, and run native Android ARM64 Ghidra 12.1.4 (decompile, sleigh, analyzeHeadless, ghidra_headless_run, retro_to_elf_convert, and Craft Anything Deep Ghidra integration) inside Antigravity Android while respecting mobile RAM and storage constraints."
+          }
+        ],
+        "mcpServers": [
+          {
+            "serverName": "craft-anything",
+            "originalServerName": "craft-anything",
+            "pluginName": "craft-anything",
+            "pluginVersion": "0.5.0"
+          }
+        ],
+        "suggestedPrompts": [
+          "Analiza este binario, APK o paquete Electron y explícame cómo funciona con evidencia",
+          "Convierte este archivo .dol / firmware ESP32 / UF2 a ELF en Rust y decompila sus funciones clave",
+          "Genera un entorno RL desde mi captura .har y levanta el servidor mock determinista en Rust"
+        ]
+      }
+    },
+    "antigravity-plugins-official/plugin/chrome-devtools-plugin": {
+      "customization": {
+        "marketplace": "antigravity-plugins-official",
+        "id": "antigravity-plugins-official/plugin/chrome-devtools-plugin",
+        "displayName": "Chrome DevTools",
+        "description": "Android ARM64 Chromium automation, DOM/network/LCP debugging, and a built-in interactive Live Browser MCP App panel (shared 127.0.0.1:9222 CDP session with real-time view, LAN/localhost access & touch/keyboard takeover).",
+        "source": {
+          "archive": {
+            "url": "https://raw.githubusercontent.com/Yhoanes/antigravity-android-plugins/main/plugins/chrome-devtools-plugin/chrome-devtools-plugin.zip?v=2.0.0",
+            "sha256": "055c7a64d5234d9dc5ed66d2c3ad3da819429ba66d543284d7ed318e04aaa36c"
+          }
+        },
+        "plugin": {},
+        "logo": "https://www.gstatic.com/images/branding/productlogos/chrome/v7/192px.svg",
+        "version": "2.0.0-android",
+        "_androidNative": true
+      },
+      "plugin": {
+        "name": "chrome-devtools-plugin",
+        "skills": [
+          {
+            "name": "a11y-debugging",
+            "description": "Uses Chrome DevTools MCP for accessibility (a11y) debugging and auditing based on web.dev guidelines. Use when testing semantic HTML, ARIA labels, focus states, keyboard navigation, tap targets, and color contrast."
+          },
+          {
+            "name": "chrome-devtools",
+            "description": "Uses Chrome DevTools via MCP for efficient debugging, troubleshooting and browser automation. Use when debugging web pages, automating browser interactions, analyzing performance, or inspecting network requests. This skill does not apply to `--slim` mode (MCP configuration)."
+          },
+          {
+            "name": "debug-optimize-lcp",
+            "description": "Guides debugging and optimizing Largest Contentful Paint (LCP) using Chrome DevTools MCP tools. Use this skill whenever the user asks about LCP performance, slow page loads, Core Web Vitals optimization, or wants to understand why their page's main content takes too long to appear. Also use when the user mentions \"largest contentful paint\", \"page load speed\", \"CWV\", or wants to improve how fast their hero image or main content renders."
+          },
+          {
+            "name": "memory-leak-debugging",
+            "description": "Diagnoses and resolves memory leaks in JavaScript/Node.js applications. Use when a user reports high memory usage, OOM errors, or wants to analyze heapsnapshots or run memory leak detection tools like memlab."
+          },
+          {
+            "name": "troubleshooting",
+            "description": "Uses Chrome DevTools MCP and documentation to troubleshoot connection and target issues. Trigger this skill when list_pages, new_page, or navigate_page fail, or when the server initialization fails."
+          },
+          {
+            "name": "cookie-debugging",
+            "description": "Uses Chrome DevTools MCP for inspecting, debugging, and testing cookies, session state, authentication issues, and cookie consent compliance."
+          }
+        ],
+        "description": "Android ARM64 Chromium automation, DOM/network/LCP debugging, and a built-in interactive Live Browser MCP App panel (shared 127.0.0.1:9222 CDP session with real-time view, LAN/localhost access & touch/keyboard takeover).",
+        "logo": "https://www.gstatic.com/images/branding/productlogos/chrome/v7/192px.svg",
+        "version": "2.0.0-android",
+        "displayName": "Chrome DevTools",
+        "mcpServers": [
+          {
+            "serverName": "chrome-devtools",
+            "originalServerName": "chrome-devtools",
+            "pluginName": "chrome-devtools-plugin",
+            "pluginVersion": "2.0.0-android"
+          },
+          {
+            "serverName": "live-browser",
+            "originalServerName": "live-browser",
+            "pluginName": "chrome-devtools-plugin",
+            "pluginVersion": "2.0.0-android"
+          }
+        ],
+        "readme": "# Chrome DevTools + Live Browser (`v2.0.0-android`)\n\nOfficial **Chrome DevTools MCP** adapted for **Antigravity for Android (ARM64)**, now upgraded with an interactive **Live Browser** MCP App panel directly inside Antigravity's side pane (`Overview / + → Live Browser`) and sidebar — with **0 MB** added to the base APK.\n\n## What's Included\n\n- **Interactive Live Browser Panel (`live-browser` MCP App):** Watch the agent navigate in real time, browse `localhost` and local LAN/router pages (`192.168.x.x`), switch tabs, toggle Mobile/Desktop viewports, and take over anytime via touch click, swipe-scroll, and keyboard input to sign in or complete CAPTCHAs.\n- **Shared Loopback CDP Session (`127.0.0.1:9222`):** Both `chrome-devtools` and `live-browser` attach to the exact same local ARM64 Chromium instance and persistent profile (stored privately under `plugin_data/`), keeping cookies, logins, and tabs 100% synchronized.\n- **Full Chrome DevTools MCP Toolset + 6 Official Skills:** DOM snapshots, network/cookie inspection, Core Web Vitals (LCP), accessibility auditing, memory leak debugging, and troubleshooting.\n\n## One-Time Setup (On Demand)\n\nInstall ARM64 Node.js and Chromium once inside Antigravity's terminal:\n\n```bash\npkg update && pkg install nodejs chromium\n```\n\nThen open **Live Browser** from the side pane `+` menu or ask the agent to call `open_live_browser`.\n",
+        "suggestedPrompts": [
+          "Open the Live Browser panel and navigate to http://localhost:3000 so I can watch and interact live",
+          "Open my router admin page (http://192.168.1.1) in Live Browser so I can sign in and inspect it together",
+          "Audit the active page in Chrome DevTools for Core Web Vitals (LCP), console errors, and accessibility issues"
+        ]
+      }
+    },
+    "antigravity-plugins-official/plugin/android-cli-plugin": {
+      "customization": {
+        "marketplace": "antigravity-plugins-official",
+        "id": "antigravity-plugins-official/plugin/android-cli-plugin",
+        "displayName": "Android CLI",
+        "description": "On-device Android CLI (`android` bridge + Shizuku `rish`), official skills & Android Knowledge Base adapted for ARM64.",
+        "source": {
+          "archive": {
+            "url": "https://raw.githubusercontent.com/Yhoanes/antigravity-android-plugins/main/plugins/android-cli-plugin/android-cli-plugin.zip?v=1.0.16625373",
+            "sha256": "527eb08becc331084b3d314d807910167edde3d9167b8323def853a3ef626e7e"
+          }
+        },
+        "plugin": {},
+        "logo": "https://www.gstatic.com/antigravity/plugins/android-cli-plugin/assets/logo.png?v=9d8234ff50a7",
+        "version": "1.0.16625373-android",
+        "_androidNative": true
+      },
+      "plugin": {
+        "name": "android-cli-plugin",
+        "skills": [
+          {
+            "name": "android-cli",
+            "description": "Provides instructions for installing and using the `android` CLI. The `android` command-line tool is a critical tool for Android development and helps you create new Android projects, run Android apps on devices, manage and interact with Android virtual devices (including screenshots and UI inspection), manage Android SDK components, look up official Android documentation, and discover and install official Android skills."
+          },
+          {
+            "name": "android-device-hub",
+            "description": "Instructions for working with Android devices, screen mirroring, and inspecting UI layouts via android layout, android screen, and Shizuku rish."
+          },
+          {
+            "name": "compose-preview",
+            "description": "Instructions for rendering and reviewing Jetpack Compose @Preview functions."
+          }
+        ],
+        "description": "Core tools and knowledge required to develop for Android.",
+        "readme": "<p align=\"center\">\n  <img src=\"assets/logo.png\" alt=\"Android CLI Logo\" width=\"180\" />\n</p>\n\n# Android CLI\n\n**Android CLI** is the official command-line interface that standardizes core Android development competencies for agent-first workflows. It gives coding agents and developers an entry point to the official tools, skills, and documentation needed to build for Android efficiently.\n\nWhether you are scaffolding a new app, launching virtual devices, running fast incremental builds, inspecting live device layouts, or evaluating user journeys, the Android CLI streamlines development directly from your workspace.\n\n---\n\n## 🚀 Key Capabilities\n\n### 🛠️ Project Scaffolding\n- Initialize modern Android projects from official templates using `android create`.\n- Pre-configured with the latest Android Gradle Plugin (AGP), Jetpack Compose, and best practices.\n- Print environment information including SDK location, connected devices, and configuration variables using `android info` (use specific fields to narrow the output).\n\n### 📱 Device & Emulator Management\n- Inspect, create, and launch Android Virtual Devices (AVDs) directly from the terminal with `android emulator`.\n- Deploy and launch applications with fast delta installs using `android run`.\n\n### 🧠 Agent Skills Management\n- The `android skills` command provides an official way to discover, install, update, and manage recommended skills.\n- Skills installed using this command aren't removed if the Android plugin for Antigravity is uninstalled.\n\n### 🔍 UI Layout Inspection & Screen Analysis\n- Extract the live application layout tree in structured JSON using `android layout`.\n- Inspect UI hierarchies, interactive bounds, accessibility attributes, and focus states.\n- Capture device screenshots and resolve visual coordinates for automated interactions using `android screen`.\n\n### 🧪 Journey Testing\n- Test end-to-end user flows with Journey tests defined using natural language, using `android layout` and visual verification.\n- Output structured Markdown reports detailing pass/fail statuses, ADB interaction commands, and verification screenshots.\n\n### 📚 Official Android Knowledge Base\n- Search authoritative, up-to-date Android developer documentation directly from the CLI via `android docs search \"<query>\"`.\n- Fetch full articles and migration guides using `android docs fetch kb://...`.\n\n### 🖥️ Device Hub & Compose Preview Panes\n- **Android Device Hub**: list, start, stop, create, and remove Android Virtual Devices, and mirror and control emulators and physical devices connected to adb, in a side pane.\n- **Android Compose Preview**: render Jetpack Compose `@Preview` functions with `android preview` and review the results in a side pane.\n- Both panes are served by the Android CLI (`android sidecar run <name>`), which downloads their implementation on first use.\n\n---\n\n## 📦 On-Device Android ARM64 Setup (Antigravity for Android)\n\nOn **Antigravity for Android (`aarch64`)**, the native on-device `android` CLI bridge is **bundled and pre-installed automatically** at `$HOME/runtime/bin/android` — no external desktop installer is needed.\n\n1. Enable **Shizuku** on your Android device (via Wireless Debugging) whenever you want live UI inspection, screenshots, or silent APK installs.\n2. Verify connection status from the Antigravity terminal or chat:\n   ```bash\n   android --version\n   android status\n   ```\n\n> [!IMPORTANT]\n> Do **not** run desktop `linux_x86_64/install.sh` scripts on Android Bionic ARM64 devices; use the bundled `android` bridge + `rish` directly.\n\n---\n\n## 💡 Starter Prompts\n\nOnce enabled, try asking your agent:\n\n1. **Creating a new Android project**:\n   > *\"Create a new Android project called MyFirstApp using the empty-activity template\"*\n\n2. **Running on a device**:\n   > *\"Run my app on a Samsung Galaxy Ultra device.\"*\n\n3. **Testing & Play readiness**:\n   > *\"Test my app and make sure that it's ready to publish to Google Play.\"*\n\n---\n\n## 📖 Command Reference\n\n| Command | Description |\n| :--- | :--- |\n| `android create` | Initialize a new Android project from available templates. |\n| `android describe` | Generate descriptive build target and artifact metadata for a project. |\n| `android run` | Build, deploy, and launch an application on a connected device or emulator. |\n| `android layout` | Returns the active UI layout tree in JSON format (supports `--pretty` and `--diff`). |\n| `android screen` | Commands to view, capture, and target UI elements visually on device. |\n| `android emulator` | Create, start, stop, and list Android Virtual Devices (AVDs). |\n| `android sdk` | Manage Android SDK packages, platforms, and build tools. |\n| `android docs` | Search and fetch documentation from the official Android Knowledge Base. |\n| `android info` | Print environment information including SDK location, connected devices, and configuration variables. Use specific fields to narrow the output. |\n| `android init` | Initialize the environment and install default Android CLI agent skills (skills that are installed aren't removed if the Android plugin for Antigravity is uninstalled). |\n| `android skills` | Manage Android CLI skills (search, add, remove, list, update). Skills that are installed aren't removed if the Android plugin for Antigravity is uninstalled. |\n| `android update` | Update the Android CLI to the latest version. |\n\n---\n\nFor more documentation, visit [developer.android.com/tools/agents/android-cli](https://developer.android.com/tools/agents/android-cli).\n",
+        "logo": "https://www.gstatic.com/antigravity/plugins/android-cli-plugin/assets/logo.png?v=9d8234ff50a7",
+        "version": "1.0.16625373-android",
+        "suggestedPrompts": [
+          "Create a new Android project called MyFirstApp using the empty-activity template",
+          "Run my app on a Samsung Galaxy Ultra device.",
+          "Test my app and make sure that it's ready to publish to Google Play."
+        ],
+        "displayName": "Android CLI"
+      }
+    },
+    "antigravity-plugins-official/plugin/science": {
+      "customization": {
+        "marketplace": "antigravity-plugins-official",
+        "id": "antigravity-plugins-official/plugin/science",
+        "displayName": "Science",
+        "description": "Curated collection of agent skills for science tasks.",
+        "source": {
+          "archive": {
+            "url": "https://raw.githubusercontent.com/Yhoanes/antigravity-android-plugins/main/plugins/science/science.zip?v=1.3.2",
+            "sha256": "72377c4da2b6d7951bd063ac6491440f5111320d8aaf85feb9c1f685589fcac8"
+          }
+        },
+        "plugin": {},
+        "logo": "https://www.gstatic.com/antigravity/buildWithGoogle/science/logo.svg",
+        "version": "1.3.2-android",
+        "_androidNative": true
+      },
+      "plugin": {
+        "name": "science",
+        "skills": [
+          {
+            "name": "alphafold-database-fetch-and-analyze",
+            "description": "Retrieve and analyze AlphaFold predicted structures for a protein. Use when the user provides a specific UniProt Accession ID and wants structural confidence metrics (pLDDT), domain boundary analysis, or disorder assessment. Do not use if the user only has a protein name, gene name, or amino acid sequence — ask for a UniProt ID first."
+          },
+          {
+            "name": "alphagenome-atlas-website-links",
+            "description": "Constructs deep-links and URLs for the AlphaGenome Atlas website. Supports generating single-variant exploration links (1-based chr:pos:ref>alt), genomic locus views (1-based closed chr:start-end), candidate summary tables, and AlphaGenome reference vs. alternate predictions. Use whenever visualizing, exploring, charting, or linking genetic variants and genomic loci on the AlphaGenome Atlas, or when asked to inspect, view, or link predictions for a genomic variant."
+          },
+          {
+            "name": "alphagenome-single-variant-analysis",
+            "description": "Analyzes genetic variant effects on gene expression (RNA-seq), chromatin accessibility (DNASE), histone marks (ChIP), and transcription factors using the AlphaGenome API. Use when the user asks about non-coding variant effects, pathogenicity, clinical significance, disease associations, functional effects, gene expression changes, splicing disruption, or regulatory effects in promoters and enhancers. Also use for resolving biological terms to tissue/cell-type ontologies (UBERON/CL) or analyzing variants in chr:pos:ref>alt format."
+          },
+          {
+            "name": "alphagenome-variant-impact-score",
+            "description": "Score, annotate, and analyze the functional impact of genetic variants using AlphaGenome Variant Impact (AVI) scores. Query variants in chr:pos:ref>alt format, annotate VCF/tabular callsets, perform saturation mutagenesis window scans (1-based closed chr:start-end), and extract GENCODE v46 GTF gene/exon/junction coordinates all via the AlphaGenome Atlas API."
+          },
+          {
+            "name": "biomolecular-structure-viewer",
+            "description": "Interactive 3D biomolecular structure viewer via Mol*. Renders 3D molecular structures from local workspace files (.cif, .mmcif, .pdb) or conversation artifacts, and manages user 3D annotations and highlighted residues. Use when the user asks to visualise a protein or nucleic acid, display a 3D structure, or asks about 3D biomolecular structure annotations and highlighted residues."
+          },
+          {
+            "name": "chembl-database",
+            "description": "Query the ChEMBL database for bioactive molecules, drug targets, bioactivity data, approved drugs, and chemical structures. Use when the user asks about compounds, targets, IC50/Ki values, drug mechanisms, or structure searches."
+          },
+          {
+            "name": "clinical-trials-database",
+            "description": "Query ClinicalTrials.gov via APIv2. Use when you want to search for trials by condition, drug, location, status, or phase; retrieve trial details by NCT ID; check eligibility/inclusion criteria; count trials across conditions or time periods; identify a sponsor's trial portfolio; find recruiting trials for patient matching."
+          },
+          {
+            "name": "clinvar-database",
+            "description": "Use when needing clinical significance, pathogenicity classifications (e.g., Pathogenic, Benign, VUS), clinical evidence rationales, or finding \"hard positive\" benchmark controls for human genomic variants."
+          },
+          {
+            "name": "credentials",
+            "description": "Instructions for handling API keys and credentials safely, verifying their presence, and prompting the user to add them if missing using a safe protocol."
+          },
+          {
+            "name": "dbsnp-database",
+            "description": "Use when you want to look up, map, and search for short genetic variants (SNPs, indels) in NCBI's dbSNP database. Resolves between rsIDs, genomic coordinates in VCF format, and HGVS strings. For an rsID, returns variant type, gene associations, clinical significance, allele frequencies, and genomic coordinates (GRCh38)."
+          },
+          {
+            "name": "embl-ebi-ols",
+            "description": "Query and search the EMBL-EBI Ontology Lookup Service (OLS) for biomedical ontology terms, definitions, and hierarchies across 250+ ontologies (e.g., GO, DOID, HP). Use when the user asks to search for terms, retrieve details, navigate hierarchies (parents, children, ancestors), look up properties and individuals, get autocomplete suggestions, or access ontology metadata and statistics."
+          },
+          {
+            "name": "encode-ccres-database",
+            "description": "Query the ENCODE Registry of cis-Regulatory Elements (cCREs) via the SCREEN GraphQL API, or make custom queries to the ENCODE Portal REST API for experiments and files (ChIP-seq peaks, etc.). Use when you want to query regulatory annotations or raw experimental data across human cell types."
+          },
+          {
+            "name": "ensembl-database",
+            "description": "Query the Ensembl database to resolve gene, transcript, and protein IDs, fetch genomic or protein sequences, retrieve gene structures (exons), and get variant consequence and effect predictions (VEP). Use this skill as a primary ID translator, genomic sequence database and variant effect prediction tool."
+          },
+          {
+            "name": "foldseek-structural-search",
+            "description": "Performs 3D structural searches of proteins against various databases (PDB, AlphaFold, CATH, MGnify, etc.) using the Foldseek API. Use ONLY when the user provides a physical 3D coordinate file (.cif, .mmcif, or .pdb) and wants to find structurally similar proteins. Do NOT use if the user only provides a protein sequence, gene name, or UniProt ID."
+          },
+          {
+            "name": "gnomad-database",
+            "description": "Query the Genome Aggregation Database (gnomAD). Use when determining the rarity or allele frequency of specific genetic variants, retrieving gene constraint metrics (pLI, LOEUF) to assess loss-of-function intolerance, finding variants in a genomic region or gene, or querying structural variants. Don't use for analyzing individual patient genomes, tracking somatic mutations in cancer (use COSMIC), or requesting raw sequencing reads (use ENA)."
+          },
+          {
+            "name": "gtex-database",
+            "description": "Use when you want to retrieve quantitative RNA expression data and variant eQTL information from the GTEx (Genotype-Tissue Expression) Project across 54 non-diseased tissue sites."
+          },
+          {
+            "name": "human-protein-atlas-database",
+            "description": "Use when you want to retrieve semi-quantitative protein expression and spatial localisation data from the Human Protein Atlas (HPA)."
+          },
+          {
+            "name": "interpro-database",
+            "description": "Identify domains, families, and sites in proteins; find all proteins in a family or sharing a domain; explore species distribution for a domain; annotate genomes with protein families and GO terms. InterPro combines 14 databases (e.g., Pfam, CDD) into one searchable resource. InterPro-N significantly expands annotation and sequence coverage with deep learning. Includes domain architecture (IDA) search."
+          },
+          {
+            "name": "jaspar-database",
+            "description": "Query the JASPAR database for Transcription Factor (TF) binding profiles. Use when retrieving Position Frequency Matrices (PFMs) or Position Weight Matrices (PWMs) for specific TFs, resolving gene symbols to JASPAR Matrix IDs, or getting TF metadata. Supports multiple output formats (MEME, TRANSFAC, PFM, JASPAR, YAML)."
+          },
+          {
+            "name": "literature-search-arxiv",
+            "description": "Search for scientific papers, preprints, and publications on arXiv. Extract metadata, abstracts, and download full-text PDFs or HTML versions of papers. Use when the user asks to find research papers, literature, or specific arXiv IDs."
+          },
+          {
+            "name": "literature-search-biorxiv",
+            "description": "Browse, filter, and download life sciences, biology, and medical preprints from bioRxiv and medRxiv. Supports fetching paper metadata by DOI, and browsing by date range with category and keyword filters. Keyword filtering is local, so date ranges MUST be narrow (1-4 weeks) with a category to prevent timeouts."
+          },
+          {
+            "name": "literature-search-europepmc",
+            "description": "Search Europe PMC for scientific literature and download open-access full texts and PDFs. Retrieve full-text XML/plain text by PMCID, get citation lists and bibliography."
+          },
+          {
+            "name": "literature-search-openalex",
+            "description": "Query the OpenAlex scholarly database for research papers, authors, institutions, topics, sources, publishers, funders, geo-locations, and keywords. Use when searching academic papers, resolving DOIs, downloading open-access PDFs, finding an author's publications, aggregating bibliometric data (citation counts, h-index, impact factor), exploring the research taxonomies, or performing DOI lookups."
+          },
+          {
+            "name": "ncbi-sequence-fetch",
+            "description": "Retrieve protein and nucleotide sequences from NCBI databases using E-utilities. Supports direct accession lookup, CDS translation, gene+organism search, locus lookup, PubMed-linked sequences, patent protein extraction, and organism+length fallback search. Use when you need to fetch biological sequences by accession, gene name, locus tag, PubMed ID, or patent number."
+          },
+          {
+            "name": "openfda-database",
+            "description": "Query, search, and download data from the openFDA API for drugs, devices, foods, tobacco, cosmetics, animal and veterinary products, substances, and transparency data. Use for FDA adverse events, recalls, labeling, approvals, shortages, 510(k) clearances, NDC lookups, and any FDA safety or regulatory data query across all 28 API endpoints."
+          },
+          {
+            "name": "opentargets-database",
+            "description": "Query Open Targets Platform for target-disease associations, drug target discovery, tractability/safety data, genetics/omics evidence, known drugs, for therapeutic target identification."
+          },
+          {
+            "name": "pdb-database",
+            "description": "Use when you want to search for or download experimentally-determined 3D structures for biomolecules (proteins, nucleic acids, bound ligands). Supports searching by sequence similarity, structure similarity, chemical and other attributes. Also use to get metadata about biomolecular structure experiments."
+          },
+          {
+            "name": "predictingthepast",
+            "description": "Ancient text restoration, attribution, dating, contextualization, and embedding via Aeneas (Latin) / Ithaca (Ancient Greek). Use when asked to \"restore\", \"attribute\", \"date\", \"contextualize\", \"find parallels\", \"where was it written\", \"when was it written\", \"embed\", or \"analyze\" an ancient text, inscription, or epigraphic document, or when the user mentions \"Aeneas\", or \"Ithaca\"."
+          },
+          {
+            "name": "protein-sequence-msa",
+            "description": "Performs multiple sequence alignment of proteins with EBI Clustal Omega. Use when you need to align multiple sequences to assess similarity, domain conservation, or key residue conservation. Supports up to 4000 sequences and a maximum file size of 4 MB. Do not use to search for homologous proteins in a database (use MMseqs2, BLAST), align non-protein sequences (DNA, RNA), perform structural alignment (use Foldseek, PyMOL), or if you only have a single sequence."
+          },
+          {
+            "name": "protein-sequence-similarity-search",
+            "description": "Searches for homologous protein sequences using MMseqs2 (fast, default) or BLAST (comprehensive, fallback). Trigger this whenever the user provides a protein sequence or FASTA file and asks to find homologues, sequence matches, or wants to infer protein function based on sequence similarity, but not when the user wants to infer protein function based on structural similarity."
+          },
+          {
+            "name": "pubchem-database",
+            "description": "Query PubChem, search by name/CID/SMILES, retrieve properties, similarity/substructure searches, bioactivity, for cheminformatics. Use when a user asks about a specific chemical, drug, or molecule."
+          },
+          {
+            "name": "pubmed-database",
+            "description": "Search PubMed for scientific literature, including published clinical trials. Fetch abstracts and full text. Link published research to biological databases (gene, protein, nucleotide, PubChem) to discover associations between papers and specific compounds or genes. Verify medical spelling, match raw citations, and cache result sets for bulk processing. Interfaces NCBI E-utilities and PMC BioC APIs."
+          },
+          {
+            "name": "pymol",
+            "description": "Visualize, analyze, and render protein and molecular structures using PyMOL. Use when the user wants to create images of protein structures, perform structural alignments or superposition, measure distances or contacts, highlight binding sites or active site residues, color by B-factor/pLDDT, or analyze protein-ligand interactions. Do not use for docking, molecular dynamics, or sequence-only analysis."
+          },
+          {
+            "name": "quickgo-database",
+            "description": "Query the QuickGO and Evidence & Conclusion Ontology (ECO) REST API. Use this when you need to map genes to biological processes, molecular functions, or cellular components, find genes associated with a specific pathway/GO term, or explore the Gene Ontology hierarchy. Do not use for querying drug targets (use OpenTargets) or mechanistic signaling pathway diagrams (use KEGG)."
+          },
+          {
+            "name": "reactome-database",
+            "description": "Query the Reactome database (Analysis and Content Services). Use when the user asks about pathway analysis, gene list enrichment, retrieving results by token, finding unmapped or not-found identifiers, mapping identifiers, reaction participants (inputs, outputs), pathway hierarchy (including top-level pathways), diagram export, cross-reference mapping, or searching the knowledgebase."
+          },
+          {
+            "name": "string-database",
+            "description": "Query the STRING database for protein-protein interactions (PPIs), functional enrichment, and homology. Use when the user asks about interactions between specific proteins, interaction evidence, confidence scores, protein interaction partners, or pathway enrichments."
+          },
+          {
+            "name": "ucsc-conservation-and-tfbs",
+            "description": "Fetch Evolutionary Conservation scores (phyloP, phastCons) and Transcription Factor Binding Sites (TFBS) from the UCSC Genome Browser. Use when analyzing whether genomic variants or regions are evolutionarily conserved, functionally important, or bounded by TF regulators across major projects (ENCODE, JASPAR, ReMap)."
+          },
+          {
+            "name": "unibind-database",
+            "description": "Queries the UniBind database for experimentally validated transcription factor (TF) binding sites. Use when retrieving direct TF-DNA interaction datasets, downloading binding site coordinates (BED/FASTA) for local analysis, or listing available datasets by species, cell line, or TF name. Don't use to query specific intervals, locations, genes, motif models or expression data."
+          },
+          {
+            "name": "uniprot-database",
+            "description": "Access protein metadata, function, taxonomy, and sequences across UniProtKB, UniParc, and UniRef. Use when searching for proteins, mapping identifiers, or retrieving functional annotations and publications. Don't use for sequence alignment, protein folding, or sequence similarity search (use specialized skills for those tasks)."
+          },
+          {
+            "name": "uv",
+            "description": "Checks whether the uv Python package manager is installed and installs it if missing. Ensures uv is on PATH. Use when another skill requires uv as a prerequisite."
+          },
+          {
+            "name": "workflow-skill-creator",
+            "description": "Distills a completed user workflow or interaction into a reusable agent skill. Use when the user asks to turn their workflow, interaction, or multi-step process into a skill, or when they say \"make this a skill\", \"create a skill from what we just did\", \"package this workflow\" or similar. Do not use for creating skills from scratch without an existing workflow (use a generic skill-creator for that)."
+          }
+        ],
+        "rules": [
+          {
+            "title": "AGENTS.md",
+            "metadata": {
+              "tags": [
+                "plugin_rule"
+              ]
+            },
+            "source": "CORTEX_MEMORY_SOURCE_USER",
+            "textMemory": {
+              "content": "# Science Visualization Priority Rules (Android ARM64 & Cross-Platform)\n\nFor scientific and biomolecular visualization tasks:\n\n1. **On Antigravity for Android (standalone mode without desktop Electron sidecars):**\n   - Prefer **Generative UI** (`generative_ui` interactive HTML/SVG/3Dmol.js/Chart.js widgets rendered inline or as artifacts) and/or high-resolution Python plots (`matplotlib`, `seaborn`, `rdkit`, `pymol`) embedded in the response or artifacts.\n   - Do **not** emit `sidecar://` links unless a science viewer sidecar MCP server is actively registered in `<mcp_servers>`.\n\n2. **When a viewer sidecar MCP server IS registered (Desktop):**\n   - Prefer the interactive sidecar viewer (e.g. Biomolecular Structure Viewer) and include its `sidecar://` pill link in the chat response.\n"
+            },
+            "discoveryCategory": "DISCOVERY_CATEGORY_INSTALLED"
+          }
+        ],
+        "description": "Curated collection of agent skills for science tasks.",
+        "readme": "![Science Plugin: scientific tools for your agent](https://www.gstatic.com/antigravity/buildWithGoogle/science/banner.png)\n\n# Science Plugin\n\nA collection of extensions (e.g. skills) for scientific research tasks, spanning\ngenomics, structural biology, cheminformatics, scientific literature, and more.\n\nEach extension provides structured instructions, scripts, and resources that\nextend Antigravity's capabilities for specialized scientific tasks.\n\n## Usage\n\n### Prerequisites\n\nWe use the `uv` package manager to handle dependencies. The first time you\ntrigger an extension in the Science Plugin, the agent will ask for approval to\ninstall `uv`, and then proceed to respond to your scientific query / task. We\nrecommend restarting Antigravity after this first time installation.\n\nSome skills, such as AlphaGenome and OpenAlex, require an API key to function.\nOthers, such as ClinVar, benefit from an API key to unlock higher rate limits\nbut are still functional without one. The agent should prompt you to obtain the\nAPI key and guide you through writing in the correct location. However, if you\nwould rather do this yourself, you can run a command like this in your terminal:\n`echo \"ALPHAGENOME_API_KEY=your_actual_api_key\" >> ~/.env`\n\n### Customizing or creating extensions\n\nIf you want to customize an existing extension or create a new extension of your\nown, you should **not** modify the files inside the Science Plugin installation\ndirectory, as your changes will be overwritten whenever the Science Plugin is\nupdated. Instead, place your custom or modified extensions elsewhere, e.g.\nskills can be placed in your personal skills directory:\n\n```\n~/.gemini/config/skills/\n```\n\n## Learn More\n\nYou can find examples of Science Plugin use cases, including demos, at\n[antigravity.google/use-cases/science](https://antigravity.google/use-cases/science).\n\n## Licensing & Disclaimer\n\nCopyright 2026 Google LLC\n\nAll software is licensed under the Apache License, Version 2.0 (Apache 2.0); you\nmay not use this file except in compliance with the Apache 2.0 license. You may\nobtain a copy of the Apache 2.0 license at:\nhttps://www.apache.org/licenses/LICENSE-2.0\n\nAs set out in the attached file\n‘[Skill Licences and Terms of Use](SKILL_LICENSES.md)’ certain third party data\nsources referenced within individual Skill files have their own applicable\nlicenses and/or terms of use. See the\n‘[Skill Licences and Terms of Use](SKILL_LICENSES.md)’ file for more\ninformation. You are responsible for ensuring that your use of individual Skill\nfiles complies with any such applicable licenses/ terms of use.\n\nAll other materials are licensed under the Creative Commons Attribution 4.0\nInternational License (CC-BY). You may obtain a copy of the CC-BY license at:\nhttps://creativecommons.org/licenses/by/4.0/legalcode\n\nUnless required by applicable law or agreed to in writing, all software and\nmaterials distributed here under the Apache 2.0 or CC-BY licenses are\ndistributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND,\neither express or implied. See the licenses for the specific language governing\npermissions and limitations under those licenses.\n",
+        "logo": "https://www.gstatic.com/antigravity/buildWithGoogle/science/logo.svg",
+        "version": "1.3.2-android",
+        "displayName": "Science"
+      }
+    },
+    "antigravity-plugins-official/plugin/github": {
+      "customization": {
+        "marketplace": "antigravity-plugins-official",
+        "id": "antigravity-plugins-official/plugin/github",
+        "displayName": "GitHub",
+        "description": "91 native ARM64 GitHub MCP tools (repos, PRs, code review, issues, Actions CI/CD, code search & security) + 1-command Bionic Git/GH OAuth bridge — 100% local on Android without Docker.",
+        "source": {
+          "archive": {
+            "url": "https://raw.githubusercontent.com/Yhoanes/antigravity-android-plugins/main/plugins/github/github.zip?v=2.1.1",
+            "sha256": "5637cc5f6f353c9cabbd5b4f51e06c64c5f7cdd8d8a2db7c0c7e3be2107cb183"
+          }
+        },
+        "plugin": {},
+        "logo": "https://raw.githubusercontent.com/Yhoanes/antigravity-android-plugins/main/plugins/github/logo.svg",
+        "version": "2.1.1-android",
+        "_androidNative": true
+      },
+      "plugin": {
+        "name": "github",
+        "displayName": "GitHub",
+        "version": "2.1.1-android",
+        "logo": "https://raw.githubusercontent.com/Yhoanes/antigravity-android-plugins/main/plugins/github/logo.svg",
+        "description": "91 native ARM64 GitHub MCP tools (repos, PRs, code review, issues, Actions CI/CD, code search & security) + 1-command Bionic Git/GH OAuth bridge — 100% local on Android without Docker.",
+        "readme": "# GitHub (`v2.1.1-android`) — Servidor MCP Nativo ARM64 + Puente Git/OAuth para Android\n\nPlugin oficial nativo **ARM64 (`aarch64`)** para **Antigravity for Android** que ejecuta localmente el motor oficial **`github-mcp-server` (`v2.1.0`) con sus 91 herramientas MCP** sin requerir Docker, integrando además detección automática de sesión (`gh` / `.netrc` / PAT) y parches Bionic para `git` y `gh`.\n\n---\n\n## ¿Por qué este plugin nativo en Android?\n\nEn escritorio, la integración local de GitHub suele requerir **Docker** (`ghcr.io/github/github-mcp-server`), lo cual no puede ejecutarse en teléfonos Android sin root. Esta edición **`Built for Android`** incluye:\n\n| Componente | Descripción |\n| :--- | :--- |\n| **`github-mcp-server` (`v2.1.0` ARM64)** | Binario nativo `aarch64` con los **21 toolsets activados (91 herramientas MCP)**: Repositorios, Ramas, Commits, Pull Requests, Code Review, Issues, GitHub Actions CI/CD, Dependabot, Code Security, Discussions, Gists y Proyectos. |\n| **Auto-Detección de Credenciales (`<2 ms`)** | `start-mcp.sh` detecta automáticamente tu sesión existente en `~/.config/gh/hosts.yml`, `~/.netrc`, `~/.config/github-mcp/token` o variables `GITHUB_PERSONAL_ACCESS_TOKEN` / `GH_TOKEN`. |\n| **`github-mcp-setup` (1 Comando)** | Instala `git` + `gh` si faltan, abre el login OAuth (`https://github.com/login/device`) directo en el navegador de Android vía `xdg-open` y configura `GODEBUG=netdns=cgo`, `GIT_EXEC_PATH` y `~/.netrc` (`0600`) para que `git push` nunca falle por `/bin/sh` ni DNS. |\n| **Modo Zero-Day Siempre En Verde** | Si lo instalas en un teléfono nuevo sin cuenta vinculada, el servidor MCP arranca en `<1s` en verde y guía el inicio de sesión con `github_android_status`. |\n\n---\n\n## Activación Rápida\n\n1. Instálalo con un toque desde **Customizations &rarr; Marketplace &rarr; Built for Android &rarr; GitHub**.\n2. Si ya iniciaste sesión con `gh` en el dispositivo, **las 91 herramientas quedan activas al instante**.\n3. Si aún no has vinculado tu cuenta de GitHub, ejecuta una vez:\n\n```bash\ngithub-mcp-setup\n```\n",
+        "skills": [
+          {
+            "name": "github",
+            "description": "Native Android ARM64 GitHub MCP Server (v2.1.0, 91 tools) and Bionic Git/GH CLI workflow guide for repositories, commits, Pull Requests, code reviews, Issues, GitHub Actions CI/CD logs, Dependabot, and OAuth setup without Docker."
+          }
+        ],
+        "mcpServers": [
+          {
+            "serverName": "github",
+            "originalServerName": "github",
+            "pluginName": "github",
+            "pluginVersion": "2.1.1-android"
+          }
+        ],
+        "suggestedPrompts": [
+          "List my GitHub repositories and open pull requests using the native GitHub MCP server",
+          "Run github-mcp-setup to link my GitHub account and configure Bionic git push on Android",
+          "Inspect the latest GitHub Actions workflow runs and failed job logs for my repository"
+        ]
+      }
+    },
+    "antigravity-plugins-official/plugin/game-studio": {
+      "customization": {
+        "marketplace": "antigravity-plugins-official",
+        "id": "antigravity-plugins-official/plugin/game-studio",
+        "displayName": "Game Studio 2D/3D",
+        "description": "16 native ARM64 Rust MCP tools + GDExtension (C/C++ & Rust) + Zero-Cloud Local APK Compiler for Godot 4.7 Vulkan (120-144 FPS): .gdshader & MultiMesh GPU Instancing (5,000+ units), Rayon Sprite Atlas (PNG/WebP/TGA/DDS), 3D GLB LODs, 0-ms WAV DSP & 144 Hz rish debugger.",
+        "source": {
+          "archive": {
+            "url": "https://raw.githubusercontent.com/Yhoanes/antigravity-android-plugins/main/plugins/game-studio/game-studio.zip?v=2.0.0",
+            "sha256": "8cf5607b6a5091cd25418737f7907bd57aab9b709cdc8f99ccc2f94f4b283a6d"
+          }
+        },
+        "plugin": {},
+        "logo": "https://raw.githubusercontent.com/Yhoanes/antigravity-android-plugins/main/plugins/game-studio/logo.svg",
+        "version": "2.0.0",
+        "_androidNative": true
+      },
+      "plugin": {
+        "name": "game-studio",
+        "displayName": "Game Studio 2D/3D",
+        "version": "2.0.0",
+        "logo": "https://raw.githubusercontent.com/Yhoanes/antigravity-android-plugins/main/plugins/game-studio/logo.svg",
+        "description": "16 native ARM64 Rust MCP tools + GDExtension (C/C++ & Rust) + Zero-Cloud Local APK Compiler for Godot 4.7 Vulkan (120-144 FPS): .gdshader & MultiMesh GPU Instancing (5,000+ units), Rayon Sprite Atlas (PNG/WebP/TGA/DDS), 3D GLB LODs, 0-ms WAV DSP & 144 Hz rish debugger.",
+        "readme": "# Game Studio 2D/3D (`v2.0.0`) — Motor Nativo en Rust ARM64 + `GDExtension` + Compilador Local de `.apk`\n\nPlugin oficial nativo **ARM64 (`aarch64` + `LSE` + `Rayon` multinúcleo)** para **Antigravity for Android** que convierte tu teléfono o tablet en un estudio AAA **100 % local y sin nube** para desarrollar y *portear* videojuegos **2D y 3D a 120–144 FPS** sobre **Godot 4.7 Vulkan**.\n\n> [!TIP]\n> **Novedades de `v2.0.0` (Potencia Nivel Unity `IL2CPP` / C++ 100 % Offline en tu Android):**\n> - **Motor `GDExtension` Nativo ARM64 (`godot_gdextension_build`):** Compila en **~1 segundo** librerías `.so` (`arm64-v8a` Bionic) en **C/C++ (`clang -O3 -march=armv8.1-a`)** o **Rust (`rustc cdylib -O3`)** registradas directamente en `ClassDB` de Godot 4 para mover cientos o miles de unidades RTS/MOBA, *Fog of War* o física pesada a velocidad de código máquina.\n> - **Compilación e Instalación Local de `.apk` en Segundos (`godot_apk_build_deploy`):** Usa **`godot 4.7` headless parcheado** + extractor inteligente HTTP-Range (descarga solo ~120 MB de plantilla Android ahorrando **>1 GB**) + firma `apksigner` v2 e inyección automática de tus `.so` en `lib/arm64-v8a/` para instalar y jugar al instante vía `rish` sin tocar la nube.\n> - **Shaders Vulkan (`.gdshader`) + `MultiMesh` GPU Instancing (`godot_shader_and_world`):** Terreno *splatmap* multicapa con *Fog of War* en GPU, agua estilizada, *toon/cel-shading*, PBR neón con *glow* y escenas `MultiMeshInstance3D` capaces de dibujar **500–5,000 unidades 3D en 1 solo *draw call***.\n> - **Live Debugger 144 Hz (`android_game_profiler`):** Detecta la tasa real de pantalla (`SurfaceFlinger` 60/120/144 Hz) y captura en vivo `logcat -s godot` (errores `GDScript`, trazas de `GDExtension`, Vulkan y RAM `PSS`).\n\n---\n\n## Las 16 Herramientas MCP Nativas en Rust\n\n| Herramienta | Departamento | Función Nativa ARM64 |\n| :--- | :--- | :--- |\n| `studio_status` | Diagnóstico | Verifica motores Rust (`Rayon`, `GLB`, `WAV DSP`, `DDS/TGA`), `godot-bin` 4.7 headless, compiladores `GDExtension` (`clang`/`rustc`), plantillas APK y conexión `rish`. |\n| `godot_toolchain_setup` | Auto-Instalador | Instala y parchea `godot 4.7` (`31-byte prefix`), extrae `gdextension_interface.h`, configura SDK/Keystore Android y descarga solo la plantilla Android vía HTTP Range (ahorra >1 GB). |\n| `godot_scaffold_project` | Motor 2D/3D | Genera proyectos **Godot 4.7 (Vulkan PBR + Glow, 120–144 Hz)** 2D/3D con HUD táctil, preset APK válido y módulo opcional `GDExtension` (`with_gdextension: true`). |\n| `godot_gdextension_build` | Núcleo C++/Rust | Compila librerías nativas `lib*.android.arm64.so` en **C/C++ o Rust** (`~1s`) y escribe `<mod>.gdextension` compatible tanto con consola local como con `.apk` Android. |\n| `godot_shader_and_world` | Vulkan & GPU | Crea shaders `.gdshader` + `.tres` (`rts_splatmap_fog`, `stylized_water`, `neon_pbr_emissive`, `toon_cel_outline`) y enjambres `MultiMeshInstance3D` (1 *draw call*). |\n| `godot_apk_build_deploy` | Build APK 0-Cloud | Exporta en local el `.apk` firmado `arm64-v8a` (con `libgodot_android.so` + tus `.so` de `GDExtension`), lo instala con `pm install` y lanza el juego en pantalla vía `rish`. |\n| `godot_create_scene` | Escenas `.tscn` | Genera escenas `.tscn` válidas (personajes, enemigos, proyectiles, UI) con colisiones y scripts `.gd`. |\n| `godot_validate_project` | QA Estático | Audita referencias `res://` rotas en `.tscn/.tres/.gd/.gdextension` y detecta texturas móviles mayores a `2048px`. |\n| `sprite_pack_atlas` | Arte 2D Multinúcleo | Empaqueta en paralelo con `Rayon` sprites `.png`, `.webp`, `.tga`, `.dds`, `.bmp` y `.jpg` en un **Sprite Atlas RGBA** + `AtlasTexture` (`.tres`). |\n| `sprite_process` | Pixel Art y Luz 2D | Escalado *Nearest-Neighbor*, recorte alfa, *colorkey*, **Mapas Normales 2D Sobel (`generate_normal_map`)**, corte de *spritesheets* e iconos Android. |\n| `model3d_inspect_glb` | Pipeline 3D | Inspector binario `glTF 2.0` (`.glb/.gltf`): mallas, vértices, triángulos, *draw calls*, huesos (`joints`), animaciones y texturas embebidas. |\n| `model3d_optimize_glb` | Pipeline 3D + LODs | Reduce texturas 2K/4K embebidas en `.glb` (PNG/JPEG/WebP) y ejecuta **decimación espacial 3D nativa de triángulos (`simplify_ratio`)**. |\n| `audio_sfx_master` | Audio DSP 0-Delay | Motor DSP Rust (`hound`) para WAV de 8/16/24/32 bits: recorta silencio inicial (`0 ms` attack), normaliza a `-1.0 dBFS` y crea **bucles BGM sin clics**. |\n| `gamedata_balance_sim` | Game Design | Simulador Monte Carlo ultrarrápido (hasta `100,000` duelos en ms) para *Time-To-Kill*, DPS efectivo, armadura estilo Warcraft/DotA y críticos. |\n| `android_game_profiler` | Live Debugger | Perfila juegos a **60–144 Hz** vía `rish`: FPS reales, `SurfaceFlinger` Hz, `gfxinfo`, RAM `PSS`, temperatura y logs en vivo de **`logcat -s godot`**. |\n| `android_godot_launch` | Lanzador | Abre **Godot 4 Android Editor** (`org.godotengine.editor.v4`) o cualquier APK compilado directamente en pantalla vía `rish`. |\n\n---\n\n## Comandos Rápidos en Terminal (`agy-game-studio`)\n\n```bash\n# 1. Preparar compilador local de APK (Godot 4.7 headless + plantilla Android por HTTP Range):\nagy-game-studio setup\n\n# 2. Compilar GDExtension nativo ARM64 (C/C++ o Rust) dentro de un proyecto:\nagy-game-studio gdext /storage/emulated/0/Documents/Games/MiJuego cpp\n\n# 3. Exportar APK firmado en segundos, instalar y lanzar en pantalla:\nagy-game-studio export-apk /storage/emulated/0/Documents/Games/MiJuego\n```\n",
+        "skills": [
+          {
+            "name": "game-architect",
+            "description": "Studio-grade 2D and 3D game architecture on Android ARM64 covering genre patterns (Action RPG, Platformer, RTS, Shooter, Puzzle), mobile GPU/CPU 60-120 FPS budgets, touch-first HUD/controls, object pooling, state machines, and Monte Carlo combat balancing."
+          },
+          {
+            "name": "godot-android",
+            "description": "Build, edit, compile native ARM64 GDExtensions (C/C++/Rust), generate Vulkan .gdshader & MultiMesh worlds, export/install signed Android APKs 100% locally offline, and debug live 120-144 FPS Godot 4.x games on Android (`godot_scaffold_project`, `godot_gdextension_build`, `godot_shader_and_world`, `godot_apk_build_deploy`, `android_game_profiler`)."
+          },
+          {
+            "name": "game-porting-bridge",
+            "description": "End-to-end workflow combining Craft Anything + Ghidra ARM64 (binary/archive reverse engineering) with Game Studio 2D/3D (asset optimization, touch UI redesign, Godot 4 / native SDL3 reconstruction, and Shizuku FPS profiling) to port PC or console games to native Android ARM64."
+          }
+        ],
+        "mcpServers": [
+          {
+            "serverName": "game-studio",
+            "originalServerName": "game-studio",
+            "pluginName": "game-studio",
+            "pluginVersion": "2.0.0"
+          }
+        ],
+        "suggestedPrompts": [
+          "Crea un proyecto 3D en Godot 4.7 con GDExtension nativo ARM64 (NativeMobaCore), shader Vulkan y enjambre MultiMesh listo para exportar APK en local",
+          "Compila e instala mi juego de Godot 4 en un APK nativo ARM64 sin nube (godot_apk_build_deploy) y mide los 144 FPS reales y logs con rish",
+          "Empaqueta mis sprites (.png/.tga/.dds/.webp) en un Atlas 2D con mapas normales, optimiza modelos 3D .glb con LODs y elimina la latencia del audio"
+        ]
+      }
+    },
+    "antigravity-plugins-official/plugin/agy-adb-bridge": {
+      "customization": {
+        "marketplace": "antigravity-plugins-official",
+        "id": "antigravity-plugins-official/plugin/agy-adb-bridge",
+        "displayName": "AGY ADB Bridge",
+        "description": "Puente nativo en Rust ARM64 de permisos uid=2000(shell) sin Shizuku externo: emparejamiento ADB inalambrico con llave RSA persistente, modo local 127.0.0.1:5555 inmune a apagar el Wi-Fi, auto-descubrimiento mDNS 0% bateria y wrapper inteligente rish con fallback anti-bloqueo de 2s para MIUI/HyperOS.",
+        "source": {
+          "archive": {
+            "url": "https://raw.githubusercontent.com/Yhoanes/antigravity-android-plugins/main/plugins/agy-adb-bridge/agy-adb-bridge.zip?v=1.0.1",
+            "sha256": "70672586a7f8a107055b67f5590913e62418e3535e9af0955d89607bb893e1a7"
+          }
+        },
+        "plugin": {},
+        "logo": "https://raw.githubusercontent.com/Yhoanes/antigravity-android-plugins/main/plugins/agy-adb-bridge/logo.svg",
+        "version": "1.0.1",
+        "_androidNative": true
+      },
+      "plugin": {
+        "name": "agy-adb-bridge",
+        "displayName": "AGY ADB Bridge",
+        "version": "1.0.1",
+        "logo": "https://raw.githubusercontent.com/Yhoanes/antigravity-android-plugins/main/plugins/agy-adb-bridge/logo.svg",
+        "description": "Puente nativo en Rust ARM64 de permisos uid=2000(shell) sin Shizuku externo: emparejamiento ADB inalambrico con llave RSA persistente, modo local 127.0.0.1:5555 inmune a apagar el Wi-Fi, auto-descubrimiento mDNS 0% bateria y wrapper inteligente rish con fallback anti-bloqueo de 2s para MIUI/HyperOS.",
+        "readme": "# AGY ADB Bridge v1.0.1 — Puente Nativo `uid=2000(shell)` en Rust ARM64\n\n**`agy-adb-bridge` (`v1.0.1`)** es un plugin MCP + CLI compilado en **Rust ARM64 nativo (`aarch64`)** para **Antigravity for Android** que elimina la dependencia de una app externa de Shizuku en segundo plano, evitando desconexiones y bloqueos de batería en Xiaomi MIUI / HyperOS.\n\n---\n\n## ¿Qué resuelve?\n\n1. **Llave RSA persistente (`$HOME/.android/adbkey`) + `adb tcpip 5555`:**\n   * Vinculas **una sola vez** con el código de 6 dígitos de *Depuración inalámbrica*.\n   * El puente activa `127.0.0.1:5555` en local para que `uid=2000(shell)` siga funcionando **incluso si apagas el Wi-Fi o sales con datos móviles** (hasta el próximo reinicio del equipo).\n2. **Wrapper inteligente auto-reparable en `$PREFIX/bin/rish`:**\n   * No toca `/data/user/0/com.agy/files/runtime/bin/rish`.\n   * Se auto-repara al instante si una actualización o reinicio de `com.agy` sobreescribe `$PREFIX/bin/rish`.\n   * Si `adb` aún no está vinculado, cae en *fallback* limpio a Shizuku con un **watchdog estricto de 2 segundos** para no quedarse colgado nunca.\n3. **Auto-descubrimiento mDNS bajo demanda (`224.0.0.251:5353`):**\n   * 0% consumo de batería en reposo (cero procesos o *polling* en segundo plano).\n   * Detecta automáticamente los puertos dinámicos `_adb-tls-pairing._tcp` y `_adb-tls-connect._tcp`.\n\n---\n\n## Las 7 Herramientas MCP Incluidas\n\n1. `adb_bridge_status`: Diagnóstico completo (`127.0.0.1:5555`, llave RSA, backend activo, mDNS, salud de `$PREFIX/bin/rish` y fallback Shizuku).\n2. `adb_bridge_discover`: Escaneo mDNS bajo demanda de puertos activos de Depuración Inalámbrica.\n3. `adb_bridge_pair`: Emparejamiento único con código de 6 dígitos (`adb pair`), conexión TLS, promoción automática a `tcpip 5555` y verificación de `uid=2000(shell)`.\n4. `adb_bridge_connect`: Reconexión rápida tras un reinicio usando tu llave `$HOME/.android/adbkey` sin volver a emparejar.\n5. `adb_bridge_shell`: Ejecuta cualquier comando como `uid=2000(shell)`.\n6. `adb_bridge_configure`: Cambia entre modo `tcpip`, `tls_only` o `shizuku_only`, puerto local o desconexión rápida.\n7. `adb_bridge_setup`: Instala `android-tools` (`adb`) vía `pkg` y repara wrappers en `$PREFIX/bin`.\n\n---\n\n## Uso Rápido\n\n```sh\n# 1. Ver estado del puente:\nagy-adb status\n\n# 2. Vincular una sola vez (con Depuración inalámbrica -> código de 6 dígitos abierto):\nagy-adb pair 123456\n\n# 3. Ejecutar cualquier comando elevado con rish o agy-adb:\nrish -c \"id\"\nagy-adb exec \"pm list packages -3\"\n```\n",
+        "skills": [
+          {
+            "name": "agy-adb-bridge",
+            "description": "Native Android ARM64 Rust ADB & Shizuku bridge providing persistent uid=2000(shell) permissions via android-tools ($PREFIX/bin/adb + $HOME/.android/adbkey + adb tcpip 5555 on 127.0.0.1:5555), zero-polling mDNS discovery, and a self-healing rish wrapper with a 2s MIUI-safe Shizuku fallback. Use whenever checking, pairing, reconnecting, or troubleshooting elevated shell/rish permissions on Android."
+          }
+        ],
+        "mcpServers": [
+          {
+            "serverName": "agy-adb-bridge",
+            "originalServerName": "agy-adb-bridge",
+            "pluginName": "agy-adb-bridge",
+            "pluginVersion": "1.0.1"
+          }
+        ],
+        "suggestedPrompts": [
+          "Revisa el estado de AGY ADB Bridge y escanea puertos de Depuracion Inalambrica por mDNS",
+          "Vincula el puente ADB nativo con mi codigo de 6 digitos de Depuracion Inalambrica y activa 127.0.0.1:5555",
+          "Reconecta el puente ADB usando la llave RSA guardada o verifica que rish responde sin bloqueos"
+        ]
+      }
+    },
+    "antigravity-plugins-official/plugin/unity-android": {
+      "customization": {
+        "marketplace": "antigravity-plugins-official",
+        "id": "antigravity-plugins-official/plugin/unity-android",
+        "displayName": "Unity Studio Android",
+        "description": "13 herramientas MCP nativas en Rust ARM64 + Unity CLI v1.0.0 oficial porteado para desarrollar, auditar, compilar ($0 Cloud CI en Unity 6.3 LTS Personal) y depurar en vivo juegos Unity 2D/3D a 120-144 FPS en Android: escenas YAML y GUIDs .meta sin roturas, shaders anti-stripping, .unitypackage offline, auto-instalacion APK y Live Debugger con rish.",
+        "source": {
+          "archive": {
+            "url": "https://raw.githubusercontent.com/Yhoanes/antigravity-android-plugins/main/plugins/unity-android/unity-android.zip?v=1.0.0",
+            "sha256": "e495ed60400fc2787cb413154ff3b0491b44419e25305795f078be9410f2d87d"
+          }
+        },
+        "plugin": {},
+        "logo": "https://raw.githubusercontent.com/Yhoanes/antigravity-android-plugins/main/plugins/unity-android/logo.svg",
+        "version": "1.0.0",
+        "_androidNative": true
+      },
+      "plugin": {
+        "name": "unity-android",
+        "displayName": "Unity Studio Android",
+        "version": "1.0.0",
+        "logo": "https://raw.githubusercontent.com/Yhoanes/antigravity-android-plugins/main/plugins/unity-android/logo.svg",
+        "description": "13 herramientas MCP nativas en Rust ARM64 + Unity CLI v1.0.0 oficial porteado para desarrollar, auditar, compilar ($0 Cloud CI en Unity 6.3 LTS Personal) y depurar en vivo juegos Unity 2D/3D a 120-144 FPS en Android: escenas YAML y GUIDs .meta sin roturas, shaders anti-stripping, .unitypackage offline, auto-instalacion APK y Live Debugger con rish.",
+        "readme": "# Unity Studio Android (`v1.0.0`) — Motor Nativo en Rust ARM64 + `unity-cli` v1.0.0 Oficial Porteado\n\nPlugin oficial nativo **ARM64 (`aarch64` + `LSE`)** para **Antigravity for Android** que une un motor MCP ultrarrápido en **Rust puro (`<10 MB` RAM, arranque instantáneo)** con el **`unity-cli v1.0.0` oficial de Unity Technologies porteado a Android ARM64**, permitiéndote crear, auditar, compilar por **\\$0 en la nube** (**Unity 6.3 LTS `6000.3.28f1` Personal**) y depurar en vivo videojuegos **2D y 3D a 120–144 FPS** directamente desde tu teléfono o tablet.\n\n> [!TIP]\n> **Flujo Completo Zero-PC Verificado en Dispositivo Real:**\n> 1. **Autoría Local sin Roturas:** Genera proyectos **Unity 6.3 LTS (`6000.3.28f1`, 100 % compatible con licencia gratuita Unity Personal)** con controles táctiles, desbloqueo de pantalla **120–144 Hz** (`optimizedFramePacing = false`) y shader `Assets/Resources/NeonLit.shader` inmune al *stripping* de Vulkan/GLES3 (cero pantallas magenta `#FF00FF`).\n> 2. **Compilación Cloud \\$0 (`arm64-v8a` IL2CPP):** Compila el `.apk` o `.aab` gratis con **GitHub Actions (`GameCI`)** o **Unity Cloud Build** usando activación OAuth de un toque.\n> 3. **Instalación y Telemetría en Vivo (`rish`):** Instala el `.apk` directo en tu Android, captura excepciones C#/IL2CPP en `logcat -s Unity` y mide FPS reales, hercios de pantalla (`SurfaceFlinger`), `PSS` RAM y temperatura.\n\n---\n\n## Las 13 Herramientas MCP Nativas en Rust\n\n| Herramienta | Departamento | Función Nativa ARM64 |\n| :--- | :--- | :--- |\n| `unity_status` | Diagnóstico | Verifica el motor Rust ARM64, estado y sesión OAuth de `unity-cli v1.0.0`, conexión `rish`/ADB y herramientas Cloud (`gh`, `git`). |\n| `unity_cli_exec` | CLI Oficial | Ejecuta cualquier subcomando oficial de **`unity-cli v1.0.0`** en Android (`releases`, `docs`, `auth`, `license`, `projects`, `vcs diff/blame/guid`, `pipeline cloud-build`) con salida JSON limpia. |\n| `unity_cli_setup` | Auto-Instalador | Descarga desde el CDN de Unity y parchea automáticamente `unity-linux-arm64` + `glibc` de 31 bytes + shim `libunity_android_compat.so` (`ENOSYS` para syscalls `217/218/219`) y wrappers `$PREFIX/bin/{unity,agy-unity}`. |\n| `unity_project_create` | Motor 2D/3D | Crea proyectos **Unity 6.3 LTS (`6000.3.28f1`)** 2D o 3D preconfigurados para Android `arm64-v8a` IL2CPP, 120–144 Hz, *New Input System* táctil, `Resources/NeonLit.shader`, `.meta` deterministas y workflow CI \\$0. |\n| `unity_script_create` | Scripting C# | Crea o actualiza scripts `.cs`, shaders o UI Toolkit validando coincidencia exacta `class == archivo` en `MonoBehaviour` y generando su `.meta` con GUID determinista. |\n| `unity_scene_build` | Serializador YAML | Construye escenas `.unity` y `.prefab` (`%YAML 1.1`) puras en Rust con cámara, luz, primitivas 2D/3D, colisionadores, `Rigidbody` y enlace de scripts por `guid`. |\n| `unity_yaml_audit` | QA Pre-Vuelo | Audita en `<1s` antes de compilar: repara `.meta` faltantes, detecta GUIDs duplicados, verifica enlaces `&fileID` en escenas/prefabs y valida llaves/clases C#. |\n| `unity_package_io` | Paquetes Offline | Motor `.unitypackage` puro en Rust (`tar.gz`): inspecciona (`inspect`), importa (`import`) o exporta (`export`) carpetas `Assets/` conservando sus GUIDs. |\n| `unity_asset_opt` | Arte 3D y Audio | Inspecciona presupuestos móviles de modelos `.glb` (triángulos, huesos, *draw calls*) y masteriza audio `.wav` sin latencia (`0 ms` attack, `-1.0 dBFS` y loops BGM). |\n| `unity_ci_workflow` | Cloud Build \\$0 | Orquesta compilaciones gratuitas en **GitHub Actions (`GameCI`)**: `scaffold` (con limpieza de ~35 GB de disco y activación Personal automática), `trigger`, `status`, `logs` de errores `CS...` y `download_apk`. |\n| `unity_apk_deploy` | Despliegue APK | Instala tu `.apk` en el teléfono vía `rish` (auto-resolviendo cambios de firma `INSTALL_FAILED_UPDATE_INCOMPATIBLE`), limpia `logcat` y lanza el juego en pantalla. |\n| `unity_live_debug` | Live Debugger | Captura en vivo `logcat -s Unity` (excepciones C#, shaders, `Debug.Log`) junto a FPS, `gfxinfo`, tasa de refresco real (`60/120/144 Hz`), RAM `PSS` y temperatura de batería. |\n| `unity_remote_mcp` | Puente Remoto | Puente HTTP JSON-RPC opcional para controlar un Unity 6 Editor abierto en PC/Mac vía Wi-Fi local o Tailscale. |\n\n---\n\n## Activación Rápida del `unity-cli` Oficial\n\nLas **13 herramientas MCP en Rust** arrancan en `<2 ms` apenas instalas el plugin desde el Marketplace. Para descargar y activar el binario oficial **`unity-cli v1.0.0`** en terminal (o al ejecutar `unity` por primera vez):\n\n```bash\n# Instala y parchea automaticamente unity-linux-arm64 v1.0.0 + glibc:\nagy-unity setup\n\n# Inicia sesion OAuth con tu cuenta gratuita de Unity Personal:\nunity auth login\n```\n",
+        "skills": [
+          {
+            "name": "unity-android",
+            "description": "Native Android ARM64 Unity 6 Studio & Ported Official Unity CLI v1.0.0 workflow guide. Use whenever creating, editing, auditing, building ($0 GitHub GameCI / Unity Cloud Build), installing, or live-debugging Unity 2D/3D Android games (`unity_project_create`, `unity_script_create`, `unity_scene_build`, `unity_yaml_audit`, `unity_package_io`, `unity_cli_exec`, `unity_ci_workflow`, `unity_apk_deploy`, `unity_live_debug`)."
+          }
+        ],
+        "mcpServers": [
+          {
+            "serverName": "unity-android",
+            "originalServerName": "unity-android",
+            "pluginName": "unity-android",
+            "pluginVersion": "1.0.0"
+          }
+        ],
+        "suggestedPrompts": [
+          "Crea un proyecto Unity 6.3 LTS 3D o 2D optimizado para Android ARM64 (120-144 FPS) con controles tactiles, shader NeonLit y escena jugable",
+          "Audita las escenas .unity, prefabs, scripts C# y GUIDs .meta de mi proyecto y compila el APK gratis con GitHub Actions GameCI",
+          "Instala mi APK de Unity en el telefono con rish, captura excepciones C# en logcat -s Unity y mide los FPS reales y RAM"
+        ]
+      }
+    },
+    "antigravity-plugins-official/plugin/agy-remotion": {
+      "customization": {
+        "marketplace": "antigravity-plugins-official",
+        "id": "antigravity-plugins-official/plugin/agy-remotion",
+        "displayName": "Remotion Studio Android",
+        "description": "10 herramientas MCP nativas en Rust ARM64 + Motor oficial Remotion 4.0.544 porteado a Android (compositor Rust musl + Chromium Headless + GPU h264_mediacodec) y Skills oficiales de Remotion para programar, previsualizar en vivo y renderizar videos React/TypeScript a 60 FPS.",
+        "source": {
+          "archive": {
+            "url": "https://raw.githubusercontent.com/Yhoanes/antigravity-android-plugins/main/plugins/agy-remotion/agy-remotion.zip?v=1.0.1",
+            "sha256": "2689fa14517ee441981131f660b725fdaf1d02f30d87ab948dd523bcbb1cbca5"
+          }
+        },
+        "plugin": {},
+        "logo": "https://raw.githubusercontent.com/Yhoanes/antigravity-android-plugins/main/plugins/agy-remotion/logo.svg",
+        "version": "1.0.1",
+        "_androidNative": true
+      },
+      "plugin": {
+        "name": "agy-remotion",
+        "displayName": "Remotion Studio Android",
+        "version": "1.0.1",
+        "logo": "https://raw.githubusercontent.com/Yhoanes/antigravity-android-plugins/main/plugins/agy-remotion/logo.svg",
+        "description": "10 herramientas MCP nativas en Rust ARM64 + Motor oficial Remotion 4.0.544 porteado a Android (compositor Rust musl + Chromium Headless + GPU h264_mediacodec) y Skills oficiales de Remotion para programar, previsualizar en vivo y renderizar videos React/TypeScript a 60 FPS.",
+        "readme": "# Remotion Studio Android (`v1.0.0`) — Motor Oficial Remotion 4.0 ARM64 + Servidor MCP Nativo en Rust\n\nPlugin nativo **ARM64 (`aarch64` + `LSE`)** para **Antigravity for Android** que une un servidor MCP ultrarrápido en **Rust puro (`<5 MB` RAM, arranque instantáneo)** con el **motor oficial Remotion `v4.0.544` porteado a Android Bionic**, junto con los **Skills oficiales de Remotion** (`remotion-best-practices`, `remotion-markup`, `remotion-saas`, `remotion-captions`, `remotion-studio`, `remotion-render`) para programar, previsualizar en vivo y exportar videos en **React & TypeScript a 60 FPS** directamente desde tu teléfono o tablet.\n\n> [!TIP]\n> **Arquitectura Android ARM64 Verificada en Dispositivo Real:**\n> 1. **Compositor Rust `musl` ARM64 + FFmpeg 7.1 (`remotionshm`):** Ejecuta `@remotion/compositor-linux-arm64-musl` a velocidad nativa de CPU mediante un micro-runtime `musl` aislado (`~2 MB`).\n> 2. **Proyectos `<50 KB` en `/sdcard/Video` (`noexec`-safe):** El motor compartido vive en `$PREFIX/opt/remotion-engine`, evitando descargar ~400 MB de `node_modules` por proyecto y eliminando errores `Permission denied` en almacenamiento compartido.\n> 3. **Puente Bionic + Chromium Headless + GPU MediaCodec:** Desbloquea `process.platform === 'android'`, preserva `@esbuild/android-arm64`, renderiza en Chromium ARM64 sin bloqueos de `requestAnimationFrame` e indexa el `.mp4` al instante en la Galería de Android (`MediaStore`) vía `rish`.\n\n---\n\n## Las 10 Herramientas MCP Nativas en Rust\n\n| Herramienta | Departamento | Función Nativa ARM64 |\n| :--- | :--- | :--- |\n| `remotion_status` | Diagnóstico | Verifica Remotion 4.0, compositor `musl` ARM64, Chromium, `ffmpeg` (`h264_mediacodec` GPU) y `rish`. |\n| `remotion_setup` | Auto-Instalador | Instala y configura en 1 paso `chromium`, `ffmpeg`, `remotion-engine` y el micro-runtime `musl` ARM64. |\n| `remotion_project_create` | Plantillas 60 FPS | Crea proyectos React/TS ligeros (`saas_launch`, `apple_keynote`, `viral_reels_9_16`, `code_walkthrough`, `data_charts`) en `16:9`, `9:16`, `1:1` o `4:5`. |\n| `remotion_composition_write` | Escenas React | Crea o actualiza componentes `.tsx` y registra `<Composition>` automáticamente en `src/Root.tsx`. |\n| `remotion_compositions_list` | Inspector | Empaqueta el proyecto y devuelve todas las composiciones registradas, dimensiones, FPS y `defaultProps`. |\n| `remotion_still_render` | QA Visual `<2.5s` | Renderiza cualquier fotograma exacto a `.png` o `.jpeg` para verificar tipografía, contraste y físicas `spring` antes del render completo. |\n| `remotion_render_video` | Exportador MP4 | Renderiza `.mp4`/`.webm`/`.gif` a 30/60 FPS con opción hardware `gpu_mediacodec` y escaneo inmediato en Galería Android. |\n| `remotion_studio_server` | Editor en Vivo | Levanta **Remotion Studio** en `127.0.0.1:3100` y lo abre en el navegador Android vía `xdg-open` para editar la línea de tiempo en vivo. |\n| `remotion_captions_generate` | Subtítulos & TTS | Genera subtítulos `@remotion/captions` sincronizados palabra por palabra (+ locución neuronal `edge-tts` opcional). |\n| `remotion_cli_exec` | CLI Oficial | Ejecuta cualquier subcomando oficial de `@remotion/cli` (`versions`, `benchmark`, `bundle`, `compositions`) bajo el puente Android ARM64. |\n\n---\n\n## Activación Rápida del Motor Remotion 4.0\n\nLas **10 herramientas MCP en Rust** arrancan en `<5 ms` tras instalar el plugin desde el Marketplace. Para aprovisionar por primera vez Chromium ARM64 + Remotion 4.0 + el compositor `musl` (puedes pedírselo al agente con `remotion_setup` o ejecutar en terminal):\n\n```bash\nagy-remotion-setup\n```\n",
+        "skills": [
+          {
+            "name": "agy-remotion",
+            "description": "Native Android ARM64 Remotion 4.0 Studio & Official Remotion Skills guide. Use whenever creating, designing, previewing, or rendering programmatic React/TypeScript videos, SaaS product launches, Apple/Keynote trailers, 9:16 kinetic-caption Reels/TikToks, animated code walkthroughs, charts, maps, or motion graphics (`remotion_status`, `remotion_setup`, `remotion_project_create`, `remotion_composition_write`, `remotion_still_render`, `remotion_render_video`, `remotion_studio_server`, `remotion_captions_generate`)."
+          }
+        ],
+        "mcpServers": [
+          {
+            "serverName": "agy-remotion",
+            "originalServerName": "agy-remotion",
+            "pluginName": "agy-remotion",
+            "pluginVersion": "1.0.1"
+          }
+        ],
+        "suggestedPrompts": [
+          "Crea un video promocional SaaS o Keynote de 15s a 60 FPS con animaciones spring, tarjetas con brillo y contadores dinamicos usando Remotion",
+          "Genera un Reel 9:16 con tipografia cinetica sincronizada palabra por palabra (@remotion/captions) y exportalo en MP4 acelerado por GPU",
+          "Abre Remotion Studio en vivo en mi navegador Android para previsualizar y editar las escenas React fotograma a fotograma"
+        ]
+      }
+    },
+    "antigravity-plugins-official/plugin/artex-audit": {
+      "customization": {
+        "marketplace": "antigravity-plugins-official",
+        "id": "antigravity-plugins-official/plugin/artex-audit",
+        "displayName": "ARTEX Audit Core & Dual-Graph",
+        "description": "12 herramientas MCP nativas en Rust ARM64 + SQLite WAL porteando el motor de auditoría autorizada de ARTEX Global: Grafo Dual (Asset Graph + Exploration Graph), todolist multi-ronda, trazas compartidas entre subagentes, Hook PreToolUse (artex-guard) y Mini-Dashboard Web local (127.0.0.1:8787) con exportación Markdown/CSV.",
+        "source": {
+          "archive": {
+            "url": "https://raw.githubusercontent.com/Yhoanes/antigravity-android-plugins/main/plugins/artex-audit/artex-audit.zip?v=1.0.0",
+            "sha256": "cf60fe71259d25864f79d54c6cb9ad9bb53e671eb1ebecf860bcf1360518ee53"
+          }
+        },
+        "plugin": {},
+        "logo": "https://raw.githubusercontent.com/Yhoanes/antigravity-android-plugins/main/plugins/artex-audit/logo.svg?v=1.0.0",
+        "version": "1.0.0",
+        "_androidNative": true
+      },
+      "plugin": {
+        "name": "artex-audit",
+        "displayName": "ARTEX Audit Core & Dual-Graph",
+        "version": "1.0.0",
+        "logo": "https://raw.githubusercontent.com/Yhoanes/antigravity-android-plugins/main/plugins/artex-audit/logo.svg?v=1.0.0",
+        "description": "12 herramientas MCP nativas en Rust ARM64 + SQLite WAL porteando el motor de auditoría autorizada de ARTEX Global: Grafo Dual (Asset Graph + Exploration Graph), todolist multi-ronda, trazas compartidas entre subagentes, Hook PreToolUse (artex-guard) y Mini-Dashboard Web local (127.0.0.1:8787) con exportación Markdown/CSV.",
+        "readme": "# ARTEX Audit Core & Dual-Graph (`v1.0.0`) — Motor de Auditoría Autorizada en Rust ARM64 + SQLite WAL\n\nPlugin nativo **ARM64 (`aarch64` + `LSE`)** para **Antigravity for Android** que porta la arquitectura central de [`jiwoochris/artex-global`](https://github.com/jiwoochris/artex-global) (`AGPL-3.0`) a un binario ultrarrápido en **Rust puro (`559 KB`, `<10 MB` RAM)** sobre **SQLite 3.54+ WAL (`~/.gemini/artex/artex.db`)** — **cero Docker y cero PostgreSQL**.\n\n> [!IMPORTANT]\n> **Uso Autorizado Exclusivamente (`artex-guard` Activo):**\n> Diseñado estrictamente para auditar aplicaciones propias, servidores locales (`localhost` / `127.0.0.1`), laboratorios aislados (OWASP Juice Shop, DVWA) o entornos con autorización explícita por escrito registrada en `artex_scope_configure`. Incluye el hook `PreToolUse` (`artex-guard`) activo por defecto para bloquear comandos destructivos y controlar el alcance.\n\n---\n\n## Arquitectura en Antigravity Android\n\n1. **Grafo Dual Anclado (`Asset Graph` ⇄ `Exploration Graph`):**\n   - **Asset Graph (Global):** Deduplica jerárquicamente `root_domain → subdomain → ip → service → app → endpoint` y soporta búsqueda DSL (`type=endpoint status=200 value~/api/`).\n   - **Exploration Graph (Por Tarea):** Registra la cadena `goal → intent → fact → finding` conectada a activos reales mediante `exploration_anchors`.\n2. **Intercambio de Trazas entre Subagentes + Todolist del Planner:**\n   - Permite que múltiples subagentes (`/teamwork` / `swarm`) compartan observaciones de proceso (`artex_worker_trace`) y avancen en orden de dependencias sin repetir pruebas.\n3. **Mini-Dashboard Web Local (`http://127.0.0.1:8787`):**\n   - Servidor HTTP nativo embebido en el propio binario Rust con interfaz oscura bilingüe (**ES / EN**), diagrama SVG interactivo del Grafo Dual, filtro de severidades, auditoría `PreToolUse` y descarga en 1 clic de reportes **CSV** y **Markdown**.\n\n---\n\n## Las 12 Herramientas MCP Nativas en Rust\n\n| Herramienta | Categoría | Función Nativa ARM64 |\n| :--- | :--- | :--- |\n| `artex_audit_status` | Diagnóstico | Estado del motor Rust, versión SQLite WAL, conteos del Grafo Dual y estado del Dashboard `:8787`. |\n| `artex_scope_configure` | Alcance & Guard | Configura dominios/IPs autorizados y reglas personalizadas de intercepción `PreToolUse`. |\n| `artex_task_manage` | Orquestación | Crea/lista tareas de auditoría y gestiona el *todolist* compartido por dependencias del Planner. |\n| `artex_asset_upsert` | Asset Graph | Inserta y deduplica nodos en el grafo global de activos con enlace padre-hijo. |\n| `artex_asset_dsl_search` | Asset Graph | Consulta rápida tipo DSL (`type=endpoint`, `host~api`, `tech~next`, `status=200`). |\n| `artex_graph_record` | Exploration Graph | Registra `goal`, `intent`, `fact`, `hint`, aristas de linaje y anclas a `asset_ids` (`prove_goal`). |\n| `artex_graph_overview` | Grafo Dual | Snapshot completo de objetivos, intents, hechos, hallazgos y superficie pendiente de auditar. |\n| `artex_worker_trace` | Multi-Agente | Comparte y busca trazas de ejecución entre workers (`record`, `search`, `get`). |\n| `artex_finding_manage` | Vulnerabilidades | Registra, actualiza o re-verifica (`retested_fixed`) hallazgos con **CVSS v3.1**, **CWE** y mitigación. |\n| `artex_evidence_archive` | Evidencia | Archiva peticiones/respuestas HTTP sanitizadas con huella de integridad vinculadas a cada hallazgo. |\n| `artex_report_export` | Entregables | Exporta informes ejecutivos y técnicos en **Markdown (`.md`)** o **CSV (`.csv`)** en español o inglés. |\n| `artex_dashboard_server` | Consola Web | Inicia, detiene o abre (`xdg-open`) el Mini-Dashboard local en `http://127.0.0.1:8787`. |\n\n---\n\n## CLI en Terminal (`$PREFIX/bin/artex-audit`)\n\n```bash\nartex-audit status\nartex-audit dashboard open      # Levanta http://127.0.0.1:8787 y lo abre en el navegador Android\nartex-audit report markdown     # Exporta el informe completo en Markdown\nartex-audit report csv          # Exporta la tabla de hallazgos en CSV\n```\n",
+        "skills": [
+          {
+            "name": "artex-audit",
+            "description": "Structured authorized security auditing using ARTEX Global's Dual-Graph architecture (Asset Graph + Exploration Graph), multi-round Planner todolist, worker trace sharing, PreToolUse Guard, and the local 127.0.0.1:8787 Mini-Dashboard in native Rust ARM64 + SQLite."
+          }
+        ],
+        "rules": [
+          {
+            "title": "AGENTS.md",
+            "metadata": {
+              "tags": [
+                "plugin_rule"
+              ]
+            },
+            "source": "CORTEX_MEMORY_SOURCE_USER",
+            "textMemory": {
+              "content": "# ARTEX Audit Core & Dual-Graph Rules (Android ARM64)\n\nWhen the `artex-audit` plugin is enabled:\n\n1. **Authorized Scope Only (Strict Legal & Safety Boundary):**\n   - Only run security assessments, surface discovery, or verification against local sandboxes (`localhost`, `127.0.0.1`), local workspace codebases, or external targets explicitly authorized in writing and registered via `artex_scope_configure`.\n   - Never run destructive commands, DoS, or unauthorized data exfiltration. The bundled `PreToolUse` hook (`artex-guard`) actively audits `run_command` and gates external scanners against `companies.scope_patterns`.\n\n2. **Dual-Graph Audit Workflow (`$HOME/.gemini/artex/artex.db`):**\n   - **Step 1 (Task & Scope):** Call `artex_scope_configure` (if adding a new authorized target) and `artex_task_manage` (`action: \"create\"`) with an `initial_goal` and `lang` (`es` by default).\n   - **Step 2 (Asset Graph):** Persist discovered domains, services, apps, and endpoints via `artex_asset_upsert` (`root_domain -> subdomain -> ip -> service -> app -> endpoint`) and query them with `artex_asset_dsl_search`.\n   - **Step 3 (Exploration Graph & Worker Traces):** Track reasoning lineage (`goal -> intent -> fact -> finding`) via `artex_graph_record` anchored to `asset_ids`, and share intermediate observations across subagents via `artex_worker_trace`.\n   - **Step 4 (Findings, Evidence & Dashboard):** Record verified issues with CWE/CVSS and remediation via `artex_finding_manage` + `artex_evidence_archive`, export reports via `artex_report_export`, and launch the live console at `http://127.0.0.1:8787` via `artex_dashboard_server` (`action: \"start\"`).\n"
+            }
+          }
+        ],
+        "mcpServers": [
+          {
+            "serverName": "artex-audit",
+            "originalServerName": "artex-audit",
+            "pluginName": "artex-audit",
+            "pluginVersion": "1.0.0"
+          }
+        ],
+        "suggestedPrompts": [
+          "Inicia una auditoría de seguridad sobre mi servidor local o proyecto actual registrando activos y hallazgos en el Grafo Dual de ARTEX",
+          "Levanta el Mini-Dashboard web de ARTEX en 127.0.0.1:8787 y ábrelo en mi navegador para explorar el Grafo Dual y los hallazgos",
+          "Exporta el informe ejecutivo y técnico de auditoría en Markdown y CSV desde la base SQLite de ARTEX"
+        ]
+      }
+    },
+    "antigravity-plugins-official/plugin/artex-recon": {
+      "customization": {
+        "marketplace": "antigravity-plugins-official",
+        "id": "antigravity-plugins-official/plugin/artex-recon",
+        "displayName": "ARTEX API & Surface Recon",
+        "description": "6 herramientas MCP nativas en Rust ARM64 + Skills no destructivos porteados de ARTEX Global (api-recon & scopesentry): cosecha recursiva de bundles JS/webpack/Vite, reconstrucción de mapas de rutas SPA y permisos RBAC, escaneo de rutas en código fuente, detección de Shadow APIs (OpenAPI diff) y enriquecimiento DNS/HTTP hacia el Asset Graph.",
+        "source": {
+          "archive": {
+            "url": "https://raw.githubusercontent.com/Yhoanes/antigravity-android-plugins/main/plugins/artex-recon/artex-recon.zip?v=1.0.0",
+            "sha256": "55c61697e164603bc9ca9e6d7f7d4e6aef062c4c7d447457c8241c69653c2472"
+          }
+        },
+        "plugin": {},
+        "logo": "https://raw.githubusercontent.com/Yhoanes/antigravity-android-plugins/main/plugins/artex-recon/logo.svg?v=1.0.0",
+        "version": "1.0.0",
+        "_androidNative": true
+      },
+      "plugin": {
+        "name": "artex-recon",
+        "displayName": "ARTEX API & Surface Recon",
+        "version": "1.0.0",
+        "logo": "https://raw.githubusercontent.com/Yhoanes/antigravity-android-plugins/main/plugins/artex-recon/logo.svg?v=1.0.0",
+        "description": "6 herramientas MCP nativas en Rust ARM64 + Skills no destructivos porteados de ARTEX Global (api-recon & scopesentry): cosecha recursiva de bundles JS/webpack/Vite, reconstrucción de mapas de rutas SPA y permisos RBAC, escaneo de rutas en código fuente, detección de Shadow APIs (OpenAPI diff) y enriquecimiento DNS/HTTP hacia el Asset Graph.",
+        "readme": "# ARTEX API & Surface Recon (`v1.0.0`) — Reconocimiento No Destructivo de APIs y Superficie Web en Rust ARM64\n\nPlugin nativo **ARM64 (`aarch64` + `LSE`)** para **Antigravity for Android** que porta los módulos `skills/api-recon`, `skills/scopesentry` y `enrich/` de [`jiwoochris/artex-global`](https://github.com/jiwoochris/artex-global) (`AGPL-3.0`), sincronizando automáticamente cada ruta y servicio descubierto con la base SQLite compartida de ARTEX (`~/.gemini/artex/artex.db`).\n\n> [!TIP]\n> **Cero Saturación de Contexto en Bundles Minificados:**\n> En lugar de leer archivos `index-*.js` de varios megabytes dentro del prompt, `artex_harvest_static` y `artex_route_perm_map` expanden recursivamente los manifiestos de chunks **Webpack (`__webpack_require__.u`)** y **Vite (`__vite__mapDeps`)** fuera de contexto, devolviendo listas limpias de endpoints, rutas SPA y árboles de permisos RBAC.\n\n---\n\n## Las 6 Herramientas MCP Nativas en Rust\n\n| Herramienta | Categoría | Función Nativa ARM64 |\n| :--- | :--- | :--- |\n| `artex_recon_status` | Diagnóstico | Verifica Python 3, Node.js, Chromium ARM64 Headless (`runtime/bin/chrome`) y conexión con `artex.db`. |\n| `artex_harvest_static` | SPA / Bundles JS | Cosecha recursiva de chunks JS estáticos (URL autorizada o carpeta local `dist/`/`out/`) y sincronización al Asset Graph. |\n| `artex_route_perm_map` | Rutas & RBAC | Reconstruye `route_map.json` y árboles de códigos de permisos (`role_permissions_stub.json`) desde módulos frontend. |\n| `artex_source_api_scan` | Código Fuente | Escáner nativo en Rust para **Next.js App Router, Express, Fastify, FastAPI, Flask, Go y Spring**, detectando endpoints sin referencias de autenticación. |\n| `artex_enrich_target` | Postura HTTP/TLS | Sondeo pasivo de 1 petición sobre objetivos en alcance: `<title>`, stack tecnológico, `CORS` y cabeceras ausentes (`CSP`, `HSTS`, `X-Frame-Options`). |\n| `artex_openapi_diff` | Shadow APIs | Compara tu `openapi.json` / `swagger.json` contra los endpoints reales del Asset Graph para descubrir rutas fantasma sin documentar. |\n\n---\n\n## Skills Incluidos\n\n- **`artex-api-recon`:** Flujo estructurado de descubrimiento de superficie API estática y dinámica compatible con `chrome-devtools-plugin` en Android.\n- **`artex-surface-sync`:** Inventario y sincronización jerárquica de dominios, servicios y endpoints hacia el Grafo Dual de ARTEX.\n",
+        "skills": [
+          {
+            "name": "artex-api-recon",
+            "description": "Non-destructive static & runtime API endpoint, SPA route-map, RBAC permission-tree, and shadow-API discovery workflow ported from artex-global/skills/api-recon for Android ARM64."
+          },
+          {
+            "name": "artex-surface-sync",
+            "description": "Attack-surface inventory and external asset-list synchronization into ARTEX's SQLite Asset Graph (ported from artex-global/skills/scopesentry)."
+          }
+        ],
+        "rules": [
+          {
+            "title": "AGENTS.md",
+            "metadata": {
+              "tags": [
+                "plugin_rule"
+              ]
+            },
+            "source": "CORTEX_MEMORY_SOURCE_USER",
+            "textMemory": {
+              "content": "# ARTEX API & Surface Recon Rules (Android ARM64)\n\nWhen the `artex-recon` plugin is enabled:\n\n1. **Non-Destructive Recon Boundary (`api-recon` Contract):**\n   - `artex-recon` performs **surface, route, RBAC permission-tree, and security-header discovery only** against authorized targets (`localhost`, local repositories, or targets registered in `artex_scope_configure`).\n   - Never read >100 KB minified `.js` bundles directly into LLM context — always run `artex_harvest_static` and `artex_route_perm_map` first so static chunks are processed out-of-context and summarized cleanly.\n   - For live SPA DOM inspection on Android, pair with `chrome-devtools-plugin` / native ARM64 Chromium (`$HOME/runtime/bin/chrome`) — never invoke the desktop `browser` subagent.\n\n2. **Asset Graph Synchronization:**\n   - Keep `sync_asset_graph: true` when calling `artex_harvest_static`, `artex_source_api_scan`, and `artex_enrich_target` so discovered endpoints and security header posture populate `~/.gemini/artex/artex.db` automatically for `artex-audit` and the `127.0.0.1:8787` console.\n"
+            }
+          }
+        ],
+        "mcpServers": [
+          {
+            "serverName": "artex-recon",
+            "originalServerName": "artex-recon",
+            "pluginName": "artex-recon",
+            "pluginVersion": "1.0.0"
+          }
+        ],
+        "suggestedPrompts": [
+          "Escanea las rutas API y middlewares de autenticación de mi proyecto actual y sincronízalos con el Asset Graph de ARTEX",
+          "Ejecuta una cosecha estática de bundles JS y rutas SPA sobre http://127.0.0.1:3000 y reconstruye su mapa de permisos RBAC",
+          "Compara mi archivo openapi.json contra los endpoints reales descubiertos para detectar shadow APIs sin documentar"
+        ]
+      }
+    },
+    "antigravity-plugins-official/plugin/artex-defense": {
+      "customization": {
+        "marketplace": "antigravity-plugins-official",
+        "id": "antigravity-plugins-official/plugin/artex-defense",
+        "displayName": "ARTEX Blue-Team Defense & Triage",
+        "description": "6 herramientas MCP nativas en Rust ARM64 porteando la suite defensiva Blue-Team de ARTEX Global: motor de evaluación de reglas Sigma (atómicas + correlación de velocidad y fan-out), firmas Suricata IDS, catálogo MISP/CSV de IoCs, matriz MITRE ATT&CK v16 Navigator y triage forense de host (compatible con Shizuku rish).",
+        "source": {
+          "archive": {
+            "url": "https://raw.githubusercontent.com/Yhoanes/antigravity-android-plugins/main/plugins/artex-defense/artex-defense.zip?v=1.0.0",
+            "sha256": "a36b34af4ed444e541b7b8ae98561ae0f3c46eb43eada2c59f8ce53da6776e23"
+          }
+        },
+        "plugin": {},
+        "logo": "https://raw.githubusercontent.com/Yhoanes/antigravity-android-plugins/main/plugins/artex-defense/logo.svg?v=1.0.0",
+        "version": "1.0.0",
+        "_androidNative": true
+      },
+      "plugin": {
+        "name": "artex-defense",
+        "displayName": "ARTEX Blue-Team Defense & Triage",
+        "version": "1.0.0",
+        "logo": "https://raw.githubusercontent.com/Yhoanes/antigravity-android-plugins/main/plugins/artex-defense/logo.svg?v=1.0.0",
+        "description": "6 herramientas MCP nativas en Rust ARM64 porteando la suite defensiva Blue-Team de ARTEX Global: motor de evaluación de reglas Sigma (atómicas + correlación de velocidad y fan-out), firmas Suricata IDS, catálogo MISP/CSV de IoCs, matriz MITRE ATT&CK v16 Navigator y triage forense de host (compatible con Shizuku rish).",
+        "readme": "# ARTEX Blue-Team Defense & Triage (`v1.0.0`) — Detección Sigma/Suricata, MITRE ATT&CK v16 y Triage Forense en Rust ARM64\n\nPlugin nativo **ARM64 (`aarch64` + `LSE`)** para **Antigravity for Android** que porta el directorio completo `detections/` y la guía defensiva de [`jiwoochris/artex-global`](https://github.com/jiwoochris/artex-global) (`AGPL-3.0`) a un motor de respuesta a incidentes y caza de amenazas en **Rust puro (`451 KB`)**.\n\n> [!NOTE]\n> **Enfoque Defensivo y Forense (Solo Lectura):**\n> Ayuda a equipos Blue-Team y desarrolladores a entender, detectar y bloquear ataques automatizados por agentes IA mediante firmas verificadas en código fuente, correlaciones de comportamiento (velocidad y *fan-out*) y triage local sin modificar el sistema.\n\n---\n\n## Las 6 Herramientas MCP Nativas en Rust\n\n| Herramienta | Categoría | Función Nativa ARM64 |\n| :--- | :--- | :--- |\n| `artex_defense_status` | Diagnóstico | Inventario de reglas Sigma atómicas/correlación, Suricata SIDs, atributos MISP, técnicas ATT&CK y Shizuku `rish`. |\n| `artex_host_triage` | Forense Host | Triage de solo lectura (puertos `8787`/`8788`, CA MITM `_ca/mitmproxy-ca-cert.pem`, inyección `HTTP_PROXY` + `SSL_CERT_FILE`/`NODE_EXTRA_CA_CERTS` en `/proc` y marcadores en logs; soporta `use_rish: true`). |\n| `artex_sigma_scan` | Motor Sigma | Evalúa las **9 reglas Sigma** de ARTEX (5 atómicas + 4 correlaciones: *Scan Velocity*, *Distinct-Host Fan-Out*, *Guard Burst* y *Destructive Co-occurrence*) sobre logs o JSONL. |\n| `artex_suricata_inspect` | Red / IDS | Inspecciona/exporta `artex.rules` (SIDs `1000001`–`1000003`) y audita logs HTTP de acceso en busca de agentes `artex-enrich/` y `norma/`. |\n| `artex_ioc_lookup` | Threat Intel | Consulta o exporta indicadores verificados en formato **MISP (`artex_indicators.misp.json`)** o **CSV (`artex_indicators.csv`)** para SIEM. |\n| `artex_attack_coverage` | MITRE ATT&CK | Devuelve la capa **ATT&CK Navigator v16** (`T1595`, `T1592`, `T1105`, `T1059`, `T1485`, `T1561.002`, `T1489`, `T1557`) y genera un checklist de hardening anti-IDOR y *rate-limiting*. |\n\n---\n\n## CLI en Terminal (`$PREFIX/bin/artex-defense`)\n\n```bash\nartex-defense status\nartex-defense triage\n```\n",
+        "skills": [
+          {
+            "name": "artex-blue-team",
+            "description": "Blue-Team detection engineering, Sigma/Suricata log hunting, MISP/CSV threat intelligence export, MITRE ATT&CK v16 coverage analysis, and read-only host forensic triage against autonomous AI attacks (ported from jiwoochris/artex-global)."
+          }
+        ],
+        "rules": [
+          {
+            "title": "AGENTS.md",
+            "metadata": {
+              "tags": [
+                "plugin_rule"
+              ]
+            },
+            "source": "CORTEX_MEMORY_SOURCE_USER",
+            "textMemory": {
+              "content": "# ARTEX Blue-Team Defense & Triage Rules (Android ARM64)\n\nWhen the `artex-defense` plugin is enabled:\n\n1. **Prefer Native `artex-defense` Rust MCP Tools for Detection & Incident Triage:**\n   - Use `artex_host_triage` (read-only) to inspect local ports (`8787`, `127.0.0.1:8788`), `_ca/mitmproxy-ca-cert.pem` MITM root CAs, and `HTTP_PROXY` + `SSL_CERT_FILE`/`NODE_EXTRA_CA_CERTS` process injections (`use_rish: true` optional on Android).\n   - Use `artex_sigma_scan` and `artex_suricata_inspect` to evaluate web/proxy/process logs against ARTEX's 9 Sigma rules (atomic + velocity/fan-out correlations) and Suricata SIDs `1000001`–`1000003`.\n   - Use `artex_ioc_lookup` and `artex_attack_coverage` to export MISP/CSV indicators and generate Blue-Team hardening guides grounded in MITRE ATT&CK v16.\n\n2. **Honest Attribution Caveats:**\n   - Static User-Agents (`artex-enrich/1.0`, `norma/`) and default ports (`8787`/`8788`) can be changed by an operator, and `mitmproxy-ca-cert.pem` is shared with standalone mitmproxy — always treat hits as triage leads and pair static indicators with behavioral velocity/fan-out correlations and object-level API hardening.\n"
+            }
+          }
+        ],
+        "mcpServers": [
+          {
+            "serverName": "artex-defense",
+            "originalServerName": "artex-defense",
+            "pluginName": "artex-defense",
+            "pluginVersion": "1.0.0"
+          }
+        ],
+        "suggestedPrompts": [
+          "Ejecuta un triage forense de solo lectura en este dispositivo y revisa si existen artefactos de proxy MITM o indicadores de escaneo autónomo",
+          "Analiza mis archivos de logs con las 9 reglas Sigma y las firmas Suricata de ARTEX para detectar actividad de agentes IA",
+          "Muéstrame la cobertura MITRE ATT&CK v16 y genera un checklist de hardening Blue-Team para blindar mi API"
+        ]
+      }
+    },
+    "antigravity-plugins-official/plugin/cli-anything": {
+      "customization": {
+        "marketplace": "antigravity-plugins-official",
+        "id": "antigravity-plugins-official/plugin/cli-anything",
+        "displayName": "CLI-Anything Studio & Hub",
+        "description": "10 herramientas MCP nativas en Rust ARM64 + Motor oficial HKUDS/CLI-Anything y cli-hub v0.4.1 porteados a Android: explora e instala +103 CLIs agent-native en <3s (con semáforo de compatibilidad ARM64, agy-fix-paths y auto-sync de SKILL.md), ejecuta Matrices de Capacidades y genera/valida nuevos harnesses PEP 420 (52/52 checks HARNESS.md) desde cualquier repositorio.",
+        "source": {
+          "archive": {
+            "url": "https://raw.githubusercontent.com/Yhoanes/antigravity-android-plugins/main/plugins/cli-anything/cli-anything.zip?v=1.0.0",
+            "sha256": "fea75450003ebe892c8e2a7c697ad8e92c9138a3fa4e15f7160099ae6ce6fabb"
+          }
+        },
+        "plugin": {},
+        "logo": "https://raw.githubusercontent.com/Yhoanes/antigravity-android-plugins/main/plugins/cli-anything/logo.svg?v=1.0.0",
+        "version": "1.0.0",
+        "_androidNative": true
+      },
+      "plugin": {
+        "name": "cli-anything",
+        "displayName": "CLI-Anything Studio & Hub",
+        "version": "1.0.0",
+        "logo": "https://raw.githubusercontent.com/Yhoanes/antigravity-android-plugins/main/plugins/cli-anything/logo.svg?v=1.0.0",
+        "description": "10 herramientas MCP nativas en Rust ARM64 + Motor oficial HKUDS/CLI-Anything y cli-hub v0.4.1 porteados a Android: explora e instala +103 CLIs agent-native en <3s (con semáforo de compatibilidad ARM64, agy-fix-paths y auto-sync de SKILL.md), ejecuta Matrices de Capacidades y genera/valida nuevos harnesses PEP 420 (52/52 checks HARNESS.md) desde cualquier repositorio.",
+        "readme": "# CLI-Anything Studio & Hub (`v1.0.0`) — Motor Agent-Native CLI & CLI-Hub en Rust ARM64\n\nPlugin nativo **ARM64 (`aarch64` + `LSE`)** para **Antigravity for Android** que porta la arquitectura completa de [`HKUDS/CLI-Anything`](https://github.com/HKUDS/CLI-Anything) (`MIT`) y **`cli-anything-hub v0.4.1`** a un servidor MCP ultrarrápido en **Rust puro (`614 KB`, `<10 MB` RAM, `0` crates externas)**.\n\nConvierte cualquier repositorio, librería o aplicación en una **interfaz de línea de comandos determinista para agentes de IA** (con estado persistente, bloqueo `fcntl`, `undo/redo`, `--dry-run`, modo `ReplSkin` interactivo y salida `--json`) y te conecta al catálogo en vivo de **+103 CLIs agent-native y 5 Matrices de Capacidades**.\n\n---\n\n## Ventajas Exclusivas en Antigravity Android ARM64\n\n1. **Instalación Streaming en `<3s` (Sin Clonar `100+ MB`):**\n   - En lugar de clonar todo el monorepo de `HKUDS/CLI-Anything` con `pip install git+https://...`, `cli_anything_hub_install` extrae en streaming únicamente el subdirectorio `<app>/agent-harness` y su `SKILL.md`, ejecuta **`agy-fix-paths`** para corregir los *shebangs* Bionic en `$PREFIX/bin` y sincroniza el `SKILL.md` automáticamente en `~/.gemini/config/skills/`.\n2. **Semáforo Inteligente de Compatibilidad Android (`android_tier`):**\n   - Clasifica automáticamente las +103 herramientas de CLI-Hub en `native_ready` (100% nativas en Android ARM64), `remote_api` (clientes REST/API para `n8n`, `dify`, `ollama`, `comfyui`, `jumpserver`) y `desktop_gui` (manipulación de proyectos en Python con aviso claro cuando el renderizado final requiere app de escritorio), detectando sinergias con tus plugins nativos en Rust (`agy-video-studio`, `game-studio`, `unity-android`, `github`).\n3. **Generador PEP 420 + Validador Oficial `52/52` en `<15 ms`:**\n   - Escanea cualquier código fuente local o repo de GitHub (`cli_anything_analyze_target`), genera el paquete completo `cli_anything.<software>` (`cli_anything_scaffold`) compatible con almacenamiento Android `/sdcard` (`noexec`-safe) y audita las **52 reglas oficiales de `HARNESS.md`** en Rust puro (`cli_anything_validate`).\n\n---\n\n## Las 10 Herramientas MCP Nativas en Rust\n\n| Herramienta | Categoría | Función Nativa ARM64 |\n| :--- | :--- | :--- |\n| `cli_anything_status` | Diagnóstico | Estado del motor Rust, Python 3, `click`/`pytest`, `cli-hub`, cachés locales, CLIs instalados y Skills sincronizados. |\n| `cli_anything_setup` | Bootstrap 1-Click | Instala `click`, `requests`, `pytest`, `prompt_toolkit` y el `cli-anything-hub v0.4.1` embebido + `agy-fix-paths` y precarga el registro. |\n| `cli_anything_hub_search` | Catálogo `103+` | Búsqueda instantánea en Rust sobre los 79 harnesses HKUDS + 24 CLIs públicos con filtro `android_tier`. |\n| `cli_anything_hub_install` | Gestor de Paquetes | Instala, actualiza o elimina CLIs en `<3s` vía tarball streaming + `agy-fix-paths` + auto-sync de `SKILL.md`. |\n| `cli_anything_matrix` | Workflow Matrices | Explora las 5 Matrices (`video-creation`, `image-design`, `knowledge-research`, etc.), busca capacidades (`can`), corre `preflight` y sincroniza su `SKILL.md`. |\n| `cli_anything_analyze_target` | `HARNESS` Fase 0–1 | Clona o escanea un repositorio detectando lenguajes, frameworks CLI/API/GUI, formatos de estado y patrones `undo`. |\n| `cli_anything_scaffold` | `HARNESS` Fase 2–3 | Genera un paquete PEP 420 `cli_anything.<software>` completo (`Click` + `ReplSkin` + `Session` `fcntl` + tests), instala `-e` y ejecuta `agy-fix-paths`. |\n| `cli_anything_validate` | `HARNESS` Fase 4–6 | Audita las **52 comprobaciones oficiales** en 8 categorías en `<15ms`, ejecuta `pytest -v` opcional y actualiza `TEST.md`. |\n| `cli_anything_skill_sync` | `HARNESS` Fase 6.5–7 | Extrae metadatos AST con `skill_generator.py`, genera `SKILL.md` y gestiona skills sincronizados en Antigravity. |\n| `cli_anything_exec` | Ejecutor JSON | Ejecuta cualquier `cli-anything-<app>` instalado inyectando `--json` y variables Bionic de forma determinista. |\n\n---\n\n## CLI en Terminal (`$PREFIX/bin/cli-anything` & `$PREFIX/bin/cli-hub`)\n\n```bash\ncli-anything status\ncli-anything setup\ncli-anything search diagram\ncli-anything install mermaid\ncli-anything scaffold my-workflow\ncli-anything validate /storage/emulated/0/Documents/CLI-Anything/my-workflow/agent-harness --pytest\n```\n",
+        "skills": [
+          {
+            "name": "cli-anything",
+            "description": "Build, refine, test, and validate stateful agent-native Python Click CLIs (--json, ReplSkin REPL, fcntl session locking, undo/redo, auto-save + --dry-run, PEP 420 cli_anything.* namespace, and SKILL.md) from any local codebase or GitHub repository using HKUDS/CLI-Anything's 7-phase HARNESS.md methodology on Android ARM64."
+          },
+          {
+            "name": "cli-hub",
+            "description": "Browse, filter by Android ARM64 compatibility, install, and run 103+ pre-built agent-native CLIs and 5 Curated Capability Matrices from HKUDS CLI-Hub (clianything.cc) using native Rust MCP tools and ported cli-hub v0.4.1."
+          }
+        ],
+        "rules": [
+          {
+            "title": "AGENTS.md",
+            "metadata": {
+              "tags": [
+                "plugin_rule"
+              ]
+            },
+            "source": "CORTEX_MEMORY_SOURCE_USER",
+            "textMemory": {
+              "content": "# CLI-Anything Studio & Hub Rules (Android ARM64 — Native Rust)\n\nWhen the `cli-anything` plugin is enabled on Antigravity for Android:\n\n1. **Prefer Native `cli-anything` Rust MCP Tools for Agent-Native CLI Workflows:**\n   - **Discover & Install Pre-Built CLIs (`103+` in CLI-Hub):** Call `cli_anything_hub_search` first (filter with `android_tier: \"native_ready\"` or `\"remote_api\"` on Android) and install via `cli_anything_hub_install` (`action: \"install\"`), which streams only the target subdirectory from GitHub in `<3s` (avoiding `100+ MB` monorepo clones), runs `agy-fix-paths`, and syncs `SKILL.md` into `~/.gemini/config/skills/` automatically.\n   - **Multi-Tool Capability Matrices:** Use `cli_anything_matrix` (`list`, `can`, `preflight`, `render_skill`) before bulk-installing workflow tools so only required capabilities are installed.\n   - **Build Custom Agent-Native CLIs from Any Repo (`HARNESS.md` 7-Phase SOP):** Read the `cli-anything` skill first, run `cli_anything_analyze_target` -> `cli_anything_scaffold` -> customize domain modules -> `cli_anything_validate` (`52/52` checks + `run_pytest: true`) -> `cli_anything_skill_sync`.\n\n2. **Android ARM64 & Native Studio Plugin Synergy:**\n   - Check `android_tier` in `cli_anything_hub_search`: `desktop_gui` harnesses (like desktop `gimp`, `obs-studio`, or `iterm2`) can manipulate project XML/JSON state in Python on Android, but require their desktop GUI binary for final local rendering.\n   - For **Blender 5.0 3D / Video**, **Remotion 4.0**, **Godot 4**, **Unity 6**, **GitHub**, and **Binary Reverse Engineering**, prefer pairing with your installed native Rust plugins (`agy-video-studio`, `agy-remotion`, `game-studio`, `unity-android`, `github`, `craft-anything`).\n\n3. **Android Sandbox & Bionic Safety:**\n   - Always run `agy-fix-paths` (handled automatically by `cli_anything_setup`, `cli_anything_hub_install`, and `cli_anything_scaffold`) after `pip` or `npm` console-script installs so `$PREFIX/bin/cli-anything-*` shebangs work cleanly on Android.\n   - Never modify, overwrite, or delete anything inside `/data/user/0/com.agy/files/runtime/bin/`; CLI wrappers live exclusively in `$PREFIX/bin/{cli-anything,cli-hub}`.\n"
+            }
+          }
+        ],
+        "mcpServers": [
+          {
+            "serverName": "cli-anything",
+            "originalServerName": "cli-anything",
+            "pluginName": "cli-anything",
+            "pluginVersion": "1.0.0"
+          }
+        ],
+        "suggestedPrompts": [
+          "Busca en CLI-Hub todas las herramientas compatibles nativamente con Android ARM64 para diagramas, bases vectoriales o automatización e instala mermaid",
+          "Analiza mi proyecto o un repositorio de GitHub y genera un CLI agent-native completo con salida --json, undo/redo, REPL y validación 52/52 de HARNESS.md",
+          "Explora las Matrices de Capacidades de CLI-Anything y ejecuta un preflight en mi Android para ver qué proveedores están listos"
+        ]
+      }
+    },
+    "antigravity-plugins-official/plugin/peakcut": {
+      "customization": {
+        "marketplace": "antigravity-plugins-official",
+        "id": "antigravity-plugins-official/plugin/peakcut",
+        "displayName": "PeakCut Pro: Live & AI Clipper",
+        "description": "12 herramientas MCP nativas en Rust ARM64 + Motor PeakCut Pro mejorado para Android: Clipping en Caliente de streams en vivo (YouTube, Twitch y Kick mientras transmiten) y videos largos a Shorts 9:16 con seguimiento facial activo (auto_face), Split-Screen, subtítulos karaoke en Español/Inglés, GPU h264_mediacodec, sherpa-onnx Bionic offline + Groq Whisper y Dashboard Web local (127.0.0.1:8765).",
+        "source": {
+          "archive": {
+            "url": "https://raw.githubusercontent.com/Yhoanes/antigravity-android-plugins/main/plugins/peakcut/peakcut.zip?v=1.0.0",
+            "sha256": "011d9e25ea27bfb39cc11dffad3581808d1c8002abf5e668ddd71fa59cb7a055"
+          }
+        },
+        "plugin": {},
+        "logo": "https://raw.githubusercontent.com/Yhoanes/antigravity-android-plugins/main/plugins/peakcut/logo.svg?v=1.0.0",
+        "version": "1.0.0",
+        "_androidNative": true
+      },
+      "plugin": {
+        "name": "peakcut",
+        "displayName": "PeakCut Pro: Live & AI Clipper",
+        "version": "1.0.0",
+        "logo": "https://raw.githubusercontent.com/Yhoanes/antigravity-android-plugins/main/plugins/peakcut/logo.svg?v=1.0.0",
+        "description": "12 herramientas MCP nativas en Rust ARM64 + Motor PeakCut Pro mejorado para Android: Clipping en Caliente de streams en vivo (YouTube, Twitch y Kick mientras transmiten) y videos largos a Shorts 9:16 con seguimiento facial activo (auto_face), Split-Screen, subtítulos karaoke en Español/Inglés, GPU h264_mediacodec, sherpa-onnx Bionic offline + Groq Whisper y Dashboard Web local (127.0.0.1:8765).",
+        "readme": "# PeakCut Pro: Live & AI Clipper Studio (`v1.0.0`) — Clipping en Caliente & Shorts `9:16` en Rust ARM64\n\nPlugin nativo **ARM64 (`aarch64` + `LSE`)** para **Antigravity for Android** que porta y potencia [`haziqahmedqasmi/PeakCut`](https://github.com/haziqahmedqasmi/PeakCut) (`MIT`) con un servidor MCP en **Rust puro (`509 KB`, `<10 MB` RAM, `0` crates externas)**, aceleración por hardware **GPU `h264_mediacodec`**, seguimiento activo de hablante (**`auto_face`**), **Español nativo (`es`)** y **Clipping en Caliente** sobre *streams* en vivo.\n\n---\n\n## 5 Mejoras Pro Exclusivas Frente al PeakCut Original\n\n1. **Clipping en Caliente (`YouTube Live`, `Twitch` y `Kick` en Vivo):**\n   - Graba transmisiones en directo en un búfer rotativo continuo, monitorea picos de volumen (`LOUD`), explosiones de chat en vivo (`CHAT`) y comandos de voz en inglés y español (`\"clip that\"`, `\"clipea\"`, `\"saca clip\"`), o recorta al instante los últimos `N` segundos con `peakcut_live_clip_now`.\n2. **Seguimiento Facial Inteligente `9:16` (`auto_face`) + `gameplay` PiP + `split`:**\n   - Nuevo modo `auto_face` que rastrea horizontalmente el rostro/hablante activo con filtro suavizado EMA + banda muerta en una sola pasada de `ffmpeg`, evitando rostros cortados por la mitad en podcasts y reacciones.\n3. **Español (`es`) y Multilingüe 100% Nativos (Offline Bionic + Cloud Instantáneo):**\n   - Integra **`sherpa-onnx v2.0.2` nativo para Android ARM64 Bionic** (`$PREFIX/opt/sherpa-onnx`, cero errores `glibc` y cero `libsndfile`) con modelos compactos **NVIDIA FastConformer Español (`102 MB`)**, **Parakeet Inglés (`103 MB`)** y **Parakeet v3 25 Idiomas (`464 MB`)**, además de acelerador opcional **Groq / OpenAI Whisper (`<2 s`, `0 MB`)** y ganchos/títulos virales con tildes y `ñ` intactas.\n4. **Codificación por Hardware GPU (`h264_mediacodec`) + Exportación a Galería:**\n   - Renderiza Shorts `1080x1920` con subtítulos karaoke `libass` (`bounce`, `hype`, `clean`) y normalización `-14 LUFS` usando la GPU de Android e indexa los `.mp4` en `/storage/emulated/0/Movies/PeakCut/`.\n5. **Preparación Lista para Whop Content Rewards:**\n   - Incluye `peakcut_whop_campaign_prep` para validar requisitos de campaña (`9:16`, cero marcas de agua, duración, hashtags obligatorios) y calcular proyecciones de pago por CPM.\n\n---\n\n## Las 12 Herramientas MCP Nativas en Rust\n\n| Herramienta | Categoría | Función Nativa ARM64 |\n| :--- | :--- | :--- |\n| `peakcut_status` | Diagnóstico | Estado del servidor `:8765`, GPU `h264_mediacodec`, `sherpa-onnx` Bionic, `yt-dlp` + `node`, IA y modelos de voz. |\n| `peakcut_setup` | Bootstrap 1-Click | Instala `FastAPI`/`Uvicorn`/`SQLAlchemy`, configura `sherpa-onnx` Android ARM64 e inicia el estudio web. |\n| `peakcut_studio_server` | Consola Web | Inicia, detiene o abre (`xdg-open`) el Dashboard completo en `http://127.0.0.1:8765/app`. |\n| `peakcut_ai_configure` | Cerebro IA | Configura y prueba `gemini`, `groq`, `openai`, `openrouter`, `anthropic`, `xai` u `ollama`. |\n| `peakcut_speech_models` | Voz Offline | Lista, descarga o elimina modelos locales `int8` (`es` 102 MB, `en` 103 MB, `multi` 464 MB, `ar` 107 MB). |\n| `peakcut_clip_vod` | Videos / Podcasts | Recorta URLs (`YouTube`, `Twitch`, `Kick`) o archivos locales en Android con `auto_face`, `split` o `gameplay`. |\n| `peakcut_live_monitor` | Live en Caliente | Inicia, lista o detiene el monitoreo y recorte automático en vivo mientras el streamer sigue transmitiendo. |\n| `peakcut_live_clip_now` | Botón \"¡Clipea!\" | Corta, subtitula y renderiza al instante los últimos `5–180 s` de un *stream* activo. |\n| `peakcut_jobs_list` | Cola & Puntajes | Inspecciona trabajos, puntajes de viralidad (`0–100`), hooks y rutas `.mp4` en disco. |\n| `peakcut_clip_rerender` | Re-edición | Re-renderiza cualquier clip cambiando layout (`auto_face`, `split`), estilo (`hype`, `bounce`), hook o tiempos. |\n| `peakcut_export_gallery` | Galería Android | Copia clips terminados a `/storage/emulated/0/Movies/PeakCut/` y dispara el escaneo de `MediaStore`. |\n| `peakcut_whop_campaign_prep` | Monetización | Prepara copys, verifica reglas anti-rechazo y proyecta ganancias CPM para campañas de **Whop Content Rewards**. |\n\n---\n\n## CLI en Terminal (`$PREFIX/bin/peakcut`)\n\n```bash\npeakcut status\npeakcut setup\npeakcut studio open                        # Abre http://127.0.0.1:8765/app en el navegador Android\npeakcut live start https://kick.com/canal  # Clipping en caliente mientras transmite\npeakcut live clip-now 45                   # Saca clip inmediato de los últimos 45 segundos\npeakcut clip /sdcard/Download/podcast.mp4 es\npeakcut export <job_id>\n```\n",
+        "skills": [
+          {
+            "name": "peakcut",
+            "description": "Turn live streams (\"clipping en caliente\" on Kick, Twitch, YouTube Live while broadcasting) and long VODs/podcasts into viral 9:16 Shorts/TikToks/Reels with active-speaker face tracking (auto_face), gameplay+facecam PiP, split-screen, Spanish/English bouncy libass karaoke captions, GPU h264_mediacodec encoding, and Whop Content Rewards prep."
+          }
+        ],
+        "rules": [
+          {
+            "title": "AGENTS.md",
+            "metadata": {
+              "tags": [
+                "plugin_rule"
+              ]
+            },
+            "source": "CORTEX_MEMORY_SOURCE_USER",
+            "textMemory": {
+              "content": "# PeakCut Pro: Live & AI Clipper Rules (Android ARM64 — Native Rust)\n\nWhen the `peakcut` plugin is enabled on Antigravity for Android:\n\n1. **Prefer Native `peakcut` Rust MCP Tools for VOD & Hot Live Stream Clipping (`9:16`):**\n   - Check `peakcut_status` first; if `studio_running` is false or FastAPI dependencies are missing, call `peakcut_setup` (which configures FastAPI/Uvicorn, native Android Bionic `sherpa-onnx v2.0.2`, and starts `http://127.0.0.1:8765/app`).\n   - **Hot Live Clipping (\"Clipping en Caliente\"):** Use `peakcut_live_monitor` (`action: \"start\"`, `channel_url`, `lang: \"es\"` or `\"en\"`, `layout: \"auto_face\"` or `\"gameplay\"`) to record a live **YouTube, Twitch, or Kick** stream into a rolling buffer and automatically clip loudness spikes, chat bursts, and spoken `\"clip that\"` / `\"clipea\"` moments while the creator is still live! Use `peakcut_live_clip_now` (`seconds: 45`) whenever the user wants an immediate clip of what just happened.\n   - **VOD Clipping:** Use `peakcut_clip_vod` for YouTube/Twitch/Kick VOD links or local `.mp4`/`.mkv` files on Android storage. Default `layout` to `\"auto_face\"` (active-speaker face tracking in `9:16`), `\"split\"` (2-person podcast), or `\"gameplay\"` (game + webcam PiP).\n\n2. **ASR & AI Configuration Best Practices on Mobile:**\n   - Configuring `groq` or `openai` via `peakcut_ai_configure` automatically unlocks **2-second Cloud Whisper word-timestamp transcription** (`0 MB` local model needed), while `peakcut_speech_models` (`action: \"download\"`, `lang: \"es\"` `102 MB` or `\"en\"` `103 MB`) enables **100% free offline transcription** via `$PREFIX/opt/sherpa-onnx`. For YouTube VODs, PeakCut also reads YouTube's word-level `json3` captions directly in `<1s`.\n   - Always call `peakcut_export_gallery` when clips finish so Android `MediaStore` indexes them `#1` in Gallery (`/storage/emulated/0/Movies/PeakCut/`), and use `peakcut_whop_campaign_prep` when preparing clips for Whop Content Rewards / creator bounties.\n\n3. **Android Sandbox Safety:**\n   - Never modify or delete anything inside `/data/user/0/com.agy/files/runtime/bin/`; wrappers live in `$PREFIX/bin/peakcut` and `$PREFIX/opt/sherpa-onnx/`.\n"
+            }
+          }
+        ],
+        "mcpServers": [
+          {
+            "serverName": "peakcut",
+            "originalServerName": "peakcut",
+            "pluginName": "peakcut",
+            "pluginVersion": "1.0.0"
+          }
+        ],
+        "suggestedPrompts": [
+          "Inicia el Dashboard Web de PeakCut Pro en 127.0.0.1:8765 y verifica el estado de la GPU Android y los modelos de voz en español",
+          "Monitorea en vivo un stream de Kick o Twitch haciendo clipping en caliente con seguimiento facial 9:16 y subtítulos hype en español",
+          "Recorta los mejores momentos virales de este video de YouTube a 9:16 con auto_face, prepáralos para Whop Content Rewards y expórtalos a mi Galería"
+        ]
+      }
+    },
+    "antigravity-plugins-official/plugin/agy-device-hub": {
+      "customization": {
+        "marketplace": "antigravity-plugins-official",
+        "id": "antigravity-plugins-official/plugin/agy-device-hub",
+        "displayName": "AGY Device Hub (Rescue Bridge)",
+        "description": "14 herramientas MCP nativas en Rust ARM64 + CLI `agy-hub`: centro portátil de diagnóstico y rescate para PCs (Windows PowerShell, macOS y Ubuntu/Linux por LAN, Tailscale o cable USB Tethering sin Wi-Fi), otros teléfonos Android (por cable USB-C OTG vía puente `UsbManager` de Antigravity o Depuración Inalámbrica Wi-Fi/Hotspot) y consolas USB-Serial UART.",
+        "source": {
+          "archive": {
+            "url": "https://raw.githubusercontent.com/Yhoanes/antigravity-android-plugins/main/plugins/agy-device-hub/agy-device-hub.zip?v=1.0.0",
+            "sha256": "ecd410b0710e9675f2daf79c27e06e4ffab78291e264bf3accecde8b5a89b95b"
+          }
+        },
+        "plugin": {},
+        "logo": "https://raw.githubusercontent.com/Yhoanes/antigravity-android-plugins/main/plugins/agy-device-hub/logo.svg?v=1.0.0",
+        "version": "1.0.0",
+        "_androidNative": true
+      },
+      "plugin": {
+        "name": "agy-device-hub",
+        "displayName": "AGY Device Hub (Rescue Bridge)",
+        "version": "1.0.0",
+        "logo": "https://raw.githubusercontent.com/Yhoanes/antigravity-android-plugins/main/plugins/agy-device-hub/logo.svg?v=1.0.0",
+        "description": "14 herramientas MCP nativas en Rust ARM64 + CLI `agy-hub`: centro portátil de diagnóstico y rescate para PCs (Windows PowerShell, macOS y Ubuntu/Linux por LAN, Tailscale o cable USB Tethering sin Wi-Fi), otros teléfonos Android (por cable USB-C OTG vía puente `UsbManager` de Antigravity o Depuración Inalámbrica Wi-Fi/Hotspot) y consolas USB-Serial UART.",
+        "readme": "# AGY Device Hub (Rescue Bridge) v1.0.0 — Centro Portátil de Diagnóstico en Rust ARM64\n\n**`agy-device-hub` (`v1.0.0`)** convierte a **Antigravity for Android** en una estación portátil plug-and-play para descubrir, diagnosticar y reparar **otros dispositivos** (**Windows, macOS, Ubuntu/Linux, otros teléfonos Android y consolas USB-Serial UART**) directamente desde tu teléfono con la menor configuración manual posible.\n\n---\n\n## ¿Qué resuelve?\n\n1. **Diagnóstico de PCs (Windows, macOS y Ubuntu/Linux) por Wi-Fi, Tailscale o Cable USB:**\n   - **Sin Wi-Fi ni router (USB Tethering):** conecta el teléfono por cable USB a cualquier PC, activa *Anclaje de red por USB* en Android y ejecuta `hub_discover`: detecta automáticamente la interfaz `rndis0`/`usb0`, la IP de la PC y sus puertos activos (`SSH:22`, `WinRM:5985`, `RDP:3389`).\n   - **Onboarding en 1 línea (`hub_bootstrap_script`):** genera un comando listo para copiar y pegar (PowerShell Admin en Windows, Bash/Zsh en macOS y Ubuntu) con la llave Ed25519 dedicada de tu teléfono (`~/.ssh/agy_device_hub_ed25519`).\n   - **Triage cross-OS en 1 llamada (`pc_diagnose`):** detecta el sistema operativo automáticamente y recopila CPU/RAM, discos, procesos pesados, servicios caídos, errores recientes (*Event Viewer* / `journalctl` / `log show`), red y batería/temperatura.\n   - **Ejecución segura (`pc_exec` + `pc_file_transfer`):** en Windows codifica PowerShell automáticamente en UTF-16LE Base64 (`-EncodedCommand`) para evitar errores de comillas/Unicode, bloquea comandos destructivos sin confirmación explícita y transfiere logs/scripts vía SCP.\n\n2. **Diagnóstico de otros teléfonos Android (Cable USB-C OTG o Depuración Inalámbrica):**\n   - **Cable USB-C OTG directo (`otg_usb_list`, `otg_usb_connect`):** se integra con el puente `UsbManager` del APK de Antigravity (`127.0.0.1:45159` o `~/.gemini/runtime/usb-otg-bridge.json`), solicita el permiso USB nativo, abre el túnel local TCP↔USB Bulk y ejecuta `adb connect` automáticamente (con opción `--tcpip` para desconectar el cable después).\n   - **Sin cables por Wi-Fi o Hotspot (`remote_android_connect`):** descubrimiento mDNS sin consumo de batería y emparejamiento/reconexión ADB inalámbrica aislando por completo tu loopback local (`127.0.0.1:5555` / `emulator-5554`).\n   - **Triage remoto completo (`remote_android_diagnose`, `remote_android_exec`):** batería/temperatura, almacenamiento, RAM, procesos, buffer de crashes (`logcat -b crash`), capturas de pantalla PNG para inspección visual, instalación de APKs y transferencia de archivos.\n\n3. **Consolas USB-Serial UART por OTG (`otg_serial_exec`):**\n   - Comunícate con routers, Raspberry Pi, placas Linux o microcontroladores ESP32 mediante adaptadores `CH340`, `FTDI`, `CP210x` o `CDC-ACM` a través del túnel serial del puente OTG.\n\n---\n\n## 14 Herramientas MCP Nativas\n\n| Categoría | Herramientas |\n| :--- | :--- |\n| **Hub & Descubrimiento** | `hub_status`, `hub_setup`, `hub_discover`, `hub_profile_manage`, `hub_bootstrap_script` |\n| **PCs (SSH / PowerShell / Bash)** | `pc_diagnose`, `pc_exec`, `pc_file_transfer` |\n| **Puente USB OTG (APK)** | `otg_usb_list`, `otg_usb_connect`, `otg_serial_exec` |\n| **Android Remoto (OTG / Wi-Fi)** | `remote_android_connect`, `remote_android_diagnose`, `remote_android_exec` |\n\n## Inicio Rápido\n\n```bash\nagy-hub-setup                  # Instala openssh + android-tools y crea llave Ed25519\nagy-hub discover               # Escanea USB Tethering, LAN mDNS, Tailscale y USB OTG\nagy-hub bootstrap windows      # Genera 1-liner PowerShell para vincular un PC Windows\nagy-hub otg list               # Lista dispositivos USB OTG expuestos por el APK\nagy-hub android diag           # Diagnóstico rápido del Android remoto/OTG conectado\n```\n",
+        "skills": [
+          {
+            "name": "agy-device-hub",
+            "description": "Native Android ARM64 portable IT diagnostic and rescue hub for inspecting and repairing external PCs (Windows, macOS, Ubuntu/Linux over LAN, Tailscale, or USB Tethering) and external Android phones (over Wireless Debugging Wi-Fi/Hotspot or direct USB-C OTG cable via Antigravity's APK UsbManager bridge, plus USB-Serial UART consoles). Use whenever discovering, onboarding, diagnosing, transferring logs, or repairing other devices from Android."
+          }
+        ],
+        "rules": [
+          {
+            "title": "AGENTS.md",
+            "metadata": {
+              "tags": [
+                "plugin_rule"
+              ]
+            },
+            "source": "CORTEX_MEMORY_SOURCE_USER",
+            "textMemory": {
+              "content": "# AGY Device Hub (Rescue Bridge) Rules — Android ARM64\n\nWhen the `agy-device-hub` plugin is enabled on Antigravity for Android:\n\n1. **Prefer Native `agy-device-hub` Rust MCP Tools for External Device Diagnostics & Repair:**\n   - Use `agy-device-hub` (`hub_discover`, `hub_bootstrap_script`, `hub_profile_manage`, `pc_diagnose`, `pc_exec`, `pc_file_transfer`, `otg_usb_list`, `otg_usb_connect`, `otg_serial_exec`, `remote_android_connect`, `remote_android_diagnose`, `remote_android_exec`) whenever inspecting or repairing **other devices** (Windows, macOS, Ubuntu/Linux PCs, other Android phones, or USB-Serial consoles).\n   - Keep `agy-adb-bridge` strictly for local host `uid=2000(shell)` (`127.0.0.1:5555` / `rish`) operations on this phone; never disconnect `127.0.0.1:5555` when managing external Android devices.\n\n2. **Triage First, Repair With Consent:**\n   - Start every cross-device diagnosis with read-only inspection (`pc_diagnose` or `remote_android_diagnose`) before changing system services, deleting files, installing packages, or rebooting a target machine.\n   - Never pass `allow_destructive: true` to `pc_exec` or trigger `remote_android_exec(action: \"reboot\")` without explicit user confirmation.\n\n3. **Zero-Friction Transports (Wi-Fi, USB Tethering, and USB-C OTG):**\n   - For PCs without Wi-Fi/router access, guide the user to plug in a USB cable and enable **USB Tethering** on Android, then run `hub_discover` to auto-detect the PC IP over `rndis0`/`usb0`.\n   - For external Android phones over **USB-C OTG**, call `otg_usb_list` and `otg_usb_connect` (which talk to Antigravity APK's `UsbManager` bridge at `127.0.0.1:45159` or `$HOME/.gemini/runtime/usb-otg-bridge.json`). If the APK bridge is offline, inform the user cleanly and offer Wireless Debugging (LAN or Hotspot) via `remote_android_connect` as an immediate fallback.\n\n4. **Android Sandbox Safety:**\n   - Never modify, overwrite, or delete anything inside `/data/user/0/com.agy/files/runtime/bin/`; CLI wrappers live exclusively in `$PREFIX/bin/{agy-hub,agy-hub-setup}` and keys in `$HOME/.ssh/agy_device_hub_ed25519` (`0600`).\n"
+            }
+          }
+        ],
+        "mcpServers": [
+          {
+            "serverName": "agy-device-hub",
+            "originalServerName": "agy-device-hub",
+            "pluginName": "agy-device-hub",
+            "pluginVersion": "1.0.0"
+          }
+        ],
+        "suggestedPrompts": [
+          "Escanea la red, el cable USB Tethering y puertos USB OTG para descubrir dispositivos conectables",
+          "Genera el comando de 1 linea para vincular mi PC Windows, macOS o Ubuntu y ejecuta un diagnostico completo",
+          "Conecta otro telefono Android por cable USB OTG o Depuracion Inalambrica y revisa bateria, crashes y almacenamiento"
+        ]
+      }
+    },
+    "antigravity-plugins-official/plugin/agy-office-studio": {
+      "customization": {
+        "marketplace": "antigravity-plugins-official",
+        "id": "antigravity-plugins-official/plugin/agy-office-studio",
+        "displayName": "AGY Office Studio (Rust ARM64)",
+        "description": "12 herramientas MCP nativas en Rust ARM64 Bionic (cero Python, cero LibreOffice) para crear, leer, editar, normalizar y auditar toda la suite Office en Android: Word (.docx), Excel (.xlsx con fórmulas reales), PowerPoint (.pptx respetando plantillas universitarias/corporativas) y PDF 1.4 nativo. Incluye 6 perfiles listos (APA 7 Carta/A4, IEEE, Vancouver, Docente y Corporativo) para estudiantes, profesores y profesionales.",
+        "source": {
+          "archive": {
+            "url": "https://raw.githubusercontent.com/Yhoanes/antigravity-android-plugins/main/plugins/agy-office-studio/agy-office-studio.zip?v=1.0.0",
+            "sha256": "3e10823d609daebfa9f9be29cc4eb2ac3e5a53b9c5b8105c708cc4c257c9fa41"
+          }
+        },
+        "plugin": {},
+        "logo": "https://raw.githubusercontent.com/Yhoanes/antigravity-android-plugins/main/plugins/agy-office-studio/logo.svg?v=1.0.0",
+        "version": "1.0.0",
+        "_androidNative": true
+      },
+      "plugin": {
+        "name": "agy-office-studio",
+        "displayName": "AGY Office Studio (Rust ARM64)",
+        "version": "1.0.0",
+        "logo": "https://raw.githubusercontent.com/Yhoanes/antigravity-android-plugins/main/plugins/agy-office-studio/logo.svg?v=1.0.0",
+        "description": "12 herramientas MCP nativas en Rust ARM64 Bionic (cero Python, cero LibreOffice) para crear, leer, editar, normalizar y auditar toda la suite Office en Android: Word (.docx), Excel (.xlsx con fórmulas reales), PowerPoint (.pptx respetando plantillas universitarias/corporativas) y PDF 1.4 nativo. Incluye 6 perfiles listos (APA 7 Carta/A4, IEEE, Vancouver, Docente y Corporativo) para estudiantes, profesores y profesionales.",
+        "readme": "# AGY Office Studio (Rust ARM64)\n\nNative **Android ARM64 Bionic** MCP Server & CLI engineered in **100% pure Rust** (zero Python, zero LibreOffice, zero C-FFI dependencies) to create, read, format, normalize, and audit the complete Microsoft Office suite directly on Android:\n\n- **Word (`.docx`)**: Full creation with 6 built-in profiles (**APA 7 Carta**, **APA 7 A4**, **IEEE**, **Vancouver**, **Docente**, **Corporativo**), cover pages, automatic TOC fields, headings, inline `**bold**`/`*italic*`, real Word lists, pure-white **APA Formato 7** tables (`tblHeader` + `cantSplit`), embedded PNG/JPEG figures locked with `keepNext` + *`Nota.`*, hanging-indent references, plus full **typographic QA auditing (`docx_audit`)** and **automated repair (`docx_normalize`)**.\n- **Excel (`.xlsx`)**: Multi-sheet workbooks with real Excel formulas (`=SUM`, `=AVERAGE`, `=IF`, arithmetic), currency/decimal/percent number formatting, frozen header panes, auto-filters, bold total rows, auto-fit column widths, and workbook reading.\n- **PowerPoint (`.pptx`)**: Clean 16:9 deck creation (4 non-AI themes + pure-white APA tables + aspect-fit images), **surgical institutional template editing (`pptx_edit_template`)** that preserves 100% of university/corporate banners and logos, and deck auditing (`pptx_read_audit`).\n- **PDF 1.4 (`pdf_export`)**: Zero-dependency pure-Rust PDF generator with Spanish WinAnsi accents, Carta/A4 margins, APA horizontal-rule tables, page numbers, and optional print-ready HTML preview.\n\n## 12 Native Rust MCP Tools\n\n`office_status` · `office_list_templates` · `docx_create` · `docx_read` · `docx_audit` · `docx_normalize` · `xlsx_create` · `xlsx_read` · `pptx_create` · `pptx_edit_template` · `pptx_read_audit` · `pdf_export`\n\n## CLI Usage on Android\n\n```sh\nagy-office status\nagy-office templates\nagy-office audit-docx tesis.docx apa7\nagy-office read-docx documento.docx\nagy-office read-xlsx planilla.xlsx\nagy-office audit-pptx defensa.pptx\n```\n\nBuilt for **Antigravity for Android** and compatible via MCP stdio (both `Content-Length` and NDJSON framing) with OpenCode, Claude Code, Codex, DeepSeek, and ZCode on Android ARM64.\n",
+        "skills": [
+          {
+            "name": "agy-office-studio",
+            "description": "Complete native Rust ARM64 Microsoft Office Suite for Android (Word .docx, Excel .xlsx, PowerPoint .pptx, PDF 1.4) with 6 templates (APA 7 Carta/A4, IEEE, Vancouver, Docente, Corporativo) and automated QA auditor."
+          }
+        ],
+        "rules": [
+          {
+            "name": "AGENTS.md",
+            "description": "Non-negotiable Office quality rules: APA 7 Formato 7 white tables, keepNext/cantSplit/tblHeader pagination guards, real Excel formulas, institutional PPTX template preservation, and mandatory docx_audit."
+          }
+        ],
+        "mcpServers": [
+          {
+            "serverName": "agy-office-studio",
+            "originalServerName": "agy-office-studio",
+            "pluginName": "agy-office-studio",
+            "pluginVersion": "1.0.0"
+          }
+        ],
+        "suggestedPrompts": [
+          "Crea un trabajo académico completo en Word (.docx) con formato APA 7 (hoja Carta, márgenes 2,54 cm, Times New Roman 12 pt, tabla Formato 7, figura con Nota. y referencias con sangría francesa) y audítalo con docx_audit",
+          "Genera una planilla de Excel (.xlsx) con fórmulas reales (=SUM, =AVERAGE, =IF) para registro de notas docentes o presupuesto mensual con fila de totales y encabezados inmovilizados",
+          "Edita mi presentación universitaria (.pptx) respetando intacta la plantilla y el escudo institucional, actualizando textos e insertando una tabla APA blanca limpia",
+          "Audita este documento Word (.docx) contra normas APA 7 para verificar hoja Carta, márgenes, fuentes, interlineado y tablas, y corrige automáticamente cualquier desvío con docx_normalize"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,89 @@
+# Spanish translations for Android ARM64 native features (OTA, CLI coding agents, plugin catalog, engines)
+Building project…	Construyendo proyecto…
+Thinking…	Pensando…
+Updates	Actualizaciones
+OTA updates (Android ARM64)	Actualizaciones OTA (Android ARM64)
+Up to date	Al día
+Downloading and verifying v{version}…	Descargando y verificando v{version}…
+Craft Anything v{version} is downloaded and signature-verified.	Craft Anything v{version} descargado y con firma verificada.
+You already have the latest Android release.	Ya tienes la versión más reciente de Android.
+Checks GitHub Releases for signed Android ARM64 updates and installs silently with Shizuku or Android's package installer without losing your projects.	Busca actualizaciones Android ARM64 firmadas en GitHub Releases y las instala silenciosamente con Shizuku o con el instalador de Android sin perder tus proyectos.
+Getting {name}	Obteniendo {name}
+Preparing {name}…	Preparando {name}…
+{name} is installed. Tap Sign in to connect your account.	{name} ya está instalado. Toca Iniciar sesión para conectar tu cuenta.
+Android ARM64 coding agents (1-tap install)	Agentes de programación Android ARM64 (instalación en 1 toque)
+Install official ARM64 coding agents directly into Craft Anything and sign in with your subscription (no API key needed).	Instala agentes de programación ARM64 oficiales dentro de Craft Anything e inicia sesión con tu suscripción (sin necesitar clave API).
+Official Google Antigravity Android ARM64 CLI — sign in with your Google Account.	CLI oficial de Google Antigravity para Android ARM64 — inicia sesión con tu cuenta de Google.
+Anthropic's coding agent — sign in with your Claude subscription or API key.	Agente de programación de Anthropic — inicia sesión con tu suscripción de Claude o clave API.
+OpenAI's native ARM64 coding agent — sign in with ChatGPT Plus/Pro or API key.	Agente de programación nativo ARM64 de OpenAI — inicia sesión con ChatGPT Plus/Pro o clave API.
+Google's open-source Gemini CLI — sign in with your Google Account.	Gemini CLI oficial de Google — inicia sesión con tu cuenta de Google.
+Native ARM64 multi-provider coding agent.	Agente de programación multiproveedor nativo ARM64.
+Alibaba Qwen coding agent — free OAuth sign-in or API key.	Agente de programación Qwen — inicio de sesión OAuth gratuito o clave API.
+Sign in…	Iniciar sesión…
+Refresh plugin catalog	Actualizar catálogo de plugins
+The online plugin catalog returned no valid entries.	El catálogo online de plugins no devolvió entradas válidas.
+Unpacking {name}…	Descomprimiendo {name}…
+{name} skills installed.	Skills de {name} instaladas.
+{name} installed and added to MCP plugins.	{name} instalado y agregado a los plugins MCP.
+{name} removed.	{name} eliminado.
+Plugin catalog updated.	Catálogo de plugins actualizado.
+Plugin catalog (Android ARM64)	Catálogo de plugins (Android ARM64)
+Verified ARM64 MCP servers and agent skills from Yhoanes/antigravity-android-plugins. Installed plugins are SHA-256 checked and registered automatically.	Servidores MCP y skills ARM64 verificados desde Yhoanes/antigravity-android-plugins. Los plugins instalados se verifican con SHA-256 y se registran automáticamente.
+Filter catalog…	Filtrar catálogo…
+Filter catalog	Filtrar catálogo
+No catalog plugins match your filter.	Ningún plugin del catálogo coincide con tu filtro.
+Install	Instalar
+Update	Actualizar
+Getting Rust	Obteniendo Rust
+Desktop-only editor (Windows, macOS or Linux). Unity games can still be inspected here, or rebuilt with Godot, Rust or Web.	Editor exclusivo de escritorio (Windows, macOS o Linux). Aquí puedes inspeccionar juegos Unity en modo Deep, o recrearlos con Godot, Rust o Web.
+Desktop-only editor (Windows, macOS or Linux). Unreal .pak games can still be inspected here, or rebuilt with Godot, Rust or Web.	Editor exclusivo de escritorio (Windows, macOS o Linux). Aquí puedes inspeccionar juegos Unreal (.pak) en modo Deep, o recrearlos con Godot, Rust o Web.
+Official Godot 4 Android Editor APK (under 200 MB). Free, no account needed.	APK oficial del Editor de Godot 4 para Android (menos de 200 MB). Gratis y sin cuenta.
+Native Android ARM64 Rust and Clang toolchain (installed locally).	Toolchain nativo Rust y Clang ARM64 para Android (instalado localmente).
+Unreal Engine Editor only runs on desktop (Windows, macOS or Linux).	El editor de Unreal Engine solo funciona en escritorio (Windows, macOS o Linux).
+Desktop-only C++ editor	Editor C++ exclusivo de escritorio
+Unreal Engine Editor requires a 64-bit desktop OS. On Android you can still inspect Unreal .pak archives in Deep mode, or build games locally with Godot, Rust or Web.	El editor de Unreal Engine requiere un sistema de escritorio de 64 bits. En Android puedes analizar archivos .pak de Unreal en modo Deep o crear juegos localmente con Godot, Rust o Web.
+Download Godot {v} Android Editor	Descargar Editor Godot {v} para Android
+Checked against Godot's official SHA-512 checksums before it's installed.	Verificado contra las sumas SHA-512 oficiales de Godot antes de instalarse.
+Install Godot 4 Editor on this tablet	Instalar Editor de Godot 4 en esta tablet
+Installs the official Godot 4 Android Editor APK so projects open and run natively on your tablet.	Instala el APK oficial del Editor de Godot 4 para Android para abrir y ejecutar proyectos nativamente en tu tablet.
+Install Godot 4 Editor	Instalar Editor de Godot 4
+Install native ARM64 Rust & Clang	Instalar Rust y Clang ARM64 nativos
+Downloads and configures cargo, rustc and clang directly inside Craft Anything on your tablet.	Descarga y configura cargo, rustc y clang directamente dentro de Craft Anything en tu tablet.
+Unity Editor is desktop-only	El editor de Unity es solo para escritorio
+Unity Technologies only publishes Unity Hub and the Unity Editor for Windows, macOS and Linux x64. On Android you can still inspect and extract Unity games in Deep mode, build games locally with Godot, Rust or Web (Three.js / HTML5), or connect a PC builder over SSH.	Unity Technologies solo publica Unity Hub y el Editor de Unity para Windows, macOS y Linux x64. En Android puedes inspeccionar y extraer juegos Unity en modo Deep, crear juegos localmente con Godot, Rust o Web (Three.js / HTML5), o conectar un agente de PC por SSH.
+Unreal Engine Editor is desktop-only	El editor de Unreal Engine es solo para escritorio
+Epic Games only publishes Unreal Editor (~60 GB) for Windows, macOS and Linux x64. On Android you can still inspect and extract Unreal .pak / IoStore games in Deep mode, build games locally with Godot, Rust or Web (Three.js / HTML5), or connect a PC builder over SSH.	Epic Games solo publica Unreal Editor (~60 GB) para Windows, macOS y Linux x64. En Android puedes inspeccionar y extraer juegos Unreal (.pak / IoStore) en modo Deep, crear juegos localmente con Godot, Rust o Web (Three.js / HTML5), o conectar un agente de PC por SSH.
+
+Free & Sign in	Gratis e Iniciar sesión
+Ready-to-use free models and 1-tap browser sign-in, with no terminal or API key required.	Modelos gratuitos listos para usar e inicio de sesión web en 1 toque, sin terminal ni clave API.
+Free models & browser sign-in	Modelos gratuitos e inicio de sesión web
+Start right away with built-in free models, or sign in with your account in the browser in one tap.	Empieza de inmediato con los modelos gratuitos integrados o inicia sesión con tu cuenta en el navegador en un toque.
+Zero sign-in and zero API key. Ready immediately for chat and project builds.	Sin cuenta ni clave API. Listos al instante para el chat y para construir proyectos.
+Use Free Models	Usar modelos gratis
+Sign in in browser	Iniciar sesión en navegador
+Open browser	Abrir navegador
+Sign out	Cerrar sesión
+Connected	Conectado
+Code copied: {code}	Código copiado: {code}
+Waiting for browser sign-in…	Esperando inicio de sesión en el navegador…
+Connected to {name}.	Conectado a {name}.
+Signed out of {name}.	Sesión cerrada en {name}.
+Sign in with your OpenCode account in the browser to unlock Zen Free and Go models.	Inicia sesión con tu cuenta de OpenCode en el navegador para usar los modelos Zen Free y Go.
+1-tap browser sign-in (Google or GitHub) to connect OpenRouter free and pro models.	Inicio de sesión en 1 toque (Google o GitHub) para conectar modelos gratuitos y pro de OpenRouter.
+Sign in with GitHub in the browser to use GPT-4.1, Claude Sonnet 4 and Gemini 2.5 Pro with Copilot.	Inicia sesión con GitHub en el navegador para usar GPT-4.1, Claude Sonnet 4 y Gemini 2.5 Pro con Copilot.
+Get a free Gemini API key from Google AI Studio in your browser, then connect from clipboard in 1 tap.	Obtén una clave gratuita de Gemini en Google AI Studio y conéctala desde el portapapeles en 1 toque.
+Get free key	Obtener clave gratis
+Paste key & connect	Pegar clave y conectar
+Copy your Gemini API key (starts with AIza) in Google AI Studio first.	Copia primero tu clave API de Gemini (empieza con AIza) en Google AI Studio.
+Subscription sign-in	Gratis o inicio de sesión
+Uses your plan's limits; requests aren't billed to an API key.	Usa los límites de tu plan o nivel gratuito; no se factura a una clave API.
+Chat AI	IA del chat
+Builder's tools	Herramientas del constructor
+Auto: every tool, as this AI is a paid service.	Automático: todas las herramientas disponibles.
+Auto: building tools only below a 64k window, every tool from there.	Automático: solo herramientas de construcción bajo 64k de contexto, todas a partir de ahí.
+Requests per minute	Solicitudes por minuto
+Saved findings	Hallazgos guardados
+Decompiled	Descompilado
+Other	Otros
+No saved findings yet	Aún no hay hallazgos guardados
+What tools find is saved here; nothing runs again to show it.	Lo que encuentran las herramientas se guarda aquí; no se vuelve a ejecutar nada para mostrarlo.

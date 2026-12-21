@@ -1,0 +1,6 @@
+Welcome to CraftAnything for Android (v2026.11.13 — Native ARM64)!
+  * Package manager:  pkg update && pkg install <pkg>
+  * CraftAnything CLI:     craftanything --version
+  * Shizuku shell:    rish -c "<command>"
+  * Fix paths:        ca-fix-paths
+  * Notifications:    ca-notify post -t "CraftAnything" -m "Done"

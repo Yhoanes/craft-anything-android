@@ -1,0 +1,33 @@
+[package]
+name = "craft-anything-android-ui"
+description = "Official Craft Anything native Android GPU app (crates/ui-egui + eframe + wgpu)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[lib]
+name = "craft_anything_app"
+crate-type = ["cdylib"]
+
+[dependencies]
+craft-anything-engine = { workspace = true }
+craft-anything-engines = { workspace = true }
+craft-anything-ai = { workspace = true }
+craft-anything-setup = { workspace = true }
+craft-anything-platform = { workspace = true }
+craft-anything-ui-egui = { workspace = true }
+egui = { workspace = true }
+jni-sys = "0.4"
+serde_json = { workspace = true }
+log = { workspace = true }
+
+[target.'cfg(target_os = "android")'.dependencies]
+eframe = { workspace = true, features = ["default_fonts", "wgpu", "links", "persistence", "android-native-activity"] }
+winit = { version = "0.30", default-features = false, features = ["android-native-activity"] }
+
+[target.'cfg(not(target_os = "android"))'.dependencies]
+eframe = { workspace = true, features = ["default_fonts", "wgpu", "links", "persistence"] }
+
+[lints]
+

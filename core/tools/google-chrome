@@ -1,0 +1,81 @@
+#!/system/bin/sh
+# Android Bionic Chromium CDP Bridge Launcher for Craft Anything.
+# Drives the in-process Android WebView CDP server (AndroidCdpBridge) so every website tool
+# (web_site_open, web_site_capture, web_page_states_capture, web_site_sign_in, and visual checks)
+# works natively on Android ARM64 without a 200 MB desktop Chromium binary.
+
+for arg in "$@"; do
+    case "$arg" in
+        --version|-version|-v)
+            echo "Chromium 130.0.6723.58 Android WebView"
+            exit 0
+            ;;
+    esac
+done
+
+CTL_PORT="${CRAFT_ANDROID_WEBVIEW_CTL_PORT:-}"
+if [ -z "$CTL_PORT" ]; then
+    echo "Android WebView CDP controller is not running (CRAFT_ANDROID_WEBVIEW_CTL_PORT unset)." >&2
+    exit 1
+fi
+
+PROFILE_DIR=""
+HEADLESS="1"
+ has_headless="0"
+START_URL="about:blank"
+
+for arg in "$@"; do
+    case "$arg" in
+        --user-data-dir=*)
+            PROFILE_DIR="${arg#--user-data-dir=}"
+            ;;
+        --headless*)
+            has_headless="1"
+            ;;
+        http://*|https://*|about:*)
+            START_URL="$arg"
+            ;;
+    esac
+done
+
+if [ "$has_headless" = "0" ]; then
+    HEADLESS="0"
+fi
+
+CURL_BIN="curl"
+if [ -n "${PREFIX:-}" ] && [ -x "${PREFIX}/bin/curl" ]; then
+    CURL_BIN="${PREFIX}/bin/curl"
+fi
+
+RESP=$("$CURL_BIN" -fsS --max-time 25 --get "http://127.0.0.1:${CTL_PORT}/session/start" \
+    --data-urlencode "profile=${PROFILE_DIR}" \
+    --data-urlencode "headless=${HEADLESS}" \
+    --data-urlencode "url=${START_URL}" 2>&1) || {
+    echo "Failed starting Android WebView CDP session: $RESP" >&2
+    exit 1
+}
+
+SESSION_PORT=$(printf '%s' "$RESP" | sed -n 's/.*"port":\([0-9][0-9]*\).*/\1/p')
+if [ -z "$SESSION_PORT" ]; then
+    echo "Invalid CDP session response: $RESP" >&2
+    exit 1
+fi
+
+cleanup() {
+    "$CURL_BIN" -fsS --max-time 5 "http://127.0.0.1:${CTL_PORT}/session/stop?port=${SESSION_PORT}" >/dev/null 2>&1 || true
+    if [ -n "$PROFILE_DIR" ] && [ -f "${PROFILE_DIR}/SingletonLock" ]; then
+        rm -f "${PROFILE_DIR}/SingletonLock" >/dev/null 2>&1 || true
+    fi
+}
+trap 'cleanup; exit 0' INT TERM HUP EXIT
+
+while :; do
+    WAIT_RESP=$("$CURL_BIN" -fsS --max-time 30 "http://127.0.0.1:${CTL_PORT}/session/wait?port=${SESSION_PORT}" 2>/dev/null) || break
+    case "$WAIT_RESP" in
+        *'"alive":false'*)
+            break
+            ;;
+    esac
+done
+
+exit 0

@@ -1,0 +1,10 @@
+Craft Anything for Android (com.ca.ide)
+Copyright (c) 2026 Yhoanes (https://github.com/Yhoanes/craft-anything-android)
+Created and engineered by Yhoanes. Non-commercial use only; attribution mandatory.
+
+This product bundles and adapts open-source software components:
+1. Craft Anything (v0.7.0) — Storyteller / storytold (MIT OR Apache License 2.0, https://github.com/storytold/craft-anything).
+2. Ghidra Native Decompiler & Sleigh (v12.1.4) — National Security Agency (Apache License 2.0, https://github.com/NationalSecurityAgency/ghidra).
+3. Zstandard (libzstd) — Copyright Meta Platforms, Inc. and affiliates (BSD License).
+4. Termux Bionic Userspace Bootstrap & Ripgrep — Termux Team / BurntSushi (GPLv3 / MIT / Unlicense).
+5. Shizuku rish Bridge — RikkaApps (Apache License 2.0).

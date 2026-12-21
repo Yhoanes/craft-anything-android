@@ -1,0 +1,51 @@
+# Build staging & compiled APK outputs
+build/*
+!build/tools/
+dist/*
+!dist/.gitkeep
+app/gen/
+
+# Raw uncompressed archives (track only compressed .tar.zst)
+core/*.tar
+core/*.tar.gz
+env/bootstrap/*.tar
+env/bootstrap/*.tar.gz
+!env/bootstrap/bootstrap.tar.zst
+
+# Python, Node & Rust build caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+node_modules/
+**/target/
+
+# Logs, temporary & signature sidecar files
+*.log
+*.tmp
+*.bak
+*.swp
+*~
+*.idsig
+
+# Operating System files
+.DS_Store
+Thumbs.db
+
+# Sensitive credentials & keystores (NEVER commit signing keys)
+*.keystore
+*.jks
+*.p12
+*.pfx
+*.pk8
+*.pem
+!env/overlay/etc/tls/cert.pem
+!core/certs/ca-certificates.crt
+signing.env
+keystore.env
+*.key
+*-token
+.env.local
+
+# Scratch / local workspaces
+scratch/

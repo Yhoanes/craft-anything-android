@@ -1,0 +1,89 @@
+# Android ARM64 feature strings
+Building project…	Building project…
+Thinking…	Thinking…
+Updates	Updates
+OTA updates (Android ARM64)	OTA updates (Android ARM64)
+Up to date	Up to date
+Downloading and verifying v{version}…	Downloading and verifying v{version}…
+Craft Anything v{version} is downloaded and signature-verified.	Craft Anything v{version} is downloaded and signature-verified.
+You already have the latest Android release.	You already have the latest Android release.
+Checks GitHub Releases for signed Android ARM64 updates and installs silently with Shizuku or Android's package installer without losing your projects.	Checks GitHub Releases for signed Android ARM64 updates and installs silently with Shizuku or Android's package installer without losing your projects.
+Getting {name}	Getting {name}
+Preparing {name}…	Preparing {name}…
+{name} is installed. Tap Sign in to connect your account.	{name} is installed. Tap Sign in to connect your account.
+Android ARM64 coding agents (1-tap install)	Android ARM64 coding agents (1-tap install)
+Install official ARM64 coding agents directly into Craft Anything and sign in with your subscription (no API key needed).	Install official ARM64 coding agents directly into Craft Anything and sign in with your subscription (no API key needed).
+Official Google Antigravity Android ARM64 CLI — sign in with your Google Account.	Official Google Antigravity Android ARM64 CLI — sign in with your Google Account.
+Anthropic's coding agent — sign in with your Claude subscription or API key.	Anthropic's coding agent — sign in with your Claude subscription or API key.
+OpenAI's native ARM64 coding agent — sign in with ChatGPT Plus/Pro or API key.	OpenAI's native ARM64 coding agent — sign in with ChatGPT Plus/Pro or API key.
+Google's open-source Gemini CLI — sign in with your Google Account.	Google's open-source Gemini CLI — sign in with your Google Account.
+Native ARM64 multi-provider coding agent.	Native ARM64 multi-provider coding agent.
+Alibaba Qwen coding agent — free OAuth sign-in or API key.	Alibaba Qwen coding agent — free OAuth sign-in or API key.
+Sign in…	Sign in…
+Refresh plugin catalog	Refresh plugin catalog
+The online plugin catalog returned no valid entries.	The online plugin catalog returned no valid entries.
+Unpacking {name}…	Unpacking {name}…
+{name} skills installed.	{name} skills installed.
+{name} installed and added to MCP plugins.	{name} installed and added to MCP plugins.
+{name} removed.	{name} removed.
+Plugin catalog updated.	Plugin catalog updated.
+Plugin catalog (Android ARM64)	Plugin catalog (Android ARM64)
+Verified ARM64 MCP servers and agent skills from Yhoanes/antigravity-android-plugins. Installed plugins are SHA-256 checked and registered automatically.	Verified ARM64 MCP servers and agent skills from Yhoanes/antigravity-android-plugins. Installed plugins are SHA-256 checked and registered automatically.
+Filter catalog…	Filter catalog…
+Filter catalog	Filter catalog
+No catalog plugins match your filter.	No catalog plugins match your filter.
+Install	Install
+Update	Update
+Getting Rust	Getting Rust
+Desktop-only editor (Windows, macOS or Linux). Unity games can still be inspected here, or rebuilt with Godot, Rust or Web.	Desktop-only editor (Windows, macOS or Linux). Unity games can still be inspected here, or rebuilt with Godot, Rust or Web.
+Desktop-only editor (Windows, macOS or Linux). Unreal .pak games can still be inspected here, or rebuilt with Godot, Rust or Web.	Desktop-only editor (Windows, macOS or Linux). Unreal .pak games can still be inspected here, or rebuilt with Godot, Rust or Web.
+Official Godot 4 Android Editor APK (under 200 MB). Free, no account needed.	Official Godot 4 Android Editor APK (under 200 MB). Free, no account needed.
+Native Android ARM64 Rust and Clang toolchain (installed locally).	Native Android ARM64 Rust and Clang toolchain (installed locally).
+Unreal Engine Editor only runs on desktop (Windows, macOS or Linux).	Unreal Engine Editor only runs on desktop (Windows, macOS or Linux).
+Desktop-only C++ editor	Desktop-only C++ editor
+Unreal Engine Editor requires a 64-bit desktop OS. On Android you can still inspect Unreal .pak archives in Deep mode, or build games locally with Godot, Rust or Web.	Unreal Engine Editor requires a 64-bit desktop OS. On Android you can still inspect Unreal .pak archives in Deep mode, or build games locally with Godot, Rust or Web.
+Download Godot {v} Android Editor	Download Godot {v} Android Editor
+Checked against Godot's official SHA-512 checksums before it's installed.	Checked against Godot's official SHA-512 checksums before it's installed.
+Install Godot 4 Editor on this tablet	Install Godot 4 Editor on this tablet
+Installs the official Godot 4 Android Editor APK so projects open and run natively on your tablet.	Installs the official Godot 4 Android Editor APK so projects open and run natively on your tablet.
+Install Godot 4 Editor	Install Godot 4 Editor
+Install native ARM64 Rust & Clang	Install native ARM64 Rust & Clang
+Downloads and configures cargo, rustc and clang directly inside Craft Anything on your tablet.	Downloads and configures cargo, rustc and clang directly inside Craft Anything on your tablet.
+Unity Editor is desktop-only	Unity Editor is desktop-only
+Unity Technologies only publishes Unity Hub and the Unity Editor for Windows, macOS and Linux x64. On Android you can still inspect and extract Unity games in Deep mode, build games locally with Godot, Rust or Web (Three.js / HTML5), or connect a PC builder over SSH.	Unity Technologies only publishes Unity Hub and the Unity Editor for Windows, macOS and Linux x64. On Android you can still inspect and extract Unity games in Deep mode, build games locally with Godot, Rust or Web (Three.js / HTML5), or connect a PC builder over SSH.
+Unreal Engine Editor is desktop-only	Unreal Engine Editor is desktop-only
+Epic Games only publishes Unreal Editor (~60 GB) for Windows, macOS and Linux x64. On Android you can still inspect and extract Unreal .pak / IoStore games in Deep mode, build games locally with Godot, Rust or Web (Three.js / HTML5), or connect a PC builder over SSH.	Epic Games only publishes Unreal Editor (~60 GB) for Windows, macOS and Linux x64. On Android you can still inspect and extract Unreal .pak / IoStore games in Deep mode, build games locally with Godot, Rust or Web (Three.js / HTML5), or connect a PC builder over SSH.
+
+Free & Sign in	Free & Sign in
+Ready-to-use free models and 1-tap browser sign-in, with no terminal or API key required.	Ready-to-use free models and 1-tap browser sign-in, with no terminal or API key required.
+Free models & browser sign-in	Free models & browser sign-in
+Start right away with built-in free models, or sign in with your account in the browser in one tap.	Start right away with built-in free models, or sign in with your account in the browser in one tap.
+Zero sign-in and zero API key. Ready immediately for chat and project builds.	Zero sign-in and zero API key. Ready immediately for chat and project builds.
+Use Free Models	Use Free Models
+Sign in in browser	Sign in in browser
+Open browser	Open browser
+Sign out	Sign out
+Connected	Connected
+Code copied: {code}	Code copied: {code}
+Waiting for browser sign-in…	Waiting for browser sign-in…
+Connected to {name}.	Connected to {name}.
+Signed out of {name}.	Signed out of {name}.
+Sign in with your OpenCode account in the browser to unlock Zen Free and Go models.	Sign in with your OpenCode account in the browser to unlock Zen Free and Go models.
+1-tap browser sign-in (Google or GitHub) to connect OpenRouter free and pro models.	1-tap browser sign-in (Google or GitHub) to connect OpenRouter free and pro models.
+Sign in with GitHub in the browser to use GPT-4.1, Claude Sonnet 4 and Gemini 2.5 Pro with Copilot.	Sign in with GitHub in the browser to use GPT-4.1, Claude Sonnet 4 and Gemini 2.5 Pro with Copilot.
+Get a free Gemini API key from Google AI Studio in your browser, then connect from clipboard in 1 tap.	Get a free Gemini API key from Google AI Studio in your browser, then connect from clipboard in 1 tap.
+Get free key	Get free key
+Paste key & connect	Paste key & connect
+Copy your Gemini API key (starts with AIza) in Google AI Studio first.	Copy your Gemini API key (starts with AIza) in Google AI Studio first.
+Subscription sign-in	Grátis ou login com assinatura
+Uses your plan's limits; requests aren't billed to an API key.	Usa os limites do seu plano; as solicitações não são cobradas em uma chave de API.
+Chat AI	IA do chat
+Builder's tools	Ferramentas do construtor
+Auto: every tool, as this AI is a paid service.	Automático: todas as ferramentas disponíveis.
+Auto: building tools only below a 64k window, every tool from there.	Automático: apenas ferramentas de construção abaixo de 64k, todas acima disso.
+Requests per minute	Solicitações por minuto
+Saved findings	Descobertas salvas
+Decompiled	Descompilado
+Other	Outros
+No saved findings yet	Ainda não há descobertas salvas
+What tools find is saved here; nothing runs again to show it.	O que as ferramentas encontram fica salvo aqui; nada é executado novamente para exibir.
