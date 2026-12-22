@@ -15,20 +15,54 @@ public final class CoreServerService extends Service {
 
     public static final String EXTRA_KEEP_ALIVE_ONLY = "keep_alive_only";
     public static final String EXTRA_WORK_LABEL = "work_label";
+    public static final String EXTRA_STOP = "stop_keep_alive";
+
+    private static volatile CoreServerService runningInstance;
+    private static volatile boolean stopRequested = false;
 
     private WakeLockHolder wakeLock;
+
+    public static void markActive() {
+        stopRequested = false;
+    }
+
+    public static void requestGracefulStop() {
+        stopRequested = true;
+        CoreServerService inst = runningInstance;
+        if (inst != null) {
+            inst.stopSelfSafely();
+        }
+    }
+
+    private void stopSelfSafely() {
+        try {
+            stopForeground(true);
+        } catch (Throwable ignored) {
+        }
+        try {
+            stopSelf();
+        } catch (Throwable ignored) {
+        }
+    }
 
     @Override
     public void onCreate() {
         super.onCreate();
+        runningInstance = this;
         ForegroundNotification.start(this);
         wakeLock = new WakeLockHolder();
         wakeLock.acquire(this);
         new ShizukuBridge(this).applyBackgroundSurvivabilityTweaksAsync();
+        if (stopRequested) {
+            stopSelfSafely();
+        }
     }
 
     @Override
     public void onDestroy() {
+        if (runningInstance == this) {
+            runningInstance = null;
+        }
         if (wakeLock != null) {
             wakeLock.release();
         }
@@ -38,7 +72,11 @@ public final class CoreServerService extends Service {
     @Override
     public int onStartCommand(Intent intent, int flags, int startId) {
         String label = intent != null ? intent.getStringExtra(EXTRA_WORK_LABEL) : null;
-        ForegroundNotification.start(this, (label != null && !label.isEmpty()) ? label : "Craft Anything active");
+        ForegroundNotification.start(this, (label != null && !label.isEmpty()) ? label : null);
+        boolean stopIntent = intent != null && intent.getBooleanExtra(EXTRA_STOP, false);
+        if (stopIntent || stopRequested) {
+            stopSelfSafely();
+        }
         return START_NOT_STICKY;
     }
 

@@ -9,9 +9,10 @@
   <p><font color="#7d8590">Standalone <b>Craft Anything (<code>storytold/craft-anything v0.7.0</code>)</b> clean-room reverse-engineering studio, autonomous software builder &amp; native <b>100% Pure-Rust GPU (<code>egui</code> + <code>wgpu</code>) Android ARM64</b> APK — created and engineered by <a href="https://github.com/Yhoanes"><b>Yhoanes</b></a> (zero PRoot, zero Electron, zero Termux dependency, zero Gradle).</font></p>
 
   <p>
-    <code>v0.7.0-r6</code> &nbsp;&bull;&nbsp;
+    <code>v0.7.0-r7</code> &nbsp;&bull;&nbsp;
     <code>Android 9.0+ (API 28+)</code> &nbsp;&bull;&nbsp;
     <code>Native GPU UI (egui + eframe + wgpu)</code> &nbsp;&bull;&nbsp;
+    <code>18 UI Languages (incl. Arabic العربية)</code> &nbsp;&bull;&nbsp;
     <code>335+ Pure-Rust Dissection &amp; Build Tools</code> &nbsp;&bull;&nbsp;
     <code>Zero-Login Free Models + 1-Tap Browser OAuth</code> &nbsp;&bull;&nbsp;
     <code>On-Device Ghidra 12.1.4 ARM64</code> &nbsp;&bull;&nbsp;
@@ -38,7 +39,7 @@
 
 ## Architectural Overview
 
-**Craft Anything for Android (`v0.7.0-r6`)** brings the full open-source **Craft Anything `v0.7.0`** reverse-engineering workbench and autonomous **Study &rarr; Build &rarr; Check &rarr; Refine** software creation engine directly to Android phones and tablets as a self-contained `84.3 MB` native ARM64 APK (`com.ca.ide`).
+**Craft Anything for Android (`v0.7.0-r7`)** brings the full open-source **Craft Anything `v0.7.0`** reverse-engineering workbench and autonomous **Study &rarr; Build &rarr; Check &rarr; Refine** software creation engine directly to Android phones and tablets as a self-contained `85.2 MB` native ARM64 APK (`com.ca.ide`).
 
 Unlike WebView wrappers, emulated Linux VMs, or slow `proot-distro` containers, **Craft Anything for Android** renders the authentic upstream **`crates/ui-egui`** studio interface directly on mobile GPUs via **`eframe` + `wgpu`** (`CraftNativeActivity` + `libcraft_anything_app.so`) and executes all **335+ binary analysis, archive extraction, disassembly, decompilation, and autonomous build tools** directly on ARM64 silicon via Linux kernel `execve()`.
 
@@ -70,7 +71,7 @@ flowchart LR
 
 | Subsystem | Technical Implementation |
 | :--- | :--- |
-| **Authentic Upstream GPU UI (`egui` + `wgpu`)** | Runs the exact upstream `CraftApp` (`crates/ui-egui`) in-process on Android ARM64 via `CraftNativeActivity` — adapted for portrait and landscape touch screens with dynamic `WindowInsets` soft-keyboard resizing, WCAG AA contrast tokens, HarfBuzz (`harfrust`) complex script shaping, **17 UI languages** (`en`, `es`, `pt-br`, `fr`, `de`, `it`, `ja`, `ko`, `zh-hans`, `zh-hant`, `ru`, `cs`, `vi`, `tr`, `th`, `et`, `ka`), and **267 automated UI &amp; zero-overlap tablet geometry tests**. |
+| **Authentic Upstream GPU UI (`egui` + `wgpu`)** | Runs the exact upstream `CraftApp` (`crates/ui-egui`) in-process on Android ARM64 via `CraftNativeActivity` — adapted for portrait and landscape touch screens with dynamic `WindowInsets` soft-keyboard resizing, WCAG AA contrast tokens, HarfBuzz (`harfrust`) cursive script shaping + UAX #9 BiDi (`unicode-bidi`), bundled **Noto Sans Arabic** + direct `/system/fonts` multi-script fallback, **18 UI languages** (`ar`, `en`, `es`, `pt-br`, `fr`, `de`, `it`, `ja`, `ko`, `zh-hans`, `zh-hant`, `ru`, `cs`, `vi`, `tr`, `th`, `et`, `ka`), and **268 automated UI &amp; zero-overlap tablet geometry tests**. |
 | **Zero-Login Free Models + Automatic Failover** | Works **immediately on first launch** with zero account, zero API key, and zero terminal CLI setup. Pre-configured **`Free Models`** defaults to `kilo-auto/free` (*Auto Free &middot; Smart Router*) backed by `FreeGatewayModel` — a pure-Rust failover layer across 8 live-verified 0-cost tool-calling models (up to `1M` context) that transparently switches models on `422` daily caps or `429` rate limits without interrupting Chat or Project Builds. |
 | **1-Tap Browser OAuth &amp; Direct API Keys (BYOK)** | Built-in pure-Rust **Device-Code &amp; RFC 7636 S256 PKCE OAuth** flows in `cloud_oauth.rs` connect **OpenCode** (Zen Free &amp; Go), **OpenRouter**, and **GitHub Copilot** (`GPT-4.1`, `Claude Sonnet 4`, `Gemini 2.5 Pro`) in one tap via the system browser, alongside a 1-tap **Google AI Studio (`Gemini`)** clipboard connector and full BYOK support for **Anthropic**, **OpenAI**, **Gemini**, **OpenRouter**, and local/LAN OpenAI-compatible servers (`Ollama`, `LM Studio`, `llama.cpp`, `vLLM`). |
 | **335+ Clean-Room &amp; Deep Dissection Tools** | Hardware-style **Clean room / Deep** seal in the top ribbon backed by an immutable **Evidence Ledger (`ev_...`)**. Inspects ELF, PE, Mach-O, Android APK/DEX/resources (including 1-tap selection of installed device apps), `.NET` / NativeAOT, WASM, JVM `.class`/`.jar`, JS/Electron/asar bundles, Unity (IL2CPP / AssetBundles), Unreal (`.pak` / IoStore), Godot `.pck`, GameCube/Wii `.dol`, UF2/ESP32 firmware, archives, PCAP, and HAR files. |
@@ -110,10 +111,10 @@ Recreate websites, apps, or games in **Clean room** mode (studying only observab
 ---
 
 ### 3. Native Settings, On-Device ARM64 Ghidra 12.1.4 &amp; Live ARM64 Plugin Marketplace
-Configure themes (`System`, `Studio`, `Studio Light`), **17 UI languages**, UI DPI scale, and Android workspace folders in **Settings &rarr; General**; provision **Ghidra 12.1.4 + OpenJDK 21 ARM64**, **Godot 4 Android Editor**, and **Rust &amp; Clang ARM64** in **Settings &rarr; Engines**; and install SHA-256-verified native ARM64 MCP servers in **Settings &rarr; Plugins**:
+Configure themes (`System`, `Studio`, `Studio Light`), **18 UI languages** (including full **Arabic `العربية`** with cursive shaping &amp; BiDi), UI DPI scale, and Android workspace folders in **Settings &rarr; General**; provision **Ghidra 12.1.4 + OpenJDK 21 ARM64**, **Godot 4 Android Editor**, and **Rust &amp; Clang ARM64** in **Settings &rarr; Engines**; and install SHA-256-verified native ARM64 MCP servers in **Settings &rarr; Plugins**:
 
 <p align="center">
-  <img src="docs/assets/08_settings_general.jpg" alt="Craft Anything for Android — Settings General (Themes, 17 Languages, UI Scale)" width="32%" />
+  <img src="docs/assets/08_settings_general.jpg" alt="Craft Anything for Android — Settings General (Themes, 18 Languages, UI Scale)" width="32%" />
   <img src="docs/assets/09_settings_engines_ghidra.jpg" alt="Craft Anything for Android — Settings Engines (1-Tap Native ARM64 Ghidra 12.1.4)" width="32%" />
   <img src="docs/assets/10_settings_plugins_arm64.jpg" alt="Craft Anything for Android — Settings Plugins (Live Android ARM64 MCP Catalog)" width="32%" />
 </p>
@@ -143,7 +144,7 @@ Configure themes (`System`, `Studio`, `Studio Light`), **17 UI languages**, UI D
 | **CPU Architecture** | `arm64-v8a` (`aarch64`) | Snapdragon 870 / 8 Gen 1+ / Tensor G2+ / Dimensity 9000+ |
 | **GPU** | OpenGL ES 3.1 / Vulkan 1.1 (`wgpu`) | Adreno 650+ / Mali-G710+ / Xclipse |
 | **Memory (RAM)** | `4 GB` | `8 GB – 16 GB` (recommended for on-device Ghidra 12.1.4 Deep analysis) |
-| **Free Storage** | `500 MB` (`84.3 MB` APK + extracted Bionic runtime) | `4 GB+` (when installing OpenJDK 21 + Ghidra 12.1.4, Rust/Clang, and Godot 4) |
+| **Free Storage** | `500 MB` (`85.2 MB` APK + extracted Bionic runtime) | `4 GB+` (when installing OpenJDK 21 + Ghidra 12.1.4, Rust/Clang, and Godot 4) |
 | **Root Access** | **Not Required** | Optional **Shizuku** or **AGY ADB Bridge** for silent in-place OTA updates |
 
 ---
@@ -152,22 +153,22 @@ Configure themes (`System`, `Studio`, `Studio Light`), **17 UI languages**, UI D
 
 | Edition | Package ID (10-Byte Exact) | Signing Certificate | Output APK |
 | :--- | :--- | :--- | :--- |
-| **Production Release** | `com.ca.ide` | Dedicated RSA-4096 Release Keystore (`v1 + v2 + v3`) | `dist/CraftAnything-v0.7.0-r6.apk` |
-| **Side-by-Side Dev** | `com.ca.dev` | Local Debug Keystore (`v1 + v2 + v3`) | `dist/CraftAnything-Dev-v0.7.0-r6.apk` |
+| **Production Release** | `com.ca.ide` | Dedicated RSA-4096 Release Keystore (`v1 + v2 + v3`) | `dist/CraftAnything-v0.7.0-r7.apk` |
+| **Side-by-Side Dev** | `com.ca.dev` | Local Debug Keystore (`v1 + v2 + v3`) | `dist/CraftAnything-Dev-v0.7.0-r7.apk` |
 
 ---
 
 ## Installation &amp; Building From Source
 
 ### Option A — Install Official Signed Release APK (OTA-Enabled)
-1. Download `CraftAnything-v0.7.0-r6.apk` from [**GitHub Releases**](https://github.com/Yhoanes/craft-anything-android/releases/latest).
+1. Download `CraftAnything-v0.7.0-r7.apk` from [**GitHub Releases**](https://github.com/Yhoanes/craft-anything-android/releases/latest).
 2. Install on your Android phone or tablet (future releases update seamlessly in-place via **Settings &rarr; About &rarr; Check for Updates…**):
    ```bash
    # Via ADB from PC:
-   adb install -r CraftAnything-v0.7.0-r6.apk
+   adb install -r CraftAnything-v0.7.0-r7.apk
 
    # Or on-device via Shizuku / AGY ADB Bridge:
-   rish -c "pm install -r /sdcard/Download/CraftAnything-v0.7.0-r6.apk"
+   rish -c "pm install -r /sdcard/Download/CraftAnything-v0.7.0-r7.apk"
    ```
 
 ### Option B — Deterministic Zero-Gradle Build Pipeline
@@ -182,7 +183,7 @@ cargo build --target aarch64-linux-android --release \
 llvm-strip --strip-unneeded core/prebuilt/arm64-v8a/libcraft_anything_app.so
 llvm-strip --strip-unneeded core/prebuilt/arm64-v8a/craft-anything-cli
 
-# 3. Package & sign Production APK -> dist/CraftAnything-v0.7.0-r6.apk (com.ca.ide)
+# 3. Package & sign Production APK -> dist/CraftAnything-v0.7.0-r7.apk (com.ca.ide)
 python build.py
 
 # Optional: force-rebuild libca_bootstrap.so & ca-box first

@@ -591,6 +591,58 @@ index c2784cf..72fefd7 100644
              } else if !b.starts_with("https://") && !detect::port_open(b, Duration::from_millis(500)) {
                  Err(format!("nothing is listening at {b}"))
              } else {
+diff --git a/crates/ai/src/rebuild/kinds/game.rs b/crates/ai/src/rebuild/kinds/game.rs
+index bafa76c..7bb1f95 100644
+--- a/crates/ai/src/rebuild/kinds/game.rs
++++ b/crates/ai/src/rebuild/kinds/game.rs
+@@ -99,6 +99,10 @@ impl TargetKind for GameKind {
+                 " oyunun ",
+                 " oyunlar",
+                 "เกม",
++                "لعبة",
++                "لعبه",
++                "ألعاب",
++                "العاب",
+             ])
+             || says_game_in_spanish(cx)
+             || says_game_in_estonian(cx)
+diff --git a/crates/ai/src/rebuild/kinds/website.rs b/crates/ai/src/rebuild/kinds/website.rs
+index 7badbfb..55d6a45 100644
+--- a/crates/ai/src/rebuild/kinds/website.rs
++++ b/crates/ai/src/rebuild/kinds/website.rs
+@@ -217,6 +217,10 @@ impl TargetKind for WebsiteKind {
+             "網站",
+             "网页",
+             "網頁",
++            "موقع ويب",
++            "موقع إلكتروني",
++            "موقع الكتروني",
++            "صفحة ويب",
+         ]) || says_site_in_estonian(cx)
+         {
+             Some(50)
+diff --git a/crates/ai/src/rebuild/tests.rs b/crates/ai/src/rebuild/tests.rs
+index cc8021e..36de813 100644
+--- a/crates/ai/src/rebuild/tests.rs
++++ b/crates/ai/src/rebuild/tests.rs
+@@ -198,6 +198,17 @@ fn thai_requests_keep_their_project_kind() {
+     assert_eq!(choose("แอปเครื่องคิดเลข", &TargetRef::None).0, "app", "แอปเครื่องคิดเลข");
+ }
+ 
++#[test]
++fn arabic_requests_keep_their_project_kind() {
++    for request in ["لعبة ثعبان بسيطة", "نفس اللعبة، مع لوحة متصدرين"] {
++        assert_eq!(choose(request, &TargetRef::None), ("game", "Unity"), "{request}");
++    }
++    for request in ["موقع ويب لمخبزي", "أعد إنشاء موقع الويب هذا", "صفحة ويب لمتجري", "موقع إلكتروني لمخبزي"] {
++        assert_eq!(choose(request, &TargetRef::None), ("website", stacks::BUILDERS_CHOICE), "{request}");
++    }
++    assert_eq!(choose("تطبيق آلة حاسبة", &TargetRef::None).0, "app", "تطبيق آلة حاسبة");
++}
++
+ #[test]
+ fn estonian_requests_keep_their_project_kind() {
+     for request in ["Lihtne usumäng", "Sama mäng, aga edetabeliga", "Loo mäng, mis mängib nii", "Loo mänge lastele"] {
 diff --git a/crates/engine/src/tools/setup_tools.rs b/crates/engine/src/tools/setup_tools.rs
 index 3385e67..3446475 100644
 --- a/crates/engine/src/tools/setup_tools.rs
@@ -2245,7 +2297,7 @@ index 2cebc96..bae3009 100644
              let on = app.state.purpose == p;
              if option_row(ui, purpose_icon(p), title, sub, on).clicked() {
 diff --git a/crates/ui-egui/src/folders.rs b/crates/ui-egui/src/folders.rs
-index 287ffcc..560d0e3 100644
+index 287ffcc..5b2e778 100644
 --- a/crates/ui-egui/src/folders.rs
 +++ b/crates/ui-egui/src/folders.rs
 @@ -174,9 +174,10 @@ pub fn existing_modal(app: &mut CraftApp, ui: &mut Ui, close: &mut bool) {
@@ -2254,8 +2306,9 @@ index 287ffcc..560d0e3 100644
      let mut chosen = None;
 +    let cols = if ui.available_width() < 480.0 { 1 } else { 2 };
      ui.scope(|ui| {
-         ui.set_max_width(546.0);
+-        ui.set_max_width(546.0);
 -        chosen = widgets::choice_tiles(ui, &tiles, 2, 72.0).map(|i| if i == 0 { ExistingFiles::Edit } else { ExistingFiles::StartFrom });
++        ui.set_max_width(ui.available_width().min(546.0));
 +        chosen = widgets::choice_tiles(ui, &tiles, cols, 76.0).map(|i| if i == 0 { ExistingFiles::Edit } else { ExistingFiles::StartFrom });
      });
      ui.add_space(theme::space::MD);
@@ -2352,7 +2405,7 @@ index ff0d6c3..f952313 100644
              app.state.game.permitted.clone_from(&app.state.game.folder);
              *close = true;
 diff --git a/crates/ui-egui/src/home.rs b/crates/ui-egui/src/home.rs
-index 2fde8e4..e9f8e69 100644
+index 2fde8e4..813fc48 100644
 --- a/crates/ui-egui/src/home.rs
 +++ b/crates/ui-egui/src/home.rs
 @@ -51,8 +51,9 @@ pub fn show(app: &mut CraftApp, ui: &mut Ui) {
@@ -2412,7 +2465,23 @@ index 2fde8e4..e9f8e69 100644
      let Some(new) = app.updates.offered().map(craft_update::Release::version_label) else { return };
      let t = Tokens::get(ui.ctx());
      widgets::card(&t).inner_margin(theme::pad::BAR).show(ui, |ui| {
-@@ -121,18 +160,22 @@ pub fn modals(app: &mut CraftApp, ctx: &egui::Context) {
+@@ -109,30 +148,37 @@ pub fn modals(app: &mut CraftApp, ctx: &egui::Context) {
+     };
+     // A fresh area per opening: the shared area's size from the last dialog would otherwise cap
+     // this one's scroll viewport and clip a row that fits.
++    let modal_disc = std::mem::discriminant(&modal);
+     let was_open = ctx.data(|d| d.get_temp::<bool>(egui::Id::unique("craft-modal-open")).unwrap_or(false));
++    let same_kind = ctx.data(|d| d.get_temp::<std::mem::Discriminant<Modal>>(egui::Id::unique("craft-modal-disc")) == Some(modal_disc));
+     let generation = ctx.data_mut(|d| {
+         let mut generation = d.get_temp::<u64>(egui::Id::unique("craft-modal-generation")).unwrap_or(0);
+-        if !was_open {
++        if !was_open || !same_kind {
+             generation = generation.wrapping_add(1);
+             d.insert_temp(egui::Id::unique("craft-modal-generation"), generation);
+         }
+         d.insert_temp(egui::Id::unique("craft-modal-open"), true);
++        d.insert_temp(egui::Id::unique("craft-modal-disc"), modal_disc);
+         generation
      });
      let modal_id = egui::Id::unique(("craft-modal", generation));
      let t = Tokens::get(ctx);
@@ -2437,7 +2506,7 @@ index 2fde8e4..e9f8e69 100644
              // The area's stored size is the previous frame's content. Re-apply the current
              // allowance so a dialog that grows (an engine inventory arriving) can use it.
              ui.set_max_height(max_h);
-@@ -140,17 +183,21 @@ pub fn modals(app: &mut CraftApp, ctx: &egui::Context) {
+@@ -140,17 +186,21 @@ pub fn modals(app: &mut CraftApp, ctx: &egui::Context) {
                  .id_salt(("craft-modal-scroll", generation))
                  .min_scrolled_height(0.0)
                  .max_height(max_h)
@@ -2461,7 +2530,7 @@ index 2fde8e4..e9f8e69 100644
                              ui.add_space(theme::space::LG);
                              if widgets::primary(ui, "Got it").clicked() {
                                  close = true;
-@@ -198,8 +245,8 @@ pub fn modals(app: &mut CraftApp, ctx: &egui::Context) {
+@@ -198,8 +248,8 @@ pub fn modals(app: &mut CraftApp, ctx: &egui::Context) {
                          }
                          Modal::Tutorial(i) => {
                              if let Some((_, title, blurb, steps)) = TUTORIALS.get(*i) {
@@ -2472,7 +2541,7 @@ index 2fde8e4..e9f8e69 100644
                                  ui.add_space(theme::space::MD);
                                  for (n, s) in steps.iter().enumerate() {
                                      ui.horizontal(|ui| {
-@@ -217,7 +264,7 @@ pub fn modals(app: &mut CraftApp, ctx: &egui::Context) {
+@@ -217,7 +267,7 @@ pub fn modals(app: &mut CraftApp, ctx: &egui::Context) {
                                      ui.add_space(theme::space::XS);
                                  }
                                  ui.add_space(theme::space::MD);
@@ -2482,10 +2551,18 @@ index 2fde8e4..e9f8e69 100644
                                          app.pick(Pick::OpenFile);
                                          close = true;
 diff --git a/crates/ui-egui/src/i18n.rs b/crates/ui-egui/src/i18n.rs
-index 4ea8f91..70d9a66 100644
+index 4ea8f91..f603298 100644
 --- a/crates/ui-egui/src/i18n.rs
 +++ b/crates/ui-egui/src/i18n.rs
-@@ -83,7 +83,10 @@ fn system_language() -> &'static str {
+@@ -47,6 +47,7 @@ pub static LANGUAGES: &[LangInfo] = &[
+     LangInfo { code: "tr", name: "Türkçe", source: catalog!("tr") },
+     LangInfo { code: "th", name: "ไทย", source: catalog!("th") },
+     LangInfo { code: "et", name: "Eesti", source: catalog!("et") },
++    LangInfo { code: "ar", name: "العربية", source: catalog!("ar") },
+ ];
+ 
+ /// Match a locale to a registered UI language. An explicit script wins over the region.
+@@ -83,7 +84,10 @@ fn system_language() -> &'static str {
      #[cfg(not(target_arch = "wasm32"))]
      {
          static SYSTEM: OnceLock<&'static str> = OnceLock::new();
@@ -2497,8 +2574,72 @@ index 4ea8f91..70d9a66 100644
      }
      #[cfg(target_arch = "wasm32")]
      {
+@@ -116,12 +120,44 @@ pub fn set_language(code: &str) {
+     }
+ }
+ 
++#[cfg(test)]
++std::thread_local! {
++    static TEST_CUR: std::cell::RefCell<Option<(String, HashMap<String, String>)>> = const { std::cell::RefCell::new(None) };
++}
++
++/// Temporarily override the active UI language on the current test thread without affecting
++/// parallel unit tests that assert English strings.
++#[cfg(test)]
++pub fn with_test_language<R>(code: &str, f: impl FnOnce() -> R) -> R {
++    let resolved = if code.trim().is_empty() { system_language() } else { language_from_tag(code).unwrap_or("en") };
++    let lang = LANGUAGES.iter().find(|l| l.code == resolved);
++    let map = lang.map(|l| parse(l.source)).unwrap_or_default();
++    let prev = TEST_CUR.with(|c| c.borrow_mut().replace((lang.map(|l| l.code).unwrap_or("en").to_string(), map)));
++    struct Guard(Option<(String, HashMap<String, String>)>);
++    impl Drop for Guard {
++        fn drop(&mut self) {
++            let prev = self.0.take();
++            TEST_CUR.with(|c| *c.borrow_mut() = prev);
++        }
++    }
++    let _guard = Guard(prev);
++    f()
++}
++
+ pub fn language() -> String {
++    #[cfg(test)]
++    if let Some(code) = TEST_CUR.with(|c| c.borrow().as_ref().map(|(code, _)| code.clone())) {
++        return code;
++    }
+     current().read().map(|g| g.0.clone()).unwrap_or_else(|_| "en".into())
+ }
+ 
+ /// Translate a UI string.
+ pub fn tr(s: &str) -> String {
++    #[cfg(test)]
++    if let Some(out) = TEST_CUR.with(|c| c.borrow().as_ref().map(|(_, m)| m.get(s).cloned().unwrap_or_else(|| s.to_string()))) {
++        return out;
++    }
+     match current().read() {
+         Ok(g) => g.1.get(s).cloned().unwrap_or_else(|| s.to_string()),
+         Err(_) => s.to_string(),
+@@ -176,6 +212,9 @@ mod tests {
+         assert_eq!(language_from_tag("tr-TR"), Some("tr"));
+         assert_eq!(language_from_tag("th-TH"), Some("th"));
+         assert_eq!(language_from_tag("th_TH.UTF-8"), Some("th"));
++        assert_eq!(language_from_tag("ar"), Some("ar"));
++        assert_eq!(language_from_tag("ar-SA"), Some("ar"));
++        assert_eq!(language_from_tag("ar_EG.UTF-8"), Some("ar"));
+         assert_eq!(preferred_language(["de-DE", "zh-HK"]), "de");
+         assert_eq!(preferred_language(["sv-SE", "vi-VN", "en-US"]), "vi");
+         assert_eq!(preferred_language(["en-US", "zh-CN"]), "en");
+@@ -195,7 +234,7 @@ mod tests {
+         let mut catalogs = Vec::new();
+         for lang in LANGUAGES
+             .iter()
+-            .filter(|l| matches!(l.code, "zh-hans" | "zh-hant" | "ru" | "ko" | "cs" | "de" | "ka" | "es" | "it" | "vi" | "pt-br" | "tr" | "th" | "et"))
++            .filter(|l| matches!(l.code, "zh-hans" | "zh-hant" | "ru" | "ko" | "cs" | "de" | "ka" | "es" | "it" | "vi" | "pt-br" | "tr" | "th" | "et" | "ar"))
+         {
+             let mut keys = std::collections::BTreeSet::new();
+             for (i, line) in lang.source.lines().enumerate() {
 diff --git a/crates/ui-egui/src/lib.rs b/crates/ui-egui/src/lib.rs
-index 27b1d9f..ebf69b4 100644
+index 27b1d9f..bdb6240 100644
 --- a/crates/ui-egui/src/lib.rs
 +++ b/crates/ui-egui/src/lib.rs
 @@ -8,6 +8,8 @@
@@ -2705,7 +2846,7 @@ index 27b1d9f..ebf69b4 100644
          // The title bar is on every screen: it is how the window moves, resizes and closes.
          titlebar::bar(self, ui);
          self.stuck_banner(ui, &ctx);
-@@ -3852,4 +3976,187 @@ mod backend_snapshot_tests {
+@@ -3852,4 +3976,210 @@ mod backend_snapshot_tests {
              "switching conversation mode must not clear existing chat history"
          );
      }
@@ -2741,14 +2882,36 @@ index 27b1d9f..ebf69b4 100644
 +            plugin_catalog::PluginCatalogFlow::default().entries.len() >= 10,
 +            "bundled Yhoanes/antigravity-android-plugins catalog must parse cleanly"
 +        );
-+        let prev_lang = i18n::language();
-+        i18n::set_language("es");
 +        android_bridge::with_test_bridge(Arc::new(MockAndroidBridge), || {
++        for lang in ["en", "es", "ar"] {
++        i18n::with_test_language(lang, || {
 +        let viewports = [
++            egui::vec2(360.0, 780.0),  // Narrow Android Phone Portrait (1080x2340 @ 3.0x)
++            egui::vec2(360.0, 420.0),  // Narrow Android Phone Portrait with soft keyboard open
 +            egui::vec2(654.5, 1047.2), // Xiaomi Pad 6 Portrait (1800x2880 @ 2.75x)
 +            egui::vec2(1047.2, 654.5), // Xiaomi Pad 6 Landscape
 +            egui::vec2(1047.2, 340.0), // Xiaomi Pad 6 Landscape with soft keyboard open
 +        ];
++        if lang == "ar" {
++            let ctx = egui::Context::default();
++            theme::install_fonts(&ctx);
++            ctx.run_ui(egui::RawInput::default(), |_| {}).textures_delta.clear();
++            let ar_info = i18n::LANGUAGES.iter().find(|l| l.code == "ar").expect("ar registered");
++            let font = egui::FontId::proportional(theme::BODY);
++            for (idx, line) in ar_info.source.lines().enumerate() {
++                if line.trim().is_empty() || line.starts_with('#') {
++                    continue;
++                }
++                if let Some((_, val)) = line.split_once('\t') {
++                    let text = val.replace("\\n", "\n");
++                    assert!(
++                        ctx.fonts_mut(|f| f.has_glyphs(&font, &text)),
++                        "Arabic catalog line {} has missing glyph(s): {text:?}",
++                        idx + 1
++                    );
++                }
++            }
++        }
 +        for size in viewports {
 +            let ctx = egui::Context::default();
 +            theme::install_fonts(&ctx);
@@ -2776,8 +2939,8 @@ index 27b1d9f..ebf69b4 100644
 +                        let vis = rect.intersect(clipped.clip_rect);
 +                        if vis.width() > 1.0 && vis.height() > 1.0 {
 +                            assert!(
-+                                rect.left() >= -2.0,
-+                                "{where_label} @ {size:?}: text {txt:?} pushed off left screen edge (rect={rect:?}, clip={:?})",
++                                vis.left() >= -2.0 && (clipped.clip_rect.left() > 1.0 || rect.left() >= -2.0),
++                                "{where_label} @ {size:?}: text {txt:?} pushed off left screen edge (rect={rect:?}, vis={vis:?}, clip={:?})",
 +                                clipped.clip_rect
 +                            );
 +                            assert!(
@@ -2886,18 +3049,58 @@ index 27b1d9f..ebf69b4 100644
 +            app.state.modal = None;
 +
 +            app.state.palette.open = true;
-+            run_checked(&ctx, &mut app, "palette");
++            run_checked(&ctx, &mut app, &format!("{lang}::palette"));
 +            app.state.palette.open = false;
 +        }
 +        });
-+        i18n::set_language(&prev_lang);
++        }
++        });
 +    }
  }
 diff --git a/crates/ui-egui/src/make.rs b/crates/ui-egui/src/make.rs
-index bb3c6d5..6913bcd 100644
+index bb3c6d5..aefd115 100644
 --- a/crates/ui-egui/src/make.rs
 +++ b/crates/ui-egui/src/make.rs
-@@ -127,7 +127,7 @@ pub fn hero(app: &mut CraftApp, ui: &mut Ui, w: f32) {
+@@ -83,18 +83,33 @@ pub fn own_stack<'a>(kinds: &craft_anything_ai::rebuild::KindRegistry, d: &'a Ma
+ pub fn hero(app: &mut CraftApp, ui: &mut Ui, w: f32) {
+     let t = Tokens::get(ui.ctx());
+     let door = if app.state.make.look { 2 } else { usize::from(app.state.make.mine) };
++    let doors = ["Make my own version", "Work on my project", "Just look inside"];
++    let natural_doors_w = widgets::segmented_width(ui, &doors, theme::ControlSize::Large);
+     // The ways in, with Simple / Advanced at the row's end (it adds no height above Start), or
+-    // on a line of its own when the window is too narrow for both.
+-    let (picked, fits) = ui
+-        .horizontal(|ui| {
+-            let picked = widgets::segmented(ui, &["Make my own version", "Work on my project", "Just look inside"], door, theme::ControlSize::Large);
++    // wrapped cleanly into full-label rows when a phone portrait screen is narrower than the 3 tabs.
++    let (picked, fits) = if ui.available_width() < natural_doors_w && ui.available_width() < 460.0 {
++        let mut chosen = None;
++        ui.horizontal_wrapped(|ui| {
++            ui.spacing_mut().item_spacing = Vec2::splat(theme::space::XS);
++            for (idx, label) in doors.iter().enumerate() {
++                let kind = if door == idx { widgets::ButtonKind::Primary } else { widgets::ButtonKind::Secondary };
++                if ui.add(widgets::Button::new(kind, *label).size(theme::ControlSize::Medium)).clicked() && door != idx {
++                    chosen = Some(idx);
++                }
++            }
++        });
++        (chosen, false)
++    } else {
++        ui.horizontal(|ui| {
++            let picked = widgets::segmented(ui, &doors, door, theme::ControlSize::Large);
+             let fits = ui.available_width() >= mode_choice_width(ui);
+             if fits {
+                 ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| mode_choice(app, ui));
+             }
+             (picked, fits)
+         })
+-        .inner;
++        .inner
++    };
+     if !fits {
+         ui.add_space(theme::space::SM);
+         ui.horizontal(|ui| ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| mode_choice(app, ui)));
+@@ -127,7 +142,7 @@ pub fn hero(app: &mut CraftApp, ui: &mut Ui, w: f32) {
      ui.label(RichText::new(tr("Choose what to recreate, say what you want, then press Start.")).size(theme::LEAD).color(t.text_dim));
      ui.add_space(theme::space::LG);
      widgets::card(&t).inner_margin(theme::pad::ROOMY).show(ui, |ui| {
@@ -2906,7 +3109,7 @@ index bb3c6d5..6913bcd 100644
          step_title(ui, 1, "What do you want to recreate?");
          ui.add_space(theme::space::MD);
          choose_target(app, ui);
-@@ -156,22 +156,12 @@ pub fn hero(app: &mut CraftApp, ui: &mut Ui, w: f32) {
+@@ -156,22 +171,12 @@ pub fn hero(app: &mut CraftApp, ui: &mut Ui, w: f32) {
          }
          engine_choices(app, ui);
          ui.add_space(theme::space::LG);
@@ -2935,7 +3138,7 @@ index bb3c6d5..6913bcd 100644
          // Where it's saved: secondary to Start, so under it.
          ui.add_space(theme::space::SM);
          crate::folders::make_line(app, ui);
-@@ -187,7 +177,7 @@ fn mine(app: &mut CraftApp, ui: &mut Ui, w: f32) {
+@@ -187,7 +192,7 @@ fn mine(app: &mut CraftApp, ui: &mut Ui, w: f32) {
      ui.label(RichText::new(tr("Pick its folder, say what you want, then press Start.")).size(theme::LEAD).color(t.text_dim));
      ui.add_space(theme::space::LG);
      widgets::card(&t).inner_margin(theme::pad::ROOMY).show(ui, |ui| {
@@ -2944,7 +3147,7 @@ index bb3c6d5..6913bcd 100644
          step_title(ui, 1, "Where is your project?");
          ui.add_space(theme::space::MD);
          // A folder picked on Make for another use isn't this project's.
-@@ -222,24 +212,45 @@ fn mine(app: &mut CraftApp, ui: &mut Ui, w: f32) {
+@@ -222,24 +227,45 @@ fn mine(app: &mut CraftApp, ui: &mut Ui, w: f32) {
          let submit = request_box(app, ui, "For example: add a dark mode", Some("Attach pictures (or drop or paste them here)"));
          engine_choices(app, ui);
          ui.add_space(theme::space::LG);
@@ -3004,7 +3207,7 @@ index bb3c6d5..6913bcd 100644
  }
  
  /// "Say what you want": the request, and the pictures that go with it (`attach` names the
-@@ -354,7 +365,7 @@ fn look(app: &mut CraftApp, ui: &mut Ui, w: f32) {
+@@ -354,7 +380,7 @@ fn look(app: &mut CraftApp, ui: &mut Ui, w: f32) {
      ui.label(RichText::new(tr("We only read it; nothing runs. Every answer shows how sure we are.")).size(theme::LEAD).color(t.text_dim));
      ui.add_space(theme::space::LG);
      widgets::card(&t).inner_margin(theme::pad::ROOMY).show(ui, |ui| {
@@ -3013,7 +3216,7 @@ index bb3c6d5..6913bcd 100644
          // Each of these reads the original, which Clean room never does.
          if !app.settings.deep_mode {
              crate::engine_ui::deep_needed(app, ui);
-@@ -441,7 +452,7 @@ fn choose_target(app: &mut CraftApp, ui: &mut Ui) {
+@@ -441,7 +467,7 @@ fn choose_target(app: &mut CraftApp, ui: &mut Ui) {
          let r = ui.add(
              egui::TextEdit::singleline(&mut m.url)
                  .hint_text("example.com")
@@ -3216,7 +3419,7 @@ index c635155..1cfaae9 100644
      ui.separator();
      if live.finished.is_empty() {
 diff --git a/crates/ui-egui/src/settings_ui.rs b/crates/ui-egui/src/settings_ui.rs
-index e78341a..0824fd3 100644
+index e78341a..dbc6fae 100644
 --- a/crates/ui-egui/src/settings_ui.rs
 +++ b/crates/ui-egui/src/settings_ui.rs
 @@ -25,9 +25,13 @@ pub fn show(app: &mut CraftApp, ctx: &egui::Context) {
@@ -3602,6 +3805,15 @@ index e78341a..0824fd3 100644
              );
              // Waiting out the minute isn't the only way: what was typed stays to fix and add again.
              if widgets::secondary(ui, Some("x"), "Stop").clicked() {
+@@ -1696,7 +1857,7 @@ fn comfy_rows(app: &mut CraftApp, ui: &mut Ui) -> bool {
+         + 12.0;
+     ui.add_space(theme::space::SM);
+     ui.scope(|ui| {
+-        ui.set_max_width(480.0);
++        ui.set_max_width(ui.available_width().min(480.0));
+         let field = |ui: &mut Ui, w: f32, text: &mut String, hint: &str, name: &str| {
+             let r = ui.add(widgets::field(ui, text, hint).desired_width(w));
+             (widgets::named(r.clone(), name).rect, r.changed())
 @@ -1749,7 +1910,7 @@ fn comfy_rows(app: &mut CraftApp, ui: &mut Ui) -> bool {
          if test {
              app.test_comfyui();
@@ -3864,10 +4076,232 @@ index 335e4d8..45340a0 100644
      }
  }
 diff --git a/crates/ui-egui/src/theme.rs b/crates/ui-egui/src/theme.rs
-index 08ca16b..d3358dd 100644
+index 08ca16b..6fb300c 100644
 --- a/crates/ui-egui/src/theme.rs
 +++ b/crates/ui-egui/src/theme.rs
-@@ -497,11 +497,12 @@ pub fn label_text(text: &str, size: f32) -> egui::RichText {
+@@ -233,6 +233,7 @@ fn tokens_id() -> egui::Id {
+ /// Figtree, a variable font: one file set to each weight used here.
+ pub static FIGTREE: &[u8] = include_bytes!("../../../assets/fonts/Figtree-Variable.ttf");
+ pub static JETBRAINS_MONO: &[u8] = include_bytes!("../../../assets/fonts/JetBrainsMono-Regular.ttf");
++pub static NOTO_SANS_ARABIC: &[u8] = include_bytes!("../../../assets/fonts/NotoSansArabic-Variable.ttf");
+ 
+ /// A font from the optional craft-fonts build input (empty unless built with `CRAFT_FONTS_DIR`).
+ pub struct CraftFont {
+@@ -245,17 +246,25 @@ pub struct CraftFont {
+ 
+ include!(concat!(env!("OUT_DIR"), "/craft_fonts.rs"));
+ 
+-/// The `CRAFT_FONTS` this build embedded, as craft-ui faces.
++/// The `CRAFT_FONTS` this build embedded, plus the bundled SIL OFL `Noto Sans Arabic` variable
++/// face so Arabic UI (`ar`) and mixed BiDi text render with full cursive shaping on every target.
+ fn craft_faces() -> Vec<EmbeddedFace> {
+-    CRAFT_FONTS.iter().map(|f| EmbeddedFace::new(f.family, f.style, f.scripts, f.bytes)).collect()
++    let mut faces: Vec<EmbeddedFace> = CRAFT_FONTS
++        .iter()
++        .map(|f| EmbeddedFace::new(f.family, f.style, f.scripts, f.bytes))
++        .collect();
++    if !faces.iter().any(|f| f.scripts.contains(&"Arab")) {
++        faces.push(EmbeddedFace::new("Noto Sans Arabic", "Regular", &["Arab"], NOTO_SANS_ARABIC));
++    }
++    faces
+ }
+ 
+ /// Build the UI font configuration: Figtree (three weights: text, labels, and semibold for
+-/// headings), JetBrains Mono (code), any embedded `CRAFT_FONTS`, and OS system font fallback on
+-/// native targets.
++/// headings), JetBrains Mono (code), embedded Noto Sans Arabic / `CRAFT_FONTS`, and OS system font
++/// fallback on native targets (including direct `/system/fonts` lookup on Android).
+ fn ui_fonts_for(ui_language: &str, craft_faces: &[EmbeddedFace]) -> UiFonts<'static> {
+     let tweak = |weight: f32| FontTweak { coords: VariationCoords::new([(*b"wght", weight)]), ..Default::default() };
+-    UiFonts::new(&I18nScripts)
++    let fonts = UiFonts::new(&I18nScripts)
+         .app_face("Figtree", FontData::from_static(FIGTREE).tweak(tweak(400.0)), &[FontRef::proportional()])
+         .app_face("Figtree-Medium", FontData::from_static(FIGTREE).tweak(tweak(500.0)), &[FontRef::named(MEDIUM)])
+         .app_face("Figtree-SemiBold", FontData::from_static(FIGTREE).tweak(tweak(600.0)), &[FontRef::named(SEMIBOLD)])
+@@ -268,15 +277,180 @@ fn ui_fonts_for(ui_language: &str, craft_faces: &[EmbeddedFace]) -> UiFonts<'sta
+         .family(Family::named(MEDIUM).weight(500))
+         .family(Family::named(SEMIBOLD).weight(600))
+         .craft_faces(craft_faces)
+-        .ui_language(ui_language)
++        .ui_language(ui_language);
++    #[cfg(target_os = "android")]
++    let fonts = fonts.system_provider(android_system_font_provider());
++    fonts
+ }
+ 
+ /// Install Figtree (three weights: text, labels, and semibold for headings), JetBrains Mono
+-/// (code), any craft-fonts, and OS system font fallback.
++/// (code), embedded Noto Sans Arabic / craft-fonts, and OS system font fallback.
+ pub fn install_fonts(ctx: &egui::Context) {
+     font_stack_for(&crate::i18n::language(), &craft_faces()).install(ctx);
+ }
+ 
++#[cfg(target_os = "android")]
++fn android_system_font_provider() -> Arc<dyn egui::FontProvider> {
++    static PROVIDER: std::sync::OnceLock<Arc<dyn egui::FontProvider>> = std::sync::OnceLock::new();
++    Arc::clone(PROVIDER.get_or_init(|| Arc::new(AndroidSystemFontProvider::default())))
++}
++
++/// Direct `/system/fonts` `egui::FontProvider` for Android: `fontique` 0.11's `fonts.xml` reader
++/// ignores `<font>` tags without `postScriptName`, leaving CJK, Thai, Georgian, Devanagari, and
++/// Hebrew unmapped on AOSP/MIUI/OneUI ROMs. Wrapping this provider in `UiFonts::system_provider`
++/// supplies frame-0 baseline-aligned, family-weighted fallbacks across all scripts on Android.
++#[cfg(any(target_os = "android", test))]
++#[derive(Default)]
++struct AndroidSystemFontProvider {
++    loaded: std::sync::Mutex<std::collections::HashMap<(std::path::PathBuf, u32), FontData>>,
++    unreadable: std::sync::Mutex<std::collections::HashSet<std::path::PathBuf>>,
++}
++
++#[cfg(any(target_os = "android", test))]
++impl AndroidSystemFontProvider {
++    fn script_prefixes_for_char(c: char) -> &'static [&'static str] {
++        let u = c as u32;
++        match u {
++            0x0600..=0x06FF | 0x0750..=0x077F | 0x08A0..=0x08FF | 0xFB50..=0xFDFF | 0xFE70..=0xFEFF => {
++                &["notosansarabic", "notonaskharabic", "notokufiarabic"]
++            }
++            0x0590..=0x05FF | 0xFB1D..=0xFB4F => &["notosanshebrew", "notoserifhebrew"],
++            0x0900..=0x097F | 0xA8E0..=0xA8FF => &["notosansdevanagari", "notoserifdevanagari"],
++            0x0E00..=0x0E7F => &["notosansthai", "notoserifthai"],
++            0x10A0..=0x10FF | 0x1C90..=0x1CBF | 0x2D00..=0x2D2F => &["notosansgeorgian", "notoserifgeorgian"],
++            0x0530..=0x058F => &["notosansarmenian", "notoserifarmenian"],
++            0x1200..=0x137F => &["notosansethiopic", "notoserifethiopic"],
++            0x0980..=0x09FF => &["notosansbengali", "notoserifbengali"],
++            0x0B80..=0x0BFF => &["notosanstamil", "notoseriftamil"],
++            0x0C00..=0x0C7F => &["notosanstelugu", "notoseriftelugu"],
++            0x0C80..=0x0CFF => &["notosanskannada", "notoserifkannada"],
++            0x0D00..=0x0D7F => &["notosansmalayalam", "notoserifmalayalam"],
++            0x0D80..=0x0DFF => &["notosanssinhala", "notoserifsinhala"],
++            0x0E80..=0x0EFF => &["notosanslao", "notoseriflao"],
++            0x1780..=0x17FF => &["notosanskhmer", "notoserifkhmer"],
++            0x1000..=0x109F => &["notosansmyanmar", "notoserifmyanmar"],
++            0x0F00..=0x0FFF => &["notoseriftibetan", "notosanstibetan"],
++            0x1100..=0x11FF
++            | 0x2E80..=0x33FF
++            | 0x3400..=0x9FFF
++            | 0xAC00..=0xD7AF
++            | 0xF900..=0xFAFF
++            | 0xFE30..=0xFE4F
++            | 0xFF00..=0xFFEF
++            | 0x20000..=0x2FA1F => &["notosanscjk", "notoserifcjk", "droidsansfallback"],
++            _ => &["notosanssymbols", "notosansmath", "notosans", "droidsansfallback"],
++        }
++    }
++
++    fn match_candidates_for_char(c: char, all_files: &[std::path::PathBuf]) -> Vec<std::path::PathBuf> {
++        let prefixes = Self::script_prefixes_for_char(c);
++        let norm = |p: &std::path::Path| -> String {
++            p.file_stem()
++                .map(|s| s.to_string_lossy().to_ascii_lowercase().replace(['-', '_', ' '], ""))
++                .unwrap_or_default()
++        };
++        let mut out = Vec::new();
++        for pref in prefixes {
++            let mut hits: Vec<&std::path::PathBuf> = all_files.iter().filter(|p| norm(p).starts_with(pref)).collect();
++            hits.sort_by_key(|p| {
++                let n = norm(p);
++                if n.contains("regular") || n.ends_with("vf") || n.contains('[') {
++                    0u8
++                } else if n.contains("ui") {
++                    1
++                } else {
++                    2
++                }
++            });
++            for h in hits {
++                if !out.contains(h) && out.len() < 8 {
++                    out.push(h.clone());
++                }
++            }
++        }
++        out
++    }
++
++    fn all_android_font_files() -> &'static [std::path::PathBuf] {
++        static ANDROID_FONTS: std::sync::OnceLock<Vec<std::path::PathBuf>> = std::sync::OnceLock::new();
++        ANDROID_FONTS.get_or_init(|| {
++            let root = std::env::var("ANDROID_ROOT").unwrap_or_else(|_| "/system".to_owned());
++            let dirs = [
++                std::path::PathBuf::from(&root).join("fonts"),
++                std::path::PathBuf::from("/system/fonts"),
++                std::path::PathBuf::from("/product/fonts"),
++                std::path::PathBuf::from("/system_ext/fonts"),
++            ];
++            let mut files = Vec::new();
++            for dir in dirs {
++                let Ok(entries) = std::fs::read_dir(dir) else { continue };
++                for entry in entries.flatten() {
++                    let path = entry.path();
++                    let ok_ext = path
++                        .extension()
++                        .and_then(|e| e.to_str())
++                        .is_some_and(|e| matches!(e.to_ascii_lowercase().as_str(), "ttf" | "otf" | "ttc"));
++                    if ok_ext && path.is_file() && !files.contains(&path) {
++                        files.push(path);
++                    }
++                }
++            }
++            files.sort();
++            files
++        })
++    }
++}
++
++#[cfg(any(target_os = "android", test))]
++impl egui::FontProvider for AndroidSystemFontProvider {
++    fn font_for(&self, request: &egui::FallbackRequest<'_>) -> Option<egui::FontInsert> {
++        use craft_ui::fonts::{FontCandidates as _, SystemCandidates};
++        let first = request.cluster.chars().next()?;
++        for path in Self::match_candidates_for_char(first, Self::all_android_font_files()) {
++            if self.unreadable.lock().ok().is_some_and(|u| u.contains(&path)) {
++                continue;
++            }
++            if let Some(existing) = self.loaded.lock().ok().and_then(|m| {
++                m.iter()
++                    .find(|((p, _), data)| p == &path && SystemCandidates.covers(data.bytes(), first).is_some())
++                    .map(|((_, idx), data)| (*idx, data.clone()))
++            }) {
++                let stem = path.file_stem().map(|s| s.to_string_lossy().into_owned()).unwrap_or_else(|| "android".into());
++                let name = format!("android:{stem}:{}", existing.0);
++                return Some(egui::FontInsert::new(
++                    &name,
++                    existing.1,
++                    vec![egui::InsertFontFamily { family: request.family.clone(), priority: egui::FontPriority::Lowest }],
++                ));
++            }
++            let Ok(meta) = std::fs::metadata(&path) else { continue };
++            if meta.len() > (128 << 20) {
++                continue;
++            }
++            let Ok(bytes) = std::fs::read(&path) else {
++                if let Ok(mut u) = self.unreadable.lock() {
++                    u.insert(path);
++                }
++                continue;
++            };
++            let Some(index) = SystemCandidates.covers(&bytes, first) else { continue };
++            let mut data = FontData::from_owned(bytes);
++            data.index = index;
++            if let Ok(mut m) = self.loaded.lock() {
++                m.insert((path.clone(), index), data.clone());
++            }
++            let stem = path.file_stem().map(|s| s.to_string_lossy().into_owned()).unwrap_or_else(|| "android".into());
++            let name = format!("android:{stem}:{index}");
++            return Some(egui::FontInsert::new(
++                &name,
++                data,
++                vec![egui::InsertFontFamily { family: request.family.clone(), priority: egui::FontPriority::Lowest }],
++            ));
++        }
++        None
++    }
++}
++
+ /// Whether the stack's face `name` is the craft face `base`. craft-ui names a variable face that it
+ /// sets to a weight other than 400 `"<base> @<weight>"`, e.g. `"BIZ UDPGothic Bold @600"`.
+ fn is_face(name: &str, base: &str) -> bool {
+@@ -497,11 +671,12 @@ pub fn label_text(text: &str, size: f32) -> egui::RichText {
  /// at rest, so it showed only on hover. The thumb is the text colour, see-through enough to stay
  /// quiet but 3:1 against the surfaces it sits on (WCAG 1.4.11), 6 px at rest and 10 px on hover.
  pub fn scroll_style() -> egui::style::ScrollStyle {
@@ -3883,7 +4317,7 @@ index 08ca16b..d3358dd 100644
          handle_min_length: space::XXL,
          foreground_color: true,
          // No track: only the thumb shows, a pill that thickens a little under the pointer.
-@@ -608,6 +609,12 @@ pub fn apply(ctx: &egui::Context, kind: ThemeKind) {
+@@ -608,6 +783,12 @@ pub fn apply(ctx: &egui::Context, kind: ThemeKind) {
          s.spacing.scroll = scroll_style();
          s.spacing.tooltip_width = 320.0;
          s.interaction.tooltip_delay = 0.3;
@@ -3896,18 +4330,132 @@ index 08ca16b..d3358dd 100644
      });
  }
  
+@@ -971,10 +1152,10 @@ mod tests {
+     /// `semibold` the bold BIZ UDPGothic ahead of its regular face.
+     #[test]
+     fn with_craft_fonts_ubuntu_light_and_bold_faces_keep_their_places() {
+-        let faces = craft_faces();
+-        if faces.is_empty() {
++        if CRAFT_FONTS.is_empty() {
+             return;
+         }
++        let faces = craft_faces();
+         let find = |chain: &[String], base: &str, what: &str| {
+             chain.iter().position(|n| is_face(n, base)).unwrap_or_else(|| panic!("{base} missing in {what}: {chain:?}"))
+         };
+@@ -1042,6 +1223,91 @@ mod tests {
+         assert_hindi_shaping(&ctx, &FontId::proportional(BODY), "नमस्ते दुनिया");
+     }
+ 
++    /// Bundled Noto Sans Arabic leads every proportional/weighted family when `ui_language == "ar"`,
++    /// keeps `JetBrainsMono` first in `Monospace` while covering Arabic code/comments, shapes
++    /// connected cursive glyphs and mandatory Lam-Alef (`لا`) ligatures through HarfRust, and
++    /// orders mixed RTL/LTR runs via UAX #9 BiDi.
++    #[test]
++    fn arabic_face_leads_arabic_ui_and_shapes_with_harfrust() {
++        let faces = craft_faces();
++        let stack = font_stack_for("ar", &faces);
++        for (family, expected_lead, primary) in [
++            (FontRef::proportional(), "Noto Sans Arabic Regular", "Figtree"),
++            (FontRef::named(MEDIUM), "Noto Sans Arabic Regular @500", "Figtree-Medium"),
++            (FontRef::named(SEMIBOLD), "Noto Sans Arabic Regular @600", "Figtree-SemiBold"),
++        ] {
++            let chain = stack.chain(&family);
++            assert_eq!(chain.first().map(String::as_str), Some(expected_lead), "Arabic should lead {:?}: {chain:?}", family.family());
++            let primary_pos = chain.iter().position(|n| n == primary).expect("primary Latin face must remain in chain");
++            assert_eq!(chain.get(primary_pos + 1).map(String::as_str), Some("Ubuntu-Light"));
++        }
++        let mono = stack.chain(&FontRef::monospace());
++        assert_eq!(mono.first().map(String::as_str), Some("JetBrainsMono"), "Monospace must keep JetBrainsMono first: {mono:?}");
++        assert!(mono.iter().any(|n| is_face(n, "Noto Sans Arabic Regular")), "Monospace must include Noto Sans Arabic fallback: {mono:?}");
++
++        let ctx = egui::Context::default();
++        stack.install(&ctx);
++        ctx.run_ui(egui::RawInput::default(), |_| {}).textures_delta.clear();
++
++        let samples = [
++            "العربية",
++            "مرحباً بك في Craft Anything",
++            "الإعدادات ← الذكاء الاصطناعي (ARM64) — v0.7.0",
++            "لا لأ لإ لآ ، ؛ ؟ «مشروع جديد» ٠١٢٣٤٥٦٧٨٩",
++        ];
++        for sample in samples {
++            for font in [FontId::proportional(BODY), FontId::monospace(CODE), medium(SMALL), semibold(SECTION)] {
++                assert!(
++                    ctx.fonts_mut(|f| f.has_glyphs(&font, sample)),
++                    "missing Arabic glyphs for {sample:?} in {font:?}"
++                );
++            }
++        }
++
++        // HarfRust cursive joining & mandatory Lam-Alef shaping: Noto Sans Arabic Variable uses
++        // slanted component glyphs (`lam.init.lamalef` + `alef.fina.lamalef`) so caret placement
++        // works between ل and ا across all variable axes; neither glyph matches isolated `ل` or `ا`.
++        let font = FontId::proportional(BODY);
++        let lam_only = ctx.fonts_mut(|f| f.layout_no_wrap("ل".to_owned(), font.clone(), Color32::WHITE));
++        let alef_only = ctx.fonts_mut(|f| f.layout_no_wrap("ا".to_owned(), font.clone(), Color32::WHITE));
++        let lam_alef = ctx.fonts_mut(|f| f.layout_no_wrap("لا".to_owned(), font.clone(), Color32::WHITE));
++        let unjoined = ctx.fonts_mut(|f| f.layout_no_wrap("ل ا".to_owned(), font.clone(), Color32::WHITE));
++        let isolated_uvs = [lam_only.rows[0].glyphs[0].uv_rect, alef_only.rows[0].glyphs[0].uv_rect];
++        assert!(
++            !lam_alef.rows[0].glyphs.is_empty() && lam_alef.rect.width() < unjoined.rect.width(),
++            "HarfRust must shape 'لا' narrower than unjoined 'ل ا'"
++        );
++        for g in &lam_alef.rows[0].glyphs {
++            assert!(
++                !isolated_uvs.contains(&g.uv_rect),
++                "HarfRust must substitute slanted Lam-Alef contextual glyphs in 'لا', not isolated forms"
++            );
++        }
++
++        // Connected cursive word `مرحبا` must shape differently (tighter width and joined forms) than
++        // spaced isolated letters `م ر ح ب ا`.
++        let joined = ctx.fonts_mut(|f| f.layout_no_wrap("مرحبا".to_owned(), font.clone(), Color32::WHITE));
++        let isolated = ctx.fonts_mut(|f| f.layout_no_wrap("م ر ح ب ا".to_owned(), font.clone(), Color32::WHITE));
++        assert!(joined.rect.width() > 0.0 && joined.rect.width() < isolated.rect.width());
++        assert_ne!(
++            joined.rows[0].glyphs.last().map(|g| g.uv_rect),
++            isolated.rows[0].glyphs.first().map(|g| g.uv_rect),
++            "initial 'م' in joined 'مرحبا' (rightmost in RTL visual order) must use initial glyph form, not isolated form"
++        );
++
++        // Android `/system/fonts` candidate matcher prioritizes Regular/VF Noto faces per script.
++        let fake_android = [
++            std::path::PathBuf::from("/system/fonts/NotoSansCJK-Regular.ttc"),
++            std::path::PathBuf::from("/system/fonts/NotoSansThai-Bold.ttf"),
++            std::path::PathBuf::from("/system/fonts/NotoSansThai-Regular.ttf"),
++            std::path::PathBuf::from("/system/fonts/NotoNaskhArabic-Regular.ttf"),
++            std::path::PathBuf::from("/system/fonts/NotoSansGeorgian-VF.ttf"),
++        ];
++        assert_eq!(AndroidSystemFontProvider::match_candidates_for_char('漢', &fake_android)[0], fake_android[0]);
++        assert_eq!(AndroidSystemFontProvider::match_candidates_for_char('ก', &fake_android)[0], fake_android[2]);
++        assert_eq!(AndroidSystemFontProvider::match_candidates_for_char('ქ', &fake_android)[0], fake_android[4]);
++    }
++
+     #[test]
+     fn a_scroll_thumb_at_rest_stands_out_from_every_surface_in_every_theme() {
+         let style = scroll_style();
 diff --git a/crates/ui-egui/src/titlebar.rs b/crates/ui-egui/src/titlebar.rs
-index 3921ded..0d049bb 100644
+index 3921ded..bf29c7f 100644
 --- a/crates/ui-egui/src/titlebar.rs
 +++ b/crates/ui-egui/src/titlebar.rs
-@@ -30,13 +30,26 @@ fn scale(ctx: &egui::Context) -> f32 {
+@@ -30,13 +30,35 @@ fn scale(ctx: &egui::Context) -> f32 {
      if NATIVE_FRAME { 1.0 / ctx.zoom_factor() } else { 1.0 }
  }
  
 +fn split_advanced_bar(app: &CraftApp, ctx: &egui::Context) -> bool {
 +    let s = scale(ctx);
++    let w = ctx.content_rect().width();
++    if !app.settings.first_run_done {
++        return false;
++    }
++    // On narrow phones (< 520dp), split into two clean rows even in Simple mode whenever a
++    // download pill is active so `[Craft Anything]` and `[Clean room]` never collide.
++    if app.beginner() {
++        return crate::engine_ui::global_download(app).is_some() && w < 520.0 * s;
++    }
 +    let threshold = if crate::engine_ui::global_download(app).is_some() { 1160.0 } else { 980.0 };
-+    app.settings.first_run_done && !app.beginner() && ctx.content_rect().width() < threshold * s
++    w < threshold * s
 +}
 +
  /// The title bar across the top of the window.
@@ -3928,7 +4476,7 @@ index 3921ded..0d049bb 100644
  }
  
  fn maximized(ctx: &egui::Context) -> bool {
-@@ -45,7 +58,7 @@ fn maximized(ctx: &egui::Context) -> bool {
+@@ -45,7 +67,7 @@ fn maximized(ctx: &egui::Context) -> bool {
  
  /// The window edge (or corner) under the pointer, when the window can be resized from there.
  pub fn edge_at(ctx: &egui::Context) -> Option<ResizeDirection> {
@@ -3937,7 +4485,7 @@ index 3921ded..0d049bb 100644
          return None;
      }
      let pos = ctx.input(|i| i.pointer.hover_pos())?;
-@@ -68,7 +81,7 @@ pub fn edge_at(ctx: &egui::Context) -> Option<ResizeDirection> {
+@@ -68,7 +90,7 @@ pub fn edge_at(ctx: &egui::Context) -> Option<ResizeDirection> {
  /// Windows draws a line of its own along the top of a window without a frame; a second one from
  /// us made the top edge twice as thick as the others, so there the top is left to it.
  pub fn window_edge(ctx: &egui::Context) {
@@ -3946,11 +4494,20 @@ index 3921ded..0d049bb 100644
          return;
      }
      let t = Tokens::get(ctx);
-@@ -149,106 +162,149 @@ pub fn show(app: &mut CraftApp, ui: &mut Ui) {
+@@ -149,108 +171,180 @@ pub fn show(app: &mut CraftApp, ui: &mut Ui) {
          let x = bar.left() + bar.width() * f.clamp(0.0, 1.0);
          ui.painter().line_segment([egui::pos2(bar.left(), bar.bottom() - s), egui::pos2(x, bar.bottom() - s)], egui::Stroke::new(2.0 * s, t.accent));
      }
 -    ui.horizontal_centered(|ui| {
+-        ui.spacing_mut().item_spacing.x = theme::space::SM * s;
+-        // Room for macOS's buttons, kept in full screen too: they slide back in when the pointer
+-        // reaches the top of the screen, and land there instead of over the app mark.
+-        ui.add_space(if NATIVE_FRAME { NATIVE_BUTTONS_WIDTH } else { 12.0 } * s);
+-        let home = ui.add(crate::app_icon(22.0 * s).sense(egui::Sense::click()));
+-        // A button to Home, named as its tooltip says; egui gave the picture no name (#2813).
+-        home.widget_info(|| egui::WidgetInfo::labeled(egui::Role::Button, true, tr("Home")));
+-        if home.on_hover_text(tr("Home")).clicked() {
+-            app.state.screen = Screen::Home;
 +    let split = split_advanced_bar(app, &ctx);
 +    // Allocate right-hand controls first so left-hand titles and long APK/project names truncate
 +    // cleanly before reaching the right-hand controls instead of ever colliding.
@@ -3971,7 +4528,14 @@ index 3921ded..0d049bb 100644
 +                ctx.send_viewport_cmd(egui::ViewportCommand::Minimized(true));
 +            }
 +            rule(ui);
-+        }
+         }
+-        ui.label(theme::label_text("Craft Anything", theme::LABEL * s).color(t.text).strong());
+-        let in_project = app.state.screen == Screen::Project;
+-        let project = if in_project { app.workspace.as_ref().map(|w| w.manifest.name.clone()) } else { app.view.project.clone() };
+-        let target = if in_project { None } else { app.view.active_target().map(|t| (t.name.clone(), t.kind)) };
+-        if project.is_some() || target.is_some() {
+-            // Room either side of the divider, so the app's name and what's open read apart.
+-            ui.add_space(theme::space::XS * s);
 +        ui.spacing_mut().item_spacing.x = theme::space::SM * s;
 +        // Without window buttons on the right, keep the controls off the window's rounded corner.
 +        ui.add_space(if NATIVE_FRAME || cfg!(target_os = "android") { 12.0 } else { 4.0 } * s);
@@ -3985,30 +4549,55 @@ index 3921ded..0d049bb 100644
 +                    ui.close();
 +                }
 +            });
+             rule(ui);
+-            ui.add_space(theme::space::XS * s);
+         }
+-        if let Some(p) = project {
+-            ui.label(theme::label_text(&p, theme::LABEL * s).color(t.text_dim));
+-            if target.is_some() {
+-                ui.label(RichText::new("/").color(t.text_faint));
++        if app.settings.first_run_done && split && !app.beginner() {
++            if icons::button_box(ui, "settings", CONTROL * s, app.state.settings_open, "Settings").clicked() {
++                app.state.settings_open = !app.state.settings_open;
+             }
 +            rule(ui);
-+        }
+         }
+-        if let Some((name, kind)) = target {
+-            icons::show(ui, crate::kind_icon(kind), 14.0 * s, t.icon);
+-            ui.add(egui::Label::new(RichText::new(name).font(theme::mono(theme::CAPTION * s)).color(t.text)).truncate()).on_hover_text(tr(kind.plain()));
 +        if let Some((title, fraction, message)) = download {
-+            if download_pill(ui, &title, fraction).on_hover_text(message).clicked() {
++            let left_reserve = if bar.width() < 480.0 * s { 48.0 * s } else { 130.0 * s };
++            let max_pill_w = (ui.available_width() - left_reserve).max(56.0 * s);
++            if download_pill(ui, &title, fraction, max_pill_w).on_hover_text(message).clicked() {
 +                app.state.modal = Some(match app.engine_flow.job {
 +                    Some((b, _)) => crate::state::Modal::Engine(b),
 +                    None => crate::state::Modal::Ghidra,
 +                });
 +            }
 +            rule(ui);
-+        }
+         }
+-        ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+-            ui.spacing_mut().item_spacing.x = 0.0;
+-            if !NATIVE_FRAME {
+-                if window_button(ui, "x", "Close", true).clicked() {
+-                    ctx.send_viewport_cmd(egui::ViewportCommand::Close);
 +        if app.settings.first_run_done {
 +            if app.beginner() {
-+                deep_toggle(app, ui);
++                if !split {
++                    deep_toggle(app, ui);
+                 }
+-                let max = maximized(&ctx);
+-                if window_button(ui, if max { "layers" } else { "square" }, if max { "Restore" } else { "Maximise" }, false).clicked() {
+-                    ctx.send_viewport_cmd(egui::ViewportCommand::Maximized(!max));
 +                if ui.available_width() > 300.0 * s {
 +                    usage_pill(app, ui);
-+                }
+                 }
+-                if window_button(ui, "minus", "Minimise", false).clicked() {
+-                    ctx.send_viewport_cmd(egui::ViewportCommand::Minimized(true));
 +                if ui.available_width() > 300.0 * s {
 +                    crate::requests_ui::label(app, ui, CONTROL, s);
 +                }
 +            } else if split {
-+                if icons::button_box(ui, "settings", CONTROL * s, app.state.settings_open, "Settings").clicked() {
-+                    app.state.settings_open = !app.state.settings_open;
-+                }
 +                if app.jobs.busy() {
 +                    let n = app.jobs.running().filter(|j| j.visible).count();
 +                    ui.add(crate::widgets::Spinner::new().size(14.0 * s).color(t.accent))
@@ -4017,90 +4606,15 @@ index 3921ded..0d049bb 100644
 +            } else {
 +                if icons::button_box(ui, "settings", CONTROL * s, app.state.settings_open, "Settings").clicked() {
 +                    app.state.settings_open = !app.state.settings_open;
-+                }
-+                rule(ui);
-+                let sel = usize::from(app.mode() == Mode::Experienced);
-+                if let Some(i) = widgets::segmented_scaled(ui, &["Simple", "Advanced"], sel, CONTROL - 2.0, theme::LABEL, s) {
-+                    app.set_mode(if i == 0 { Mode::Beginner } else { Mode::Experienced });
-+                }
-+                rule(ui);
-+                backend_picker(app, ui, 190.0);
-+                deep_toggle(app, ui);
-+                usage_pill(app, ui);
-+                crate::requests_ui::label(app, ui, CONTROL, s);
-+                if app.jobs.busy() {
-+                    let n = app.jobs.running().filter(|j| j.visible).count();
-+                    ui.add(crate::widgets::Spinner::new().size(14.0 * s).color(t.accent))
-+                        .on_hover_text(crate::i18n::trf("{n} job(s) running", &[("n", &n.to_string())]));
-+                }
-+            }
-+        }
-+    }
-+
-+    let left_rect = egui::Rect::from_min_max(bar.min, egui::pos2((right_ui.min_rect().left() - theme::space::SM * s).max(bar.left()), bar.bottom()));
-+    let mut left_ui = ui.new_child(egui::UiBuilder::new().id_salt("titlebar-left").max_rect(left_rect).layout(egui::Layout::left_to_right(egui::Align::Center)));
-+    left_ui.set_clip_rect(ui.clip_rect().intersect(left_rect));
-+    {
-+        let ui = &mut left_ui;
-         ui.spacing_mut().item_spacing.x = theme::space::SM * s;
--        // Room for macOS's buttons, kept in full screen too: they slide back in when the pointer
--        // reaches the top of the screen, and land there instead of over the app mark.
-         ui.add_space(if NATIVE_FRAME { NATIVE_BUTTONS_WIDTH } else { 12.0 } * s);
-         let home = ui.add(crate::app_icon(22.0 * s).sense(egui::Sense::click()));
--        // A button to Home, named as its tooltip says; egui gave the picture no name (#2813).
-         home.widget_info(|| egui::WidgetInfo::labeled(egui::Role::Button, true, tr("Home")));
-         if home.on_hover_text(tr("Home")).clicked() {
-             app.state.screen = Screen::Home;
-         }
--        ui.label(theme::label_text("Craft Anything", theme::LABEL * s).color(t.text).strong());
-+        ui.add(egui::Label::new(theme::label_text("Craft Anything", theme::LABEL * s).color(t.text).strong()).truncate());
-         let in_project = app.state.screen == Screen::Project;
-         let project = if in_project { app.workspace.as_ref().map(|w| w.manifest.name.clone()) } else { app.view.project.clone() };
-         let target = if in_project { None } else { app.view.active_target().map(|t| (t.name.clone(), t.kind)) };
--        if project.is_some() || target.is_some() {
--            // Room either side of the divider, so the app's name and what's open read apart.
-+        if (project.is_some() || target.is_some()) && ui.available_width() > 36.0 * s {
-             ui.add_space(theme::space::XS * s);
-             rule(ui);
-             ui.add_space(theme::space::XS * s);
--        }
--        if let Some(p) = project {
--            ui.label(theme::label_text(&p, theme::LABEL * s).color(t.text_dim));
--            if target.is_some() {
--                ui.label(RichText::new("/").color(t.text_faint));
--            }
--        }
--        if let Some((name, kind)) = target {
--            icons::show(ui, crate::kind_icon(kind), 14.0 * s, t.icon);
--            ui.add(egui::Label::new(RichText::new(name).font(theme::mono(theme::CAPTION * s)).color(t.text)).truncate()).on_hover_text(tr(kind.plain()));
--        }
--        ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
--            ui.spacing_mut().item_spacing.x = 0.0;
--            if !NATIVE_FRAME {
--                if window_button(ui, "x", "Close", true).clicked() {
--                    ctx.send_viewport_cmd(egui::ViewportCommand::Close);
--                }
--                let max = maximized(&ctx);
--                if window_button(ui, if max { "layers" } else { "square" }, if max { "Restore" } else { "Maximise" }, false).clicked() {
--                    ctx.send_viewport_cmd(egui::ViewportCommand::Maximized(!max));
-+            if let Some(p) = project {
-+                ui.add(egui::Label::new(theme::label_text(&p, theme::LABEL * s).color(t.text_dim)).truncate());
-+                if target.is_some() && ui.available_width() > 24.0 * s {
-+                    ui.label(RichText::new("/").color(t.text_faint));
                  }
--                if window_button(ui, "minus", "Minimise", false).clicked() {
--                    ctx.send_viewport_cmd(egui::ViewportCommand::Minimized(true));
--                }
--                rule(ui);
-             }
+                 rule(ui);
+-            }
 -            ui.spacing_mut().item_spacing.x = theme::space::SM * s;
 -            // Without window buttons on the right, keep the controls off the window's rounded corner.
 -            ui.add_space(if NATIVE_FRAME { 12.0 } else { 4.0 } * s);
 -            // Help sits at the end of the bar, apart from what changes how the app works.
 -            #[cfg(not(target_arch = "wasm32"))]
-+            if let Some((name, kind)) = target
-+                && ui.available_width() > 28.0 * s
-             {
+-            {
 -                let help = icons::button_box(ui, "circle-help", CONTROL * s, false, "Help");
 -                egui::Popup::from_toggle_button_response(&help).show(|ui| {
 -                    if widgets::menu_item(ui, false, tr("Check for Updates…")).clicked() {
@@ -4116,8 +4630,11 @@ index 3921ded..0d049bb 100644
 -                        Some((b, _)) => crate::state::Modal::Engine(b),
 -                        None => crate::state::Modal::Ghidra,
 -                    });
--                }
--                rule(ui);
++                let sel = usize::from(app.mode() == Mode::Experienced);
++                if let Some(i) = widgets::segmented_scaled(ui, &["Simple", "Advanced"], sel, CONTROL - 2.0, theme::LABEL, s) {
++                    app.set_mode(if i == 0 { Mode::Beginner } else { Mode::Experienced });
+                 }
+                 rule(ui);
 -            }
 -            // During first run there is nothing to switch or set yet.
 -            if !app.settings.first_run_done {
@@ -4126,17 +4643,67 @@ index 3921ded..0d049bb 100644
 -            // Simple mode keeps the bar to the essentials: Settings is in the sidebar, the mode
 -            // switch and AI picker are in Settings, and the Clean room switch stays in view.
 -            if app.beginner() {
--                deep_toggle(app, ui);
--                usage_pill(app, ui);
--                crate::requests_ui::label(app, ui, CONTROL, s);
++                backend_picker(app, ui, 190.0);
+                 deep_toggle(app, ui);
+                 usage_pill(app, ui);
+                 crate::requests_ui::label(app, ui, CONTROL, s);
 -                return;
+-            }
+-            if icons::button_box(ui, "settings", CONTROL * s, app.state.settings_open, "Settings").clicked() {
+-                app.state.settings_open = !app.state.settings_open;
++                if app.jobs.busy() {
++                    let n = app.jobs.running().filter(|j| j.visible).count();
++                    ui.add(crate::widgets::Spinner::new().size(14.0 * s).color(t.accent))
++                        .on_hover_text(crate::i18n::trf("{n} job(s) running", &[("n", &n.to_string())]));
++                }
+             }
++        }
++    }
++
++    let left_rect = egui::Rect::from_min_max(bar.min, egui::pos2((right_ui.min_rect().left() - theme::space::SM * s).max(bar.left()), bar.bottom()));
++    let mut left_ui = ui.new_child(egui::UiBuilder::new().id_salt("titlebar-left").max_rect(left_rect).layout(egui::Layout::left_to_right(egui::Align::Center)));
++    left_ui.set_clip_rect(ui.clip_rect().intersect(left_rect));
++    {
++        let ui = &mut left_ui;
++        ui.spacing_mut().item_spacing.x = theme::space::SM * s;
++        ui.add_space(if NATIVE_FRAME { NATIVE_BUTTONS_WIDTH } else { 12.0 } * s);
++        let home = ui.add(crate::app_icon(22.0 * s).sense(egui::Sense::click()));
++        home.widget_info(|| egui::WidgetInfo::labeled(egui::Role::Button, true, tr("Home")));
++        if home.on_hover_text(tr("Home")).clicked() {
++            app.state.screen = Screen::Home;
++        }
++        ui.add(egui::Label::new(theme::label_text("Craft Anything", theme::LABEL * s).color(t.text).strong()).truncate());
++        let in_project = app.state.screen == Screen::Project;
++        let project = if in_project { app.workspace.as_ref().map(|w| w.manifest.name.clone()) } else { app.view.project.clone() };
++        let target = if in_project { None } else { app.view.active_target().map(|t| (t.name.clone(), t.kind)) };
++        if (project.is_some() || target.is_some()) && ui.available_width() > 36.0 * s {
++            ui.add_space(theme::space::XS * s);
+             rule(ui);
+-            let sel = usize::from(app.mode() == Mode::Experienced);
+-            if let Some(i) = widgets::segmented_scaled(ui, &["Simple", "Advanced"], sel, CONTROL - 2.0, theme::LABEL, s) {
+-                app.set_mode(if i == 0 { Mode::Beginner } else { Mode::Experienced });
++            ui.add_space(theme::space::XS * s);
++            if let Some(p) = project {
++                ui.add(egui::Label::new(theme::label_text(&p, theme::LABEL * s).color(t.text_dim)).truncate());
++                if target.is_some() && ui.available_width() > 24.0 * s {
++                    ui.label(RichText::new("/").color(t.text_faint));
++                }
+             }
+-            rule(ui);
+-            backend_picker(app, ui);
+-            deep_toggle(app, ui);
+-            usage_pill(app, ui);
+-            crate::requests_ui::label(app, ui, CONTROL, s);
+-            if app.jobs.busy() {
+-                let n = app.jobs.running().filter(|j| j.visible).count();
+-                ui.add(crate::widgets::Spinner::new().size(14.0 * s).color(t.accent))
+-                    .on_hover_text(crate::i18n::trf("{n} job(s) running", &[("n", &n.to_string())]));
++            if let Some((name, kind)) = target
++                && ui.available_width() > 28.0 * s
++            {
 +                icons::show(ui, crate::kind_icon(kind), 14.0 * s, t.icon);
 +                ui.add(egui::Label::new(RichText::new(name).font(theme::mono(theme::CAPTION * s)).color(t.text)).truncate()).on_hover_text(tr(kind.plain()));
              }
--            if icons::button_box(ui, "settings", CONTROL * s, app.state.settings_open, "Settings").clicked() {
--                app.state.settings_open = !app.state.settings_open;
--            }
--            rule(ui);
 +        }
 +    }
 +}
@@ -4148,35 +4715,110 @@ index 3921ded..0d049bb 100644
 +    let s = scale(ui.ctx());
 +    let bar = ui.max_rect();
 +    ui.painter().hline(bar.x_range(), bar.bottom() - 0.5 * s, egui::Stroke::new(s, t.separator));
-+    ui.horizontal_centered(|ui| {
-+        ui.spacing_mut().item_spacing.x = theme::space::SM * s;
-+        ui.add_space(theme::space::MD * s);
-+        deep_toggle(app, ui);
-+        let remain = (ui.available_width() - 185.0 * s).clamp(110.0, 185.0);
-+        backend_picker(app, ui, remain);
-+        usage_pill(app, ui);
-+        crate::requests_ui::label(app, ui, CONTROL - 2.0, s);
-+        ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
++    if app.beginner() {
++        ui.horizontal_centered(|ui| {
++            ui.spacing_mut().item_spacing.x = theme::space::SM * s;
 +            ui.add_space(theme::space::MD * s);
-             let sel = usize::from(app.mode() == Mode::Experienced);
--            if let Some(i) = widgets::segmented_scaled(ui, &["Simple", "Advanced"], sel, CONTROL - 2.0, theme::LABEL, s) {
-+            if let Some(i) = widgets::segmented_scaled(ui, &["Simple", "Advanced"], sel, CONTROL - 4.0, theme::LABEL, s) {
-                 app.set_mode(if i == 0 { Mode::Beginner } else { Mode::Experienced });
-             }
--            rule(ui);
--            backend_picker(app, ui);
--            deep_toggle(app, ui);
--            usage_pill(app, ui);
--            crate::requests_ui::label(app, ui, CONTROL, s);
--            if app.jobs.busy() {
--                let n = app.jobs.running().filter(|j| j.visible).count();
--                ui.add(crate::widgets::Spinner::new().size(14.0 * s).color(t.accent))
--                    .on_hover_text(crate::i18n::trf("{n} job(s) running", &[("n", &n.to_string())]));
--            }
++            deep_toggle(app, ui);
++        });
++        return;
++    }
++    let phone_narrow = bar.width() < 480.0 * s;
++    egui::ScrollArea::horizontal()
++        .id_salt("titlebar-sub-scroll")
++        .scroll_bar_visibility(egui::scroll_area::ScrollBarVisibility::AlwaysHidden)
++        .show(ui, |ui| {
++            ui.set_min_width(bar.width());
++            ui.set_height(bar.height());
++            ui.horizontal_centered(|ui| {
++                ui.spacing_mut().item_spacing.x = (if phone_narrow { theme::space::XS } else { theme::space::SM }) * s;
++                ui.add_space((if phone_narrow { theme::space::SM } else { theme::space::MD }) * s);
++                deep_toggle(app, ui);
++                let picker_w = if phone_narrow {
++                    (bar.width() - 270.0 * s).clamp(84.0, 140.0)
++                } else {
++                    (ui.available_width() - 185.0 * s).clamp(110.0, 185.0)
++                };
++                backend_picker(app, ui, picker_w);
++                if !phone_narrow {
++                    usage_pill(app, ui);
++                    crate::requests_ui::label(app, ui, CONTROL - 2.0, s);
++                }
++                ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
++                    ui.add_space((if phone_narrow { theme::space::SM } else { theme::space::MD }) * s);
++                    let sel = usize::from(app.mode() == Mode::Experienced);
++                    if let Some(i) = widgets::segmented_scaled(ui, &["Simple", "Advanced"], sel, CONTROL - 4.0, theme::LABEL, s) {
++                        app.set_mode(if i == 0 { Mode::Beginner } else { Mode::Experienced });
++                    }
++                });
++            });
          });
+-    });
+ }
+ 
+ /// What the AI has used since the app opened ("about $3.20", or tokens without a price), once
+@@ -270,28 +364,49 @@ fn usage_pill(app: &CraftApp, ui: &mut Ui) {
      });
  }
-@@ -335,7 +391,7 @@ fn deep_toggle(app: &mut CraftApp, ui: &mut Ui) {
+ 
+-/// "Getting Godot · 42%" with a small bar; opens the engine's steps when clicked.
+-fn download_pill(ui: &mut Ui, title: &str, fraction: Option<f32>) -> egui::Response {
++/// "Getting Godot · 42%" with a small bar; compacts gracefully on narrow 360dp phone bars.
++fn download_pill(ui: &mut Ui, title: &str, fraction: Option<f32>, max_w: f32) -> egui::Response {
+     let t = Tokens::get(ui.ctx());
+-    let text = match fraction {
++    let full_text = match fraction {
+         Some(f) => format!("{title} · {:.0}%", f * 100.0),
+         None => title.to_string(),
+     };
+     let s = scale(ui.ctx());
+-    let g = widgets::label_galley(ui, &text, theme::LABEL * s, t.text);
+-    let size = Vec2::new(g.size().x + (26.0 + 52.0) * s, 26.0 * s);
++    let compact_only_pct = max_w < 118.0 * s;
++    let display_text = if compact_only_pct {
++        fraction.map(|f| format!("{:.0}%", f * 100.0)).unwrap_or_default()
++    } else {
++        full_text.clone()
++    };
++    let show_bar = max_w >= 96.0 * s;
++    let chrome_w = (if show_bar { 26.0 + 52.0 } else { 26.0 + 8.0 }) * s;
++    let max_text_w = (max_w - chrome_w).max(0.0);
++    let g = if display_text.is_empty() || max_text_w < 12.0 * s {
++        None
++    } else {
++        let mut job = egui::text::LayoutJob::simple_singleline(display_text, theme::medium(theme::LABEL * s), t.text);
++        job.wrap = egui::text::TextWrapping::truncate_at_width(max_text_w);
++        Some(ui.painter().layout_job(job))
++    };
++    let text_w = g.as_ref().map_or(0.0, |gal| gal.size().x);
++    let pill_w = (text_w + chrome_w).min(max_w).max(32.0 * s);
++    let size = Vec2::new(pill_w, 26.0 * s);
+     let (rect, resp) = ui.allocate_exact_size(size, egui::Sense::click());
+     let h = widgets::hover_t(ui, &resp);
+     ui.painter().rect(rect, t.radius, crate::theme::mix(t.raised, t.hover, h), egui::Stroke::new(s, t.card_border), egui::StrokeKind::Inside);
+     icons::paint(ui, egui::Rect::from_center_size(egui::pos2(rect.left() + 14.0 * s, rect.center().y), Vec2::splat(14.0 * s)), "download", 14.0 * s, t.accent);
+-    ui.painter().galley_with_override_text_color(egui::pos2(rect.left() + 26.0 * s, rect.center().y - g.size().y / 2.0), g, t.text);
+-    let track = egui::Rect::from_min_size(egui::pos2(rect.right() - 48.0 * s, rect.center().y - 1.5 * s), Vec2::new(38.0, 3.0) * s);
+-    ui.painter().rect_filled(track, 1.5 * s, t.separator);
+-    let f = fraction.unwrap_or_else(|| (ui.input(|i| i.time) * 0.6).fract() as f32).clamp(0.0, 1.0);
+-    ui.painter().rect_filled(egui::Rect::from_min_size(track.min, Vec2::new(track.width() * f, track.height())), 1.5 * s, t.accent);
++    if let Some(gal) = g {
++        ui.painter().galley_with_override_text_color(egui::pos2(rect.left() + 26.0 * s, rect.center().y - gal.size().y / 2.0), gal, t.text);
++    }
++    if show_bar {
++        let track = egui::Rect::from_min_size(egui::pos2(rect.right() - 46.0 * s, rect.center().y - 1.5 * s), Vec2::new(36.0, 3.0) * s);
++        ui.painter().rect_filled(track, 1.5 * s, t.separator);
++        let f = fraction.unwrap_or_else(|| (ui.input(|i| i.time) * 0.6).fract() as f32).clamp(0.0, 1.0);
++        ui.painter().rect_filled(egui::Rect::from_min_size(track.min, Vec2::new(track.width() * f, track.height())), 1.5 * s, t.accent);
++    }
+     widgets::focus_ring(ui, &resp, rect);
+     widgets::animate(ui, std::time::Duration::from_millis(250));
+-    resp.widget_info(|| egui::WidgetInfo::labeled(egui::Role::Button, true, text.clone()));
++    resp.widget_info(|| egui::WidgetInfo::labeled(egui::Role::Button, true, full_text.clone()));
+     resp.on_hover_cursor(egui::CursorIcon::PointingHand)
+ }
+ 
+@@ -335,7 +450,7 @@ fn deep_toggle(app: &mut CraftApp, ui: &mut Ui) {
  }
  
  /// AI backend picker: configured brains, "No AI", "Set up…".
@@ -4185,7 +4827,7 @@ index 3921ded..0d049bb 100644
      let t = Tokens::get(ui.ctx());
      let current = format!("{} · {}", tr("AI"), app.state.backend.clone().unwrap_or_else(|| tr("None")));
      let mut choice: Option<Option<String>> = None;
-@@ -351,7 +407,8 @@ fn backend_picker(app: &mut CraftApp, ui: &mut Ui) {
+@@ -351,7 +466,8 @@ fn backend_picker(app: &mut CraftApp, ui: &mut Ui) {
          let picker = widgets::dropdown("backend-picker")
              .selected_text(theme::label_text(&current, theme::LABEL * s).color(if app.state.backend.is_some() { t.text } else { t.text_dim }))
              .icon(move |ui, rect, _, _| icons::paint(ui, rect.expand(2.0 * s), "chevron-down", 14.0 * s, Tokens::get(ui.ctx()).icon))

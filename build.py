@@ -6,8 +6,8 @@ build.py - Craft Anything for Android (com.ca.ide) deterministic zero-Gradle pro
 + Native ARM64 Ghidra 12.1.4 decompiler/sleigh (zero PRoot, zero Termux, zero Electron, zero Gradle).
 
 Usage:
-  python build.py                  # Production RSA-4096 signed APK -> dist/CraftAnything-v0.7.0-r6.apk
-  python build.py --dev            # Side-by-side dev APK (com.ca.dev) -> dist/CraftAnything-Dev-v0.7.0-r6.apk
+  python build.py                  # Production RSA-4096 signed APK -> dist/CraftAnything-v0.7.0-r7.apk
+  python build.py --dev            # Side-by-side dev APK (com.ca.dev) -> dist/CraftAnything-Dev-v0.7.0-r7.apk
   python build.py --rebuild        # Force-rebuild native JNI/box helpers first
 """
 

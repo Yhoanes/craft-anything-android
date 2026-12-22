@@ -49,6 +49,7 @@ import android.widget.Toast;
 import com.ca.ide.core.CoreEnvironment;
 import com.ca.ide.core.CoreServerService;
 import com.ca.ide.core.OpenUrlWatcher;
+import com.ca.ide.core.WakeLockHolder;
 import com.ca.ide.runtime.RuntimeManager;
 import com.ca.ide.update.AppUpdateManager;
 
@@ -100,7 +101,30 @@ public class CraftNativeActivity extends NativeActivity {
     private ImeCaptureView imeView;
     private volatile long activeDialogReqId = 0;
     private volatile String pendingSaveSuggestedName = "output.dat";
-    private volatile boolean bgServiceRunning = false;
+    private volatile boolean bgWorkActive = false;
+    private volatile String bgWorkLabel = "";
+    private final WakeLockHolder inProcessWakeLock = new WakeLockHolder();
+    private final Runnable startBgServiceDebounced = new Runnable() {
+        @Override
+        public void run() {
+            if (!bgWorkActive) {
+                return;
+            }
+            try {
+                CoreServerService.markActive();
+                Intent svc = new Intent(CraftNativeActivity.this, CoreServerService.class);
+                svc.putExtra(CoreServerService.EXTRA_KEEP_ALIVE_ONLY, true);
+                svc.putExtra(CoreServerService.EXTRA_WORK_LABEL, bgWorkLabel);
+                // Use ordinary startService() while the app process is alive instead of
+                // startForegroundService(): CoreServerService still promotes itself via
+                // Service.startForeground() in onCreate(), while completely eliminating
+                // ActivityThread's 5s ForegroundServiceDidNotStartInTimeException kill timer.
+                startService(svc);
+            } catch (Throwable t) {
+                Log.w(TAG, "Debounced CoreServerService start skipped safely: " + t.getMessage());
+            }
+        }
+    };
 
     public static CraftNativeActivity getActiveActivity() {
         return currentActivity;
@@ -164,42 +188,94 @@ public class CraftNativeActivity extends NativeActivity {
 
     private volatile int lastPushedTopPx = -1;
     private volatile int lastPushedBotPx = -1;
+    private volatile int fallbackStatusTopPx = 0;
+    private volatile int fallbackNavBotPx = 0;
     private volatile int lastSysTopPx = 0;
     private volatile int lastSysBotPx = 0;
+    private volatile int lastCutoutTopPx = 0;
+
+    private int computeNavigationBarBottomOcclusionPx() {
+        try {
+            WindowManager wm = (WindowManager) getSystemService(Context.WINDOW_SERVICE);
+            if (wm != null && wm.getDefaultDisplay() != null) {
+                android.util.DisplayMetrics real = new android.util.DisplayMetrics();
+                android.util.DisplayMetrics usable = new android.util.DisplayMetrics();
+                wm.getDefaultDisplay().getRealMetrics(real);
+                wm.getDefaultDisplay().getMetrics(usable);
+                int diffH = real.heightPixels - usable.heightPixels;
+                // Subtract status bar when usable.heightPixels excludes both status & bottom nav bar,
+                // or clamp to fallbackNavBotPx so 3-button nav (48dp) and gesture pill (15-24dp) stay exact.
+                if (diffH > 0) {
+                    if (fallbackNavBotPx > 0 && diffH >= fallbackNavBotPx) {
+                        return fallbackNavBotPx;
+                    }
+                    return diffH;
+                }
+                // In landscape on phones where 3-button nav moves to the right side, diffH == 0.
+                if (real.widthPixels > usable.widthPixels && diffH <= 0) {
+                    return 0;
+                }
+            }
+        } catch (Throwable ignored) {
+        }
+        return fallbackNavBotPx;
+    }
+
+    private void updateSysInsetsFromWindowInsets(android.view.WindowInsets insets) {
+        if (insets == null) {
+            return;
+        }
+        int sysTop = Math.max(insets.getSystemWindowInsetTop(), insets.getStableInsetTop());
+        int sysBot = Math.max(insets.getSystemWindowInsetBottom(), insets.getStableInsetBottom());
+        if (sysTop > 0) {
+            lastSysTopPx = sysTop;
+        }
+        lastSysBotPx = sysBot;
+        if (Build.VERSION.SDK_INT >= 28 && insets.getDisplayCutout() != null) {
+            int cut = insets.getDisplayCutout().getSafeInsetTop();
+            if (cut > 0) {
+                lastCutoutTopPx = cut;
+            }
+        }
+    }
 
     private void installWindowInsetsBridge() {
-        int fallbackTop = 0;
         int resId = getResources().getIdentifier("status_bar_height", "dimen", "android");
         if (resId > 0) {
-            fallbackTop = getResources().getDimensionPixelSize(resId);
+            fallbackStatusTopPx = getResources().getDimensionPixelSize(resId);
         }
-        int fallbackBot = 0;
+        if (fallbackStatusTopPx <= 0) {
+            fallbackStatusTopPx = (int) (24 * getResources().getDisplayMetrics().density);
+        }
         int navId = getResources().getIdentifier("navigation_bar_height", "dimen", "android");
         if (navId > 0) {
-            fallbackBot = Math.min(getResources().getDimensionPixelSize(navId),
-                    (int) (24 * getResources().getDisplayMetrics().density));
+            fallbackNavBotPx = Math.min(getResources().getDimensionPixelSize(navId),
+                    (int) (56 * getResources().getDisplayMetrics().density));
         }
-        lastSysTopPx = fallbackTop;
-        lastSysBotPx = fallbackBot;
-        pushWindowInsetsDedup(fallbackTop, fallbackBot);
+        lastSysTopPx = fallbackStatusTopPx;
+        lastSysBotPx = computeNavigationBarBottomOcclusionPx();
+        pushWindowInsetsDedup(lastSysTopPx, lastSysBotPx);
 
         Window w = getWindow();
         if (w == null) {
             return;
         }
+        if (Build.VERSION.SDK_INT >= 28) {
+            WindowManager.LayoutParams attrs = w.getAttributes();
+            attrs.layoutInDisplayCutoutMode =
+                    WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES;
+            w.setAttributes(attrs);
+        }
         final View decor = w.getDecorView();
         decor.setOnApplyWindowInsetsListener((v, insets) -> {
-            lastSysTopPx = insets.getSystemWindowInsetTop();
-            lastSysBotPx = insets.getSystemWindowInsetBottom();
+            updateSysInsetsFromWindowInsets(insets);
             recomputeAndPushInsets(decor);
             return v.onApplyWindowInsets(insets);
         });
         decor.getViewTreeObserver().addOnGlobalLayoutListener(() -> recomputeAndPushInsets(decor));
         decor.post(() -> {
             if (Build.VERSION.SDK_INT >= 23 && decor.getRootWindowInsets() != null) {
-                android.view.WindowInsets ri = decor.getRootWindowInsets();
-                lastSysTopPx = ri.getSystemWindowInsetTop();
-                lastSysBotPx = ri.getSystemWindowInsetBottom();
+                updateSysInsetsFromWindowInsets(decor.getRootWindowInsets());
             }
             recomputeAndPushInsets(decor);
         });
@@ -209,14 +285,22 @@ public class CraftNativeActivity extends NativeActivity {
         if (decor == null) {
             return;
         }
+        if (Build.VERSION.SDK_INT >= 23 && decor.getRootWindowInsets() != null) {
+            updateSysInsetsFromWindowInsets(decor.getRootWindowInsets());
+        }
         android.graphics.Rect visible = new android.graphics.Rect();
         decor.getWindowVisibleDisplayFrame(visible);
         int decorH = decor.getHeight();
-        int top = lastSysTopPx > 0 ? lastSysTopPx : Math.max(0, visible.top);
+        // Never allow winit's NativeActivity fullscreen layout flags to wipe out status bar or
+        // punch-hole camera cutout top safe area on phones/tablets.
+        int top = Math.max(
+                fallbackStatusTopPx,
+                Math.max(lastCutoutTopPx, Math.max(lastSysTopPx, Math.max(0, visible.top))));
         int frameBot = (decorH > 0 && visible.bottom > 0 && visible.bottom <= decorH)
                 ? (decorH - visible.bottom)
                 : 0;
-        int bot = Math.max(lastSysBotPx, frameBot);
+        int navOcc = computeNavigationBarBottomOcclusionPx();
+        int bot = Math.max(navOcc, Math.max(lastSysBotPx, frameBot));
         if (decorH > 0) {
             bot = Math.min(bot, (int) (decorH * 0.62f));
         }
@@ -378,19 +462,30 @@ public class CraftNativeActivity extends NativeActivity {
 
     private void setBackgroundKeepAlive(boolean active, String label) {
         try {
+            bgWorkLabel = label != null ? label : "";
             if (active) {
-                Intent svc = new Intent(this, CoreServerService.class);
-                svc.putExtra(CoreServerService.EXTRA_KEEP_ALIVE_ONLY, true);
-                svc.putExtra(CoreServerService.EXTRA_WORK_LABEL, label);
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-                    startForegroundService(svc);
+                if (!bgWorkActive) {
+                    bgWorkActive = true;
+                    inProcessWakeLock.release();
+                    inProcessWakeLock.acquire(this);
+                    if (getWindow() != null) {
+                        getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+                    }
+                    mainHandler.removeCallbacks(startBgServiceDebounced);
+                    // Debounce 1.5s so short UI refreshes or quick OTA checks never spawn a Service.
+                    mainHandler.postDelayed(startBgServiceDebounced, 1500L);
                 } else {
-                    startService(svc);
+                    // Already active: update notification label if service is already running.
+                    CoreServerService.markActive();
                 }
-                bgServiceRunning = true;
-            } else if (bgServiceRunning) {
-                bgServiceRunning = false;
-                stopService(new Intent(this, CoreServerService.class));
+            } else if (bgWorkActive) {
+                bgWorkActive = false;
+                mainHandler.removeCallbacks(startBgServiceDebounced);
+                inProcessWakeLock.release();
+                if (getWindow() != null) {
+                    getWindow().clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+                }
+                CoreServerService.requestGracefulStop();
             }
         } catch (Throwable t) {
             Log.w(TAG, "setBackgroundKeepAlive notice: " + t.getMessage());

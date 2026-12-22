@@ -89,17 +89,25 @@ public final class AppUpdateManager {
     private volatile boolean pendingInstallAfterPermission = false;
     private volatile File pendingExternalApk = null;
 
-    private static boolean isSpanishLocale() {
+    private static String localeLang() {
         try {
             String lang = Locale.getDefault().getLanguage();
-            return lang != null && lang.toLowerCase(Locale.ROOT).startsWith("es");
+            return lang != null ? lang.toLowerCase(Locale.ROOT) : "en";
         } catch (Throwable t) {
-            return true;
+            return "en";
         }
     }
 
     private static String tr(String es, String en) {
-        return isSpanishLocale() ? es : en;
+        return localeLang().startsWith("es") ? es : en;
+    }
+
+    private static String tr(String es, String en, String ar) {
+        String lang = localeLang();
+        if (lang.startsWith("ar")) {
+            return ar;
+        }
+        return lang.startsWith("es") ? es : en;
     }
 
     private AppUpdateManager(Context context) {
@@ -336,14 +344,15 @@ public final class AppUpdateManager {
         long now = System.currentTimeMillis();
         if (checkInFlight) {
             if (manual) {
-                showToast(tr("Buscando actualizaciones…", "Checking for updates…"));
+                showToast(tr("Buscando actualizaciones…", "Checking for updates…", "جارٍ التحقق من التحديثات…"));
             }
             return;
         }
         if (STATE_READY.equals(stateType) && targetVersion != null && getStagedApkFile(appContext).isFile()) {
             if (manual) {
                 showToast(tr("Actualización v" + targetVersion + " lista para instalar",
-                        "Update v" + targetVersion + " is ready to install"));
+                        "Update v" + targetVersion + " is ready to install",
+                        "التحديث v" + targetVersion + " جاهز للتثبيت"));
             }
             updateState(STATE_READY, targetVersion);
             return;
@@ -378,7 +387,8 @@ public final class AppUpdateManager {
                 updateState(STATE_IDLE, null);
                 if (manual) {
                     showToast(tr("CraftAnything está actualizado (v" + installedVer + ")",
-                            "CraftAnything is up to date (v" + installedVer + ")"));
+                            "CraftAnything is up to date (v" + installedVer + ")",
+                            "CraftAnything محدّث إلى آخر إصدار (v" + installedVer + ")"));
                 }
                 return;
             }
@@ -398,7 +408,8 @@ public final class AppUpdateManager {
                 updateState(STATE_IDLE, null);
                 if (manual) {
                     showToast(tr("CraftAnything está actualizado (v" + installedVer + ")",
-                            "CraftAnything is up to date (v" + installedVer + ")"));
+                            "CraftAnything is up to date (v" + installedVer + ")",
+                            "CraftAnything محدّث إلى آخر إصدار (v" + installedVer + ")"));
                 }
                 return;
             }
@@ -408,7 +419,8 @@ public final class AppUpdateManager {
                 updateState(STATE_IDLE, null);
                 if (manual) {
                     showToast(tr("CraftAnything está actualizado (v" + installedVer + ")",
-                            "CraftAnything is up to date (v" + installedVer + ")"));
+                            "CraftAnything is up to date (v" + installedVer + ")",
+                            "CraftAnything محدّث إلى آخر إصدار (v" + installedVer + ")"));
                 }
                 return;
             }
@@ -420,7 +432,8 @@ public final class AppUpdateManager {
                 updateState(STATE_IDLE, null);
                 if (manual) {
                     showToast(tr("La versión v" + remoteVer + " aún no incluye APK",
-                            "Release v" + remoteVer + " has no APK asset yet"));
+                            "Release v" + remoteVer + " has no APK asset yet",
+                            "الإصدار v" + remoteVer + " لا يتضمن ملف APK بعد"));
                 }
                 return;
             }
@@ -444,7 +457,8 @@ public final class AppUpdateManager {
                     updateState(STATE_READY, remoteVer);
                     if (manual) {
                         showToast(tr("Actualización v" + remoteVer + " lista para instalar",
-                                "Update v" + remoteVer + " ready to install"));
+                                "Update v" + remoteVer + " ready to install",
+                                "التحديث v" + remoteVer + " جاهز للتثبيت"));
                     }
                     return;
                 }
@@ -480,7 +494,8 @@ public final class AppUpdateManager {
             updateState(STATE_READY, remoteVer);
             if (manual) {
                 showToast(tr("Actualización v" + remoteVer + " descargada — toca para instalar",
-                        "Update v" + remoteVer + " downloaded — tap to install"));
+                        "Update v" + remoteVer + " downloaded — tap to install",
+                        "تم تنزيل التحديث v" + remoteVer + " — المس للتثبيت"));
             }
         } catch (Throwable t) {
             Log.w(TAG, "Update check failed: " + t.getMessage());
@@ -489,7 +504,8 @@ public final class AppUpdateManager {
             updateState(STATE_IDLE, null);
             if (manual) {
                 showToast(tr("Error al buscar actualizaciones: " + t.getMessage(),
-                        "Update check failed: " + t.getMessage()));
+                        "Update check failed: " + t.getMessage(),
+                        "تعذّر التحقق من التحديثات: " + t.getMessage()));
             }
         }
     }
@@ -752,12 +768,12 @@ public final class AppUpdateManager {
 
     public void installExternalApk(final Activity activity, final File apkFile) {
         if (apkFile == null || !apkFile.isFile()) {
-            showToast(tr("El archivo APK no existe", "APK file does not exist"));
+            showToast(tr("El archivo APK no existe", "APK file does not exist", "ملف APK غير موجود"));
             return;
         }
         Thread installerThread = new Thread(() -> {
             if (trySilentInstallViaShizuku(apkFile, false)) {
-                showToast(tr("Aplicación instalada correctamente", "Application installed"));
+                showToast(tr("Aplicación instalada correctamente", "Application installed", "تم تثبيت التطبيق بنجاح"));
                 return;
             }
             mainHandler.post(() -> launchExternalPackageInstaller(activity, apkFile));
@@ -774,7 +790,8 @@ public final class AppUpdateManager {
                 pendingInstallAfterPermission = true;
                 pendingExternalApk = apkFile;
                 showToast(tr("Permite 'Instalar apps desconocidas' para continuar",
-                        "Allow 'Install unknown apps' to continue"));
+                        "Allow 'Install unknown apps' to continue",
+                        "اسمح بخيار 'تثبيت التطبيقات غير المعروفة' للمتابعة"));
                 Intent permIntent = new Intent(
                         Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,
                         Uri.parse("package:" + appContext.getPackageName()));
@@ -795,7 +812,8 @@ public final class AppUpdateManager {
         } catch (Throwable t) {
             Log.e(TAG, "Failed to launch external package installer: " + t.getMessage());
             showToast(tr("No se pudo abrir el instalador: " + t.getMessage(),
-                    "Cannot launch installer: " + t.getMessage()));
+                    "Cannot launch installer: " + t.getMessage(),
+                    "تعذّر فتح المثبّت: " + t.getMessage()));
         }
     }
 
@@ -828,7 +846,7 @@ public final class AppUpdateManager {
             }
             String remoteTmp = "/data/local/tmp/ow_ota_" + pkg.replace('.', '_') + "_" + nonceHex + ".apk";
 
-            showToast(tr("Instalando actualización…", "Installing update…"));
+            showToast(tr("Instalando actualización…", "Installing update…", "جارٍ تثبيت التحديث…"));
 
             ProcessBuilder pb = new ProcessBuilder(
                     rish.getAbsolutePath(),
@@ -925,7 +943,8 @@ public final class AppUpdateManager {
                     && !appContext.getPackageManager().canRequestPackageInstalls()) {
                 pendingInstallAfterPermission = true;
                 showToast(tr("Permite 'Instalar apps desconocidas' para actualizar",
-                        "Allow 'Install unknown apps' to apply update"));
+                        "Allow 'Install unknown apps' to apply update",
+                        "اسمح بخيار 'تثبيت التطبيقات غير المعروفة' لتطبيق التحديث"));
                 Intent permIntent = new Intent(
                         Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,
                         Uri.parse("package:" + appContext.getPackageName()));
@@ -946,7 +965,8 @@ public final class AppUpdateManager {
         } catch (Throwable t) {
             Log.e(TAG, "Failed to launch system package installer: " + t.getMessage());
             showToast(tr("No se pudo abrir el instalador: " + t.getMessage(),
-                    "Cannot launch installer: " + t.getMessage()));
+                    "Cannot launch installer: " + t.getMessage(),
+                    "تعذّر فتح المثبّت: " + t.getMessage()));
         }
     }
 
@@ -1006,9 +1026,11 @@ public final class AppUpdateManager {
             PendingIntent pi = PendingIntent.getActivity(appContext, UPDATE_NOTIFICATION_ID, tapIntent, piFlags);
 
             String title = tr("CraftAnything v" + version + " listo para instalar",
-                    "CraftAnything v" + version + " ready to install");
+                    "CraftAnything v" + version + " ready to install",
+                    "CraftAnything v" + version + " جاهز للتثبيت");
             String body = tr("Actualización descargada y verificada. Toca para instalar sin perder tus datos.",
-                    "Update downloaded and verified. Tap to install without losing data.");
+                    "Update downloaded and verified. Tap to install without losing data.",
+                    "تم تنزيل التحديث والتحقق منه. المس للتثبيت دون فقدان بياناتك.");
             Notification.Builder builder = Build.VERSION.SDK_INT >= Build.VERSION_CODES.O
                     ? new Notification.Builder(appContext, UPDATES_CHANNEL_ID)
                     : new Notification.Builder(appContext);
